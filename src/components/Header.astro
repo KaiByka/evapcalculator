@@ -1,0 +1,125 @@
+---
+import { getLocalizedPath, type Lang } from '../lib/i18n';
+import { STR } from '../i18n/strings';
+
+interface Props {
+  path: string;
+  lang: Lang;
+}
+
+const { path, lang } = Astro.props;
+const t = STR[lang];
+const nav = [
+  { href: getLocalizedPath('/', lang), label: t.nav.calc, en: '/' },
+  { href: getLocalizedPath('/models/', lang), label: t.nav.models, en: '/models/' },
+  { href: getLocalizedPath('/comparisons/', lang), label: t.nav.comparisons, en: '/comparisons/' },
+  { href: getLocalizedPath('/50k-cap-list/', lang), label: t.nav.cap, en: '/50k-cap-list/' },
+  { href: getLocalizedPath('/methodology/', lang), label: t.nav.methodology, en: '/methodology/' },
+];
+const current = path;
+// 404 nema FR ekvivalenta — preklopnik vodi na početnu stranicu tog jezika
+const enHref = path === '/404/' ? '/' : getLocalizedPath(path, 'en');
+const frHref = path === '/404/' ? '/fr/' : getLocalizedPath(path, 'fr');
+
+// Službeni javorov list s kanadske zastave (Wikimedia Commons, public domain) — File:Flag of Canada (leaf).svg
+const LEAF_VIEWBOX = '-1953 -2031 3906 4061';
+const LEAF_PATH = 'm-90 2030 45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z';
+---
+
+<header class="sticky top-0 z-40 border-b border-red-100 bg-white/95 backdrop-blur">
+  <!-- Kanadska trobojnica (proporcije zastave 1:2:1) -->
+  <div class="h-1 w-full" style="background: linear-gradient(90deg, #d80621 0 25%, #ffffff 25% 75%, #d80621 75% 100%)" aria-hidden="true"></div>
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
+    <a href={getLocalizedPath('/', lang)} class="flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap text-lg font-extrabold leading-none tracking-tight text-slate-900">
+      <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border-2 border-red-700 bg-white shadow-sm" aria-hidden="true">
+        <svg viewBox={LEAF_VIEWBOX} class="h-6 w-6" fill="#d80621" role="img" aria-label={lang === 'fr' ? 'Feuille d’érable' : 'Maple leaf'}>
+          <path d={LEAF_PATH} />
+        </svg>
+      </span>
+      <span class="leading-none"
+        >{t.brand} <span class="hidden font-bold text-red-700 sm:inline">Canada</span></span
+      >
+    </a>
+    <nav aria-label="Main navigation" class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={current === item.href ? 'page' : undefined}
+                class={`flex min-h-[44px] items-center rounded-lg px-3 text-sm font-semibold leading-none transition-colors ${
+                  current === item.href ? 'bg-red-700 text-white' : 'text-slate-700 hover:bg-red-50 hover:text-red-900'
+                }`}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="flex items-center gap-2">
+      <div class="flex items-center rounded-xl border border-red-200 bg-red-50/60 p-1" role="group" aria-label="Language / Langue">
+        <a
+          href={enHref}
+          lang="en"
+          aria-current={lang === 'en' ? 'true' : undefined}
+          class={`flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg px-3 text-sm font-extrabold ${
+            lang === 'en' ? 'bg-red-700 text-white' : 'text-red-800 hover:bg-red-100'
+          }`}>EN</a
+        >
+        <a
+          href={frHref}
+          lang="fr"
+          aria-current={lang === 'fr' ? 'true' : undefined}
+          class={`flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg px-3 text-sm font-extrabold ${
+            lang === 'fr' ? 'bg-red-700 text-white' : 'text-red-800 hover:bg-red-100'
+          }`}>FR</a
+        >
+      </div>
+      <button
+        id="mobile-menu-button"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg px-3 text-red-900 hover:bg-red-50 lg:hidden"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+        </svg>
+        <span class="sr-only">{t.menuOpen}</span>
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-menu" aria-label="Mobile navigation" class="hidden border-t border-red-100 bg-white lg:hidden">
+    <ul class="px-4 py-2">
+      {
+        nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={current === item.href ? 'page' : undefined}
+              class={`flex min-h-[44px] items-center rounded-lg px-3 py-3 text-base font-semibold leading-none ${
+                current === item.href ? 'bg-red-700 text-white' : 'text-slate-800 hover:bg-red-50 hover:text-red-900'
+              }`}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-button');
+  const menu = document.getElementById('mobile-menu');
+  if (btn && menu) {
+    btn.addEventListener('click', () => {
+      const open = menu.classList.toggle('hidden') === false;
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  }
+</script>

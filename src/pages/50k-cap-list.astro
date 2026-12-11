@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, breadcrumb, fitDesc } from '../lib/site';
+import CapTable from '../components/CapTable.astro';
+import modelsData from '../data/evap-models.json';
+
+const title = '$50,000 EVAP Cap List Canada 2026–2031 — Which Trims Qualify';
+const description = fitDesc(
+  'The complete $50,000 federal EVAP cap reference: every EV and PHEV trim in Canada sorted into qualifies under $50,000, over the cap but within $3,000, and ineligible non-FTA assembly — including Canadian-built exemptions.',
+);
+
+interface Row {
+  model: string;
+  slug: string;
+  trim: string;
+  msrp: number;
+  freight: number;
+  ftv: number;
+  overBy: number;
+  country: string;
+  drivetrain: string;
+  fta: boolean;
+  canadian: boolean;
+}
+
+const rows: Row[] = [];
+for (const m of modelsData.models) {
+  for (const t of m.trims) {
+    const ftv = t.msrp_cad + t.freight_pdi_cad;
+    rows.push({
+      model: m.title,
+      slug: m.slug,
+      trim: t.trim_name,
+      msrp: t.msrp_cad,
+      freight: t.freight_pdi_cad,
+      ftv,
+      overBy: Math.max(0, ftv - 50000),
+      country: t.assembly_country,
+      drivetrain: t.drivetrain,
+      fta: t.fta_eligible,
+      canadian: t.is_canadian_built,
+    });
+  }
+}
+
+const qualifies = rows.filter((r) => r.ftv <= 50000 && r.fta).sort((a, b) => a.ftv - b.ftv);
+const canadianExempt = rows.filter((r) => r.ftv > 50000 && r.canadian).sort((a, b) => a.ftv - b.ftv);
+const overClose = rows
+  .filter((r) => r.ftv > 50000 && r.ftv <= 53000 && !r.canadian && r.fta)
+  .sort((a, b) => a.overBy - b.overBy);
+const overFar = rows
+  .filter((r) => r.ftv > 53000 && !r.canadian && r.fta)
+  .sort((a, b) => a.overBy - b.overBy);
+const nonFta = rows.filter((r) => !r.fta).sort((a, b) => a.ftv - b.ftv);
+---
+
+<Base title={title} description={description} path="/50k-cap-list/" jsonLd={[breadcrumb([['Home', SITE + '/'], ['$50k Cap List', SITE + '/50k-cap-list/']])]}>
+  <section class="mx-auto max-w-6xl px-4 pt-10">
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">$50,000 EVAP cap list — every trim, 2026–2031</h1>
+    <p data-geo class="mt-3 max-w-4xl text-base leading-relaxed text-slate-600">
+      The federal EVAP rebate is lost the moment the final transaction value — MSRP plus Freight &amp; PDI plus options
+      and fees — passes $50,000, unless the vehicle is assembled in Canada. This reference lists every trim of every
+      model sold in Canada in three buckets: qualifies under the cap, over the cap but within $3,000 (the cliff zone),
+      and ineligible because of non-FTA assembly.
+    </p>
+
+    <h2 class="mt-10 text-xl font-extrabold text-slate-900">Qualifies under the $50,000 cap ({qualifies.length} trims)</h2>
+    <p class="mt-1 text-sm text-slate-600">Final transaction value at or under $50,000 in an FTA country → full federal rebate in 2026–2027.</p>
+    <div class="mt-4"><CapTable items={qualifies} note="Cap margin" /></div>
+
+    <h2 class="mt-12 text-xl font-extrabold text-slate-900">Canadian-built — exempt from the cap ({canadianExempt.length} trims)</h2>
+    <p class="mt-1 text-sm text-slate-600">Assembled in Canada (Windsor or Oshawa), so the $50,000 limit does not apply even above $50,000.</p>
+    <div class="mt-4"><CapTable items={canadianExempt} note="Over $50,000 but exempt" /></div>
+
+    <h2 class="mt-12 text-xl font-extrabold text-slate-900">Over the $50,000 cap — close, within $3,000 ({overClose.length} trims)</h2>
+    <p class="mt-1 text-sm text-slate-600">The cliff zone: a small change in Freight &amp; PDI or options decides between a $5,000 and a $0 federal rebate.</p>
+    <div class="mt-4"><CapTable items={overClose} note="Over by" /></div>
+
+    <h2 class="mt-12 text-xl font-extrabold text-slate-900">Over the $50,000 cap — beyond $3,000 ({overFar.length} trims)</h2>
+    <div class="mt-4"><CapTable items={overFar} note="Over by" /></div>
+
+    <h2 class="mt-12 text-xl font-extrabold text-slate-900">Ineligible — non-FTA assembly ({nonFta.length} trims)</h2>
+    <p class="mt-1 text-sm text-slate-600">China-assembled vehicles never qualify for the federal EVAP rebate, even under $50,000.</p>
+    <div class="mt-4"><CapTable items={nonFta} note="Rebate" /></div>
+  </section>
+</Base>

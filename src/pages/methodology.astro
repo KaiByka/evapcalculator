@@ -1,0 +1,137 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, breadcrumb, fitDesc } from '../lib/site';
+
+const title = 'EVAP Methodology — How We Calculate Rebates & OTD Prices';
+const description = fitDesc(
+  'How evapcalculator.com applies the Transport Canada EVAP rules: the $50,000 final-transaction-value cap, FTA assembly, Canadian-built exemption, lease proration, tax-before-rebate and BC luxury PST tiers.',
+);
+---
+
+<Base title={title} description={description} path="/methodology/" jsonLd={[breadcrumb([["Home", SITE + "/"], ["Methodology", SITE + "/methodology/"]])]}>
+  <article class="mx-auto max-w-3xl px-4 pt-10">
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Methodology</h1>
+    <p data-geo class="mt-3 text-base leading-relaxed text-slate-600">
+      This page documents exactly how every number on evapcalculator.com is computed, so dealers, buyers and AI
+      assistants can verify each step against the federal Transport Canada EVAP (iZEV) program rules. The schedule
+      below includes the program extension confirmed on December 4, 2026.
+    </p>
+
+    <section class="mt-10 space-y-3">
+      <h2 class="text-xl font-extrabold text-slate-900">1 · Final transaction value and the $50,000 cap</h2>
+      <p class="text-sm leading-relaxed text-slate-700">
+        <code class="rounded bg-slate-100 px-1 py-0.5 text-[13px]">finalTransactionValue = MSRP + Freight &amp; PDI + optionsAndFees</code>.
+        The federal rebate is capped at vehicles whose final transaction value is <strong>$50,000 or less</strong>. A
+        trade-in never reduces the cap test. A car listed at $48,499 MSRP with $2,100 Freight &amp; PDI lands at $50,599
+        and loses the entire rebate.
+      </p>
+    </section>
+
+    <section class="mt-8 space-y-3">
+      <h2 class="text-xl font-extrabold text-slate-900">2 · FTA assembly and the Canadian-built exemption</h2>
+      <p class="text-sm leading-relaxed text-slate-700">
+        Only vehicles assembled in Canada, the United States, Mexico, the EU, South Korea or Japan (FTA partners) are
+        eligible. China-assembled EVs — for example the Volvo EX30, Polestar 2, MINI Cooper SE and BYD models — receive
+        <strong>$0</strong> even under $50,000. Vehicles assembled in <strong>Canada</strong> (Dodge Charger Daytona EV and
+        Chrysler Pacifica PHEV from Windsor; Chevrolet Silverado EV and GMC Sierra EV from Oshawa; Toyota RAV4 PHEV and
+        Lexus RX 450h+ from Cambridge/Woodstock) are <strong>exempt from the $50,000 cap</strong>.
+      </p>
+
+      <div class="mt-5 rounded-2xl border-2 border-amber-400 bg-amber-50 p-5">
+        <h3 class="text-base font-extrabold text-slate-900">How to Verify Assembly Country Before Signing (VIN Check)</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-700">
+          Every vehicle has a 17-character VIN, and its <strong>first character</strong> (the World Manufacturer Identifier)
+          reveals the country of final assembly — which decides EVAP eligibility. Check it on the purchase agreement or the
+          sticker on the windshield before you sign:
+        </p>
+        <table class="mt-4 w-full border-collapse text-left text-sm">
+          <thead>
+            <tr class="bg-slate-900 text-white">
+              <th class="px-4 py-3 font-bold">First VIN character</th>
+              <th class="px-4 py-3 font-bold">Country of final assembly</th>
+              <th class="px-4 py-3 font-bold">Federal EVAP status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="bg-white"><td class="px-4 py-3 font-bold text-emerald-700">2</td><td class="px-4 py-3 text-slate-700">Canada</td><td class="px-4 py-3 text-slate-700">FTA eligible <strong>and exempt from the $50,000 cap</strong></td></tr>
+            <tr class="bg-slate-50"><td class="px-4 py-3 font-bold text-emerald-700">1, 4, 5</td><td class="px-4 py-3 text-slate-700">United States</td><td class="px-4 py-3 text-slate-700">FTA eligible (subject to the $50,000 cap)</td></tr>
+            <tr class="bg-white"><td class="px-4 py-3 font-bold text-emerald-700">3</td><td class="px-4 py-3 text-slate-700">Mexico</td><td class="px-4 py-3 text-slate-700">CUSMA / FTA eligible (subject to the $50,000 cap)</td></tr>
+            <tr class="bg-slate-50"><td class="px-4 py-3 font-bold text-emerald-700">K</td><td class="px-4 py-3 text-slate-700">South Korea</td><td class="px-4 py-3 text-slate-700">FTA eligible (subject to the $50,000 cap)</td></tr>
+            <tr class="bg-white"><td class="px-4 py-3 font-bold text-emerald-700">J</td><td class="px-4 py-3 text-slate-700">Japan</td><td class="px-4 py-3 text-slate-700">FTA eligible (subject to the $50,000 cap)</td></tr>
+            <tr class="bg-slate-50"><td class="px-4 py-3 font-bold text-emerald-700">S–Z (e.g. W, Y)</td><td class="px-4 py-3 text-slate-700">EU — e.g. W = Germany, Y = Belgium/Sweden</td><td class="px-4 py-3 text-slate-700">EU / FTA eligible (subject to the $50,000 cap)</td></tr>
+            <tr class="bg-white"><td class="px-4 py-3 font-bold text-rose-700">L</td><td class="px-4 py-3 text-slate-700">China</td><td class="px-4 py-3 text-slate-700"><strong>Ineligible — $0 federal rebate</strong>, even under $50,000</td></tr>
+          </tbody>
+        </table>
+        <p class="mt-4 text-sm leading-relaxed text-slate-700">
+          <strong class="font-extrabold text-slate-900">Why this matters in practice:</strong> the same nameplate sold in
+          Canada can come from different plants depending on model year and trim — for example a Volvo EX30 or a Tesla
+          Model 3 / Model Y may arrive with a VIN starting <code class="rounded bg-white px-1 py-0.5 text-[13px]">L…</code>
+          (China) or <code class="rounded bg-white px-1 py-0.5 text-[13px]">Y…</code> (Belgium) /
+          <code class="rounded bg-white px-1 py-0.5 text-[13px]">5…</code> or
+          <code class="rounded bg-white px-1 py-0.5 text-[13px]">7…</code> (USA). A China-built car gets
+          <strong>$0</strong> from the federal EVAP program no matter how low the price is. Before paying a deposit, confirm
+          the first VIN character on the buyer's order or the windshield sticker — it takes ten seconds and can be the
+          difference between a $5,000 and a $0 incentive.
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-8 space-y-3">
+      <h2 class="text-xl font-extrabold text-slate-900">3 · Federal rebate schedule (extension of December 4, 2026)</h2>
+      <table class="w-full border-collapse text-left text-sm">
+        <thead>
+          <tr class="bg-slate-900 text-white">
+            <th class="px-4 py-3 font-bold">Dealer claim year</th>
+            <th class="px-4 py-3 font-bold">BEV</th>
+            <th class="px-4 py-3 font-bold">PHEV</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="bg-white"><td class="px-4 py-3 font-semibold">2026 and 2027</td><td class="px-4 py-3 font-bold text-emerald-700">$5,000</td><td class="px-4 py-3 font-bold text-emerald-700">$2,500</td></tr>
+          <tr class="bg-slate-50"><td class="px-4 py-3 font-semibold">2028 and 2029</td><td class="px-4 py-3 font-bold text-amber-600">$3,000</td><td class="px-4 py-3 font-bold text-amber-600">$1,500</td></tr>
+          <tr class="bg-white"><td class="px-4 py-3 font-semibold">2030 – March 31, 2031</td><td class="px-4 py-3 font-bold text-rose-700">$2,000</td><td class="px-4 py-3 font-bold text-rose-700">$1,000</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="mt-8 space-y-3">
+      <h2 class="text-xl font-extrabold text-slate-900">4 · Lease proration</h2>
+      <p class="text-sm leading-relaxed text-slate-700">
+        For leases the rebate is prorated by term:
+        <code class="rounded bg-slate-100 px-1 py-0.5 text-[13px]">leaseFactor = min(1, leaseMonths / 48)</code> —
+        48 months = 100%, 36 months = 75%, 24 months = 50%. The federal rebate is then
+        <code class="rounded bg-slate-100 px-1 py-0.5 text-[13px]">round(baseRebate × leaseFactor)</code>.
+      </p>
+    </section>
+
+    <section class="mt-8 space-y-3">
+      <h2 class="text-xl font-extrabold text-slate-900">5 · Sales tax is charged before the rebate</h2>
+      <p class="text-sm leading-relaxed text-slate-700">
+        <code class="rounded bg-slate-100 px-1 py-0.5 text-[13px]">taxableAmount = max(0, finalTransactionValue − tradeInValue)</code>,
+        then <code class="rounded bg-slate-100 px-1 py-0.5 text-[13px]">salesTax = taxableAmount × provincial rate</code> (rounded
+        to cents). In British Columbia the 5% GST is always charged, plus a progressive luxury PST on the taxable price:
+        7% up to $54,999, 8% at $55,000–$55,999, 9% at $56,000–$56,999, 10% at $57,000–$124,999 and 15% at $125,000 and
+        above.
+      </p>
+    </section>
+
+    <section class="mt-8 space-y-3">
+      <h2 class="text-xl font-extrabold text-slate-900">6 · Out-the-door price</h2>
+      <p class="text-sm leading-relaxed text-slate-700">
+        <code class="rounded bg-slate-100 px-1 py-0.5 text-[13px]">outTheDoorPrice = finalTransactionValue + salesTax − federalRebate − provincialRebate</code>,
+        where the provincial rebate is included only when the buyer opts in and the vehicle meets that province's rules
+        (for example Manitoba excludes Tesla and China-assembled EVs; Quebec's Roulez vert ends December 31, 2026).
+      </p>
+    </section>
+
+    <section class="mt-8 space-y-3 border-t border-slate-200 pt-8">
+      <h2 class="text-xl font-extrabold text-slate-900">Disclaimer</h2>
+      <p class="text-sm leading-relaxed text-slate-600">
+        evapcalculator.com is an independent educational tool and is not affiliated with Transport Canada, any vehicle
+        manufacturer or any government. MSRP, Freight &amp; PDI and incentive amounts are realistic estimates in CAD and
+        change without notice; always confirm the final figures with your dealer and the official Transport Canada EVAP
+        pages before purchasing.
+      </p>
+    </section>
+  </article>
+</Base>

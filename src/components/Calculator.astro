@@ -1,0 +1,610 @@
+---
+import AdSlot from './AdSlot.astro';
+import modelsData from '../data/evap-models.json';
+import provincesData from '../data/provinces.json';
+import { compute, baseRebateFor, type CalcInput, type Province } from '../lib/evap-calculator';
+import { cadLang, provName, provTaxLabel, type Lang } from '../lib/i18n';
+import { STR } from '../i18n/strings';
+
+interface Props {
+  modelSlug?: string;
+  heading?: string;
+  lang?: Lang;
+}
+
+const { modelSlug, heading, lang = 'en' } = Astro.props;
+const t = STR[lang];
+const cad = (n: number) => cadLang(lang, n);
+
+const models = modelsData.models;
+const provinces = provincesData.provinces as (Province & { name_fr?: string; tax_label_fr?: string })[];
+const byCode = Object.fromEntries(provinces.map((p) => [p.code, p]));
+
+const defaultModel = models.find((m) => m.slug === modelSlug) ?? models[0];
+const defaultTrim = defaultModel.trims[0];
+const defaultProvince = lang === 'fr' ? 'QC' : 'ON';
+
+const YEARS = [2026, 2027, 2028, 2029, 2030, 2031];
+const COUNTRIES = ['Canada', 'USA', 'Mexico', 'South Korea', 'Japan', 'Germany', 'Belgium', 'Hungary', 'Slovakia', 'Sweden', 'China'];
+
+const initial: CalcInput = {
+  msrp: defaultTrim.msrp_cad,
+  freightPdi: defaultTrim.freight_pdi_cad,
+  optionsAndFees: 0,
+  tradeInValue: 0,
+  drivetrain: defaultTrim.drivetrain,
+  isCanadianBuilt: defaultTrim.is_canadian_built,
+  ftaEligible: defaultTrim.fta_eligible,
+  make: defaultModel.make,
+  provinceCode: defaultProvince,
+  purchaseType: 'cash',
+  leaseMonths: 48,
+  year: 2027,
+  includeProvincial: false,
+};
+const r0 = compute(initial, byCode[defaultProvince]);
+const cliffMsg0 = r0.cliffAlert
+  ? lang === 'fr'
+    ? t.cliffMsg(cad(r0.cliffAlert.overBy), cad(r0.baseRebate))
+    : r0.cliffAlert.message
+  : '';
+const reason0 =
+  r0.ineligibilityReason === null
+    ? ''
+    : !initial.ftaEligible
+      ? t.reasonNonFta
+      : t.reasonCap;
+
+// Timeline bars (2026–2031) for the default drivetrain
+const tlVals = YEARS.map((y) => baseRebateFor(y, defaultTrim.drivetrain));
+const tlMax = Math.max(...tlVals);
+const tlMin = Math.min(...tlVals);
+const tlBase = (tlMax - tlMin) / tlMax > 0.15 ? tlMin * 0.85 : 0;
+const tlColor = (y: number) => (y <= 2027 ? 'bg-emerald-500' : y <= 2029 ? 'bg-amber-500' : 'bg-rose-600');
+
+// Province comparison table, SSR sorted cheapest → most expensive
+const provRows = provinces
+  .map((p) => ({ p, r: compute(initial, p) }))
+  .sort((a, b) => a.r.outTheDoorPrice - b.r.outTheDoorPrice);
+
+const msrpWord = lang === 'fr' ? 'PDSF' : 'MSRP';
+---
+
+<section id="calculator" data-lang={lang} class="mx-auto max-w-6xl px-4 pt-10" aria-labelledby="calc-heading">
+  <h1 id="calc-heading" class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{heading ?? (lang === 'fr' ? 'Calculateur de la subvention VZE et du prix clé en main au Canada (2026–2031)' : 'Canada EVAP Incentive & Out-the-Door Price Calculator (2026–2031)')}</h1>
+  <p class="mt-3 max-w-3xl text-base leading-relaxed text-slate-600">{t.calcIntro}</p>
+
+  <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
+    <!-- Controls -->
+    <form id="calc-form" class="space-y-6 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6" novalidate>
+      <fieldset>
+        <legend class="text-sm font-bold uppercase tracking-wide text-slate-500">{t.secVehicle}</legend>
+        <div class="mt-3 grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label={t.secVehicle}>
+          <label class="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-xl border border-slate-300 px-4 has-[:checked]:border-slate-900 has-[:checked]:bg-slate-50">
+            <input type="radio" name="calc-mode" value="model" checked class="h-5 w-5 accent-slate-900" />
+            <span class="text-sm font-semibold">{t.modeModel}</span>
+          </label>
+          <label class="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-xl border border-slate-300 px-4 has-[:checked]:border-slate-900 has-[:checked]:bg-slate-50">
+            <input type="radio" name="calc-mode" value="custom" class="h-5 w-5 accent-slate-900" />
+            <span class="text-sm font-semibold">{t.modeCustom}</span>
+          </label>
+        </div>
+
+        <div id="model-fields" class="mt-4 grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="calc-model" class="mb-1 block text-sm font-semibold text-slate-800">{t.makeModel}</label>
+            <select id="calc-model" class="w-full rounded-lg border border-slate-300 bg-white px-3 text-base text-slate-900">
+              {
+                models.map((m) => (
+                  <option value={m.slug} selected={m.slug === defaultModel.slug}>
+                    {m.title} ({m.drivetrain})
+                  </option>
+                ))
+              }
+            </select>
+          </div>
+          <div>
+            <label for="calc-trim" class="mb-1 block text-sm font-semibold text-slate-800">{t.trim}</label>
+            <select id="calc-trim" class="w-full rounded-lg border border-slate-300 bg-white px-3 text-base text-slate-900">
+              {
+                defaultModel.trims.map((tr, i) => (
+                  <option value={String(i)} selected={i === 0}>
+                    {tr.trim_name} — {cad(tr.msrp_cad)} {msrpWord}
+                  </option>
+                ))
+              }
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <dl class="grid grid-cols-2 gap-3 rounded-xl bg-slate-50 p-4 text-sm sm:grid-cols-4">
+              <div><dt class="font-semibold text-slate-500">{t.msrp}</dt><dd id="calc-msrp-ro" class="font-bold text-slate-900">{cad(defaultTrim.msrp_cad)}</dd></div>
+              <div><dt class="font-semibold text-slate-500">{t.freightPdi}</dt><dd id="calc-freight-ro" class="font-bold text-slate-900">{cad(defaultTrim.freight_pdi_cad)}</dd></div>
+              <div><dt class="font-semibold text-slate-500">{t.drivetrain}</dt><dd id="calc-drive-ro" class="font-bold text-slate-900">{defaultTrim.drivetrain}</dd></div>
+              <div><dt class="font-semibold text-slate-500">{t.assembledIn}</dt><dd id="calc-country-ro" class="font-bold text-slate-900">{defaultTrim.assembly_country}</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div id="custom-fields" class="mt-4 hidden grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="custom-msrp" class="mb-1 block text-sm font-semibold text-slate-800">{t.customPrice}</label>
+            <input id="custom-msrp" type="number" min="0" step="100" value="50000" class="w-full rounded-lg border border-slate-300 px-3 text-base" />
+          </div>
+          <div>
+            <label for="custom-freight" class="mb-1 block text-sm font-semibold text-slate-800">{t.customFreight}</label>
+            <input id="custom-freight" type="number" min="0" step="50" value="2095" class="w-full rounded-lg border border-slate-300 px-3 text-base" />
+          </div>
+          <div>
+            <label for="custom-drivetrain" class="mb-1 block text-sm font-semibold text-slate-800">{t.customDrivetrain}</label>
+            <select id="custom-drivetrain" class="w-full rounded-lg border border-slate-300 bg-white px-3 text-base">
+              <option value="BEV" selected>{t.bev}</option>
+              <option value="PHEV">{t.phev}</option>
+            </select>
+          </div>
+          <div>
+            <label for="custom-country" class="mb-1 block text-sm font-semibold text-slate-800">{t.customCountry}</label>
+            <select id="custom-country" class="w-full rounded-lg border border-slate-300 bg-white px-3 text-base">
+              {COUNTRIES.map((c) => <option value={c} selected={c === 'USA'}>{c}</option>)}
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="text-sm font-bold uppercase tracking-wide text-slate-500">{t.secWhere}</legend>
+        <div class="mt-3 grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="calc-province" class="mb-1 block text-sm font-semibold text-slate-800">{t.province}</label>
+            <select id="calc-province" class="w-full rounded-lg border border-slate-300 bg-white px-3 text-base">
+              {
+                provinces.map((p) => (
+                  <option value={p.code} selected={p.code === defaultProvince}>
+                    {p.code} — {provName(p, lang)} ({provTaxLabel(p, lang)})
+                  </option>
+                ))
+              }
+            </select>
+          </div>
+          <div>
+            <label for="calc-year" class="mb-1 block text-sm font-semibold text-slate-800">{t.purchaseYear}</label>
+            <select id="calc-year" class="w-full rounded-lg border border-slate-300 bg-white px-3 text-base">
+              {YEARS.map((y) => <option value={String(y)} selected={y === 2027}>{y === 2030 ? t.year2030 : String(y)}</option>)}
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="text-sm font-bold uppercase tracking-wide text-slate-500">{t.secHow}</legend>
+        <div class="mt-3 grid gap-4 sm:grid-cols-2">
+          <div>
+            <span class="mb-1 block text-sm font-semibold text-slate-800">{t.purchaseType}</span>
+            <div class="grid grid-cols-2 gap-2" role="radiogroup" aria-label={t.purchaseType}>
+              <label class="flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-300 px-4 has-[:checked]:border-slate-900 has-[:checked]:bg-slate-50">
+                <input type="radio" name="calc-purchase" value="cash" checked class="h-5 w-5 accent-slate-900" />
+                <span class="text-sm font-semibold">{t.cashFinance}</span>
+              </label>
+              <label class="flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-300 px-4 has-[:checked]:border-slate-900 has-[:checked]:bg-slate-50">
+                <input type="radio" name="calc-purchase" value="lease" class="h-5 w-5 accent-slate-900" />
+                <span class="text-sm font-semibold">{t.lease}</span>
+              </label>
+            </div>
+          </div>
+          <div id="lease-months-wrap" class="hidden">
+            <label for="calc-lease-months" class="mb-1 block text-sm font-semibold text-slate-800">{t.leaseTerm}</label>
+            <select id="calc-lease-months" class="w-full rounded-lg border border-slate-300 bg-white px-3 text-base">
+              <option value="48" selected>{t.lease48}</option>
+              <option value="36">{t.lease36}</option>
+              <option value="24">{t.lease24}</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="text-sm font-bold uppercase tracking-wide text-slate-500">{t.secAdj}</legend>
+        <div class="mt-3 space-y-5">
+          <div>
+            <div class="flex items-center justify-between">
+              <label for="calc-options" class="text-sm font-semibold text-slate-800">{t.options}</label>
+              <output id="calc-options-label" for="calc-options" class="text-sm font-bold text-slate-900">{cad(0)}</output>
+            </div>
+            <input id="calc-options" type="range" min="0" max="8000" step="100" value="0" class="w-full" />
+          </div>
+          <div>
+            <div class="flex items-center justify-between">
+              <label for="calc-tradein" class="text-sm font-semibold text-slate-800">{t.tradein}</label>
+              <output id="calc-tradein-label" for="calc-tradein" class="text-sm font-bold text-slate-900">{cad(0)}</output>
+            </div>
+            <input id="calc-tradein" type="range" min="0" max="35000" step="500" value="0" class="w-full" />
+            <p class="mt-1 text-xs text-slate-500">{t.tradeinNote}</p>
+          </div>
+          <label class="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-xl border border-slate-300 px-4">
+            <input id="calc-provincial" type="checkbox" class="h-6 w-6 accent-slate-900" />
+            <span class="text-sm font-semibold text-slate-800">{t.inclProv}</span>
+          </label>
+        </div>
+      </fieldset>
+    </form>
+
+    <!-- Results -->
+    <aside class="space-y-6" aria-label={lang === 'fr' ? 'Résultats du calculateur' : 'Calculator results'}>
+      <AdSlot label={t.adLabel} />
+      <div class="rounded-2xl border border-slate-900 bg-slate-900 p-5 text-white sm:p-6">
+        <p class="text-xs font-bold uppercase tracking-widest text-slate-400">{t.outTheDoor}</p>
+        <p id="out-otd" class="mt-1 text-4xl font-extrabold tracking-tight">{cad(r0.outTheDoorPrice)}</p>
+        <p id="out-otd-sub" class="mt-1 text-xs text-slate-400"
+          >{t.otdSub(cad(r0.finalTransactionValue), cad(r0.salesTax), cad(r0.federalRebate))}<span id="out-otd-prov">{r0.provincialRebate ? t.otdSubProv(cad(r0.provincialRebate)) : ''}</span></p
+        >
+
+        <dl class="mt-5 space-y-3 border-t border-slate-700 pt-4 text-sm">
+          <div class="flex items-center justify-between gap-4">
+            <dt class="text-slate-300">{t.ftv}</dt>
+            <dd id="out-ftv" class="font-bold">{cad(r0.finalTransactionValue)}</dd>
+          </div>
+          <div class="flex items-center justify-between gap-4">
+            <dt class="text-slate-300">{t.capTest}</dt>
+            <dd id="out-cap" class={`rounded-full px-3 py-1 text-xs font-bold ${r0.passesCap ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}`}>
+              {r0.passesCap ? t.passes : t.fails}
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-4">
+            <dt class="text-slate-300">{t.fedRebate}</dt>
+            <dd id="out-rebate" class="font-bold text-emerald-300">{cad(r0.federalRebate)}</dd>
+          </div>
+          <div class="flex items-center justify-between gap-4">
+            <dt class="text-slate-300">{lang === 'fr' ? 'Détail du rabais' : 'Rebate detail'}</dt>
+            <dd id="out-rebate-detail" class="text-xs text-slate-400">{t.rebateDetail(cad(r0.baseRebate), Math.round(r0.leaseFactor * 100))}</dd>
+          </div>
+          <div class="flex items-center justify-between gap-4">
+            <dt class="text-slate-300"><span id="out-tax-pre">{t.salesTax}</span> (<span id="out-tax-label">{provTaxLabel(byCode[defaultProvince], lang)}</span>) <span id="out-tax-on">{t.onAmount('')}</span><span id="out-taxable">{cad(r0.taxableAmount)}</span></dt>
+            <dd id="out-tax" class="font-bold">{cad(r0.salesTax)}</dd>
+          </div>
+          <div class="flex items-center justify-between gap-4">
+            <dt class="text-slate-300">{t.provRebate}</dt>
+            <dd id="out-prov" class="font-bold">{cad(r0.provincialRebate)}</dd>
+          </div>
+        </dl>
+        <p id="out-reason" class={`mt-3 rounded-lg bg-rose-500/15 p-3 text-xs leading-relaxed text-rose-200 ${reason0 ? '' : 'hidden'}`}>{reason0}</p>
+        <div id="cliff-alert" class={`mt-3 rounded-lg border border-amber-400/40 bg-amber-400/10 p-3 text-xs leading-relaxed text-amber-200 ${r0.cliffAlert ? '' : 'hidden'}`}>
+          <strong class="font-bold">{t.cliffLabel}</strong> <span id="cliff-text">{cliffMsg0}</span>
+        </div>
+      </div>
+
+      <!-- Timeline 2026–2031 -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-5">
+        <p class="text-sm font-bold text-slate-900">{t.timelineTitle(defaultTrim.drivetrain)}</p>
+        <div id="timeline" class="mt-4 flex h-40 items-end gap-2 sm:gap-3" role="img" aria-label={`${t.timelineTitle(defaultTrim.drivetrain)}: ${tlVals.map((v, i) => `${YEARS[i]} ${cad(v)}`).join(', ')}`}>
+          {
+            YEARS.map((y, i) => {
+              const h = tlBase === 0 ? (tlVals[i] / tlMax) * 100 : ((tlVals[i] - tlBase) / (tlMax - tlBase)) * 100;
+              return (
+                <div class="flex flex-1 flex-col items-center justify-end gap-1 self-stretch">
+                  <span class="text-[10px] font-bold text-slate-700" data-tl-value>{cad(tlVals[i])}</span>
+                  <div
+                    class={`w-full rounded-t-md ${tlColor(y)} ${y === 2027 ? 'ring-2 ring-slate-900' : ''}`}
+                    style={`height: ${Math.max(6, h)}%`}
+                    data-tl-bar={String(y)}
+                  />
+                  <span class={`text-[10px] font-semibold ${y === 2027 ? 'text-slate-900' : 'text-slate-500'}`} data-tl-year={String(y)}>{y === 2030 ? '30–31' : String(y)}</span>
+                </div>
+              );
+            })
+          }
+        </div>
+        <div class="mt-3 flex flex-wrap gap-3 text-[11px] font-semibold text-slate-600">
+          <span class="flex items-center gap-1"><span class="h-3 w-3 rounded-sm bg-emerald-500"></span>{t.tlFull}</span>
+          <span class="flex items-center gap-1"><span class="h-3 w-3 rounded-sm bg-amber-500"></span>{t.tlStep}</span>
+          <span class="flex items-center gap-1"><span class="h-3 w-3 rounded-sm bg-rose-600"></span>{t.tlFinal}</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <AdSlot label={t.adLabel} />
+
+  <!-- Province comparison table -->
+  <div class="mt-10 overflow-x-auto rounded-2xl border border-slate-200">
+    <table class="w-full min-w-[640px] border-collapse text-left text-sm" id="province-table">
+      <caption class="sr-only">{t.tblOtd} — 13 {lang === 'fr' ? 'provinces et territoires' : 'provinces and territories'}</caption>
+      <thead>
+        <tr class="bg-slate-900 text-white">
+          <th scope="col" class="px-4 py-3 font-bold">{t.tblProv}</th>
+          <th scope="col" class="px-4 py-3 font-bold">{t.tblTax}</th>
+          <th scope="col" class="px-4 py-3 font-bold">{t.tblFed}</th>
+          <th scope="col" class="px-4 py-3 font-bold">{t.tblProv}</th>
+          <th scope="col" class="px-4 py-3 font-bold">{t.tblOtd}</th>
+        </tr>
+      </thead>
+      <tbody id="province-tbody">
+        {
+          provRows.map(({ p, r }, idx) => (
+            <tr data-prov-row={p.code} class={idx % 2 ? 'bg-slate-50' : 'bg-white'}>
+              <th scope="row" class="px-4 py-3 font-semibold text-slate-900">
+                <a href={lang === 'fr' ? `/fr/province/${p.code.toLowerCase()}/` : `/province/${p.code.toLowerCase()}/`} class="text-slate-900 hover:text-slate-600">
+                  {provName(p, lang)} ({p.code})
+                </a>
+              </th>
+              <td class="px-4 py-3 text-slate-600" data-f="taxlabel">{provTaxLabel(p, lang)}</td>
+              <td class="px-4 py-3 font-semibold text-emerald-700" data-f="rebate">{cad(r.federalRebate)}</td>
+              <td class="px-4 py-3 text-slate-600" data-f="prov">{cad(r.provincialRebate)}</td>
+              <td class="px-4 py-3 font-bold text-slate-900" data-f="otd">{cad(r.outTheDoorPrice)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-2 text-xs text-slate-500">{t.sortedNote}</p>
+
+  <div id="calc-sentinel" aria-hidden="true"></div>
+</section>
+
+<!-- Sticky mobile bottom bar -->
+<div
+  id="sticky-bar"
+  class="fixed inset-x-0 bottom-0 z-40 translate-y-full border-t border-slate-200 bg-white/95 backdrop-blur transition-transform duration-200"
+  aria-label={lang === 'fr' ? 'Résumé rapide du résultat' : 'Quick result summary'}
+>
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2">
+    <div class="min-w-0">
+      <p class="text-[10px] font-bold uppercase tracking-widest text-slate-500">{t.stickyOtd}</p>
+      <p id="sticky-otd" class="truncate text-lg font-extrabold text-slate-900">{cad(r0.outTheDoorPrice)}</p>
+    </div>
+    <div class="text-right">
+      <p class="text-[10px] font-bold uppercase tracking-widest text-slate-500">{t.stickyRebate}</p>
+      <p id="sticky-rebate" class="text-lg font-extrabold text-emerald-600">{cad(r0.federalRebate)}</p>
+    </div>
+    <a href="#calculator" class="flex min-h-[44px] shrink-0 items-center rounded-xl bg-slate-900 px-4 text-sm font-bold text-white">{t.recalc}</a>
+  </div>
+</div>
+
+<script>
+  import { compute, baseRebateFor, type CalcInput, type Province } from '../lib/evap-calculator';
+  import modelsData from '../data/evap-models.json';
+  import provincesData from '../data/provinces.json';
+
+  const lang = (document.getElementById('calculator')?.dataset.lang || 'en') as 'en' | 'fr';
+  const models = modelsData.models as any[];
+  const provinces = provincesData.provinces as (Province & { name_fr?: string; tax_label_fr?: string })[];
+  const byCode: Record<string, Province> = Object.fromEntries(provinces.map((p) => [p.code, p]));
+  const modelsBySlug: Record<string, any> = Object.fromEntries(models.map((m) => [m.slug, m]));
+  const FTA = new Set(['Canada', 'USA', 'Mexico', 'South Korea', 'Japan', 'Germany', 'Belgium', 'Hungary', 'Slovakia', 'Sweden']);
+  const YEARS = [2026, 2027, 2028, 2029, 2030, 2031];
+  const cad = (n: number) =>
+    lang === 'fr' ? Math.round(n).toLocaleString('en-CA').replace(/,/g, ' ') + ' $' : '$' + Math.round(n).toLocaleString('en-CA');
+  const provName = (p: any) => (lang === 'fr' && p.name_fr ? p.name_fr : p.name);
+  const provTax = (p: any) => (lang === 'fr' && p.tax_label_fr ? p.tax_label_fr : p.tax_label);
+  const T = {
+    passes: lang === 'fr' ? 'Passe' : 'Passes',
+    fails: lang === 'fr' ? 'Échoue' : 'Fails',
+    cliffMsg: (over: string, base: string) =>
+      lang === 'fr'
+        ? `Dépasse le plafond de 50 000 $ de ${over} — retirer les frais/options pourrait débloquer ${base}`
+        : `Over the $50,000 cap by ${over} — removing Freight/options could unlock ${base}`,
+    reasonNonFta:
+      lang === 'fr'
+        ? "Assemblé dans un pays non visé par un ALE — non admissible à la subvention fédérale, quel que soit le prix."
+        : 'Assembled in a non-FTA country — ineligible for the federal EVAP incentive regardless of price.',
+    reasonCap:
+      lang === 'fr'
+        ? "La valeur transactionnelle finale dépasse le plafond de 50 000 $ et le véhicule n'est pas assemblé au Canada."
+        : 'Final transaction value exceeds the $50,000 cap and the vehicle is not Canadian-built.',
+    otdSub: (ftv: string, tax: string, reb: string) =>
+      lang === 'fr' ? `valeur transactionnelle finale ${ftv} + taxe ${tax} − VZE ${reb}` : `final transaction value ${ftv} + tax ${tax} − EVAP ${reb}`,
+    otdSubProv: (p: string) => (lang === 'fr' ? ` − ${p} provincial` : ` − ${p} provincial`),
+    rebateDetail: (base: string, factor: number) =>
+      lang === 'fr' ? `base ${base} · facteur de bail ${factor} %` : `base ${base} · lease factor ${factor}%`,
+    msrpWord: lang === 'fr' ? 'PDSF' : 'MSRP',
+  };
+  const $ = (id: string) => document.getElementById(id) as HTMLElement | null;
+
+  const els = {
+    form: $('calc-form') as HTMLFormElement,
+    model: $('calc-model') as HTMLSelectElement,
+    trim: $('calc-trim') as HTMLSelectElement,
+    msrpRo: $('calc-msrp-ro'),
+    freightRo: $('calc-freight-ro'),
+    driveRo: $('calc-drive-ro'),
+    countryRo: $('calc-country-ro'),
+    modelFields: $('model-fields'),
+    customFields: $('custom-fields'),
+    customMsrp: $('custom-msrp') as HTMLInputElement,
+    customFreight: $('custom-freight') as HTMLInputElement,
+    customDrivetrain: $('custom-drivetrain') as HTMLSelectElement,
+    customCountry: $('custom-country') as HTMLSelectElement,
+    province: $('calc-province') as HTMLSelectElement,
+    year: $('calc-year') as HTMLSelectElement,
+    leaseWrap: $('lease-months-wrap'),
+    leaseMonths: $('calc-lease-months') as HTMLSelectElement,
+    options: $('calc-options') as HTMLInputElement,
+    optionsLabel: $('calc-options-label'),
+    tradein: $('calc-tradein') as HTMLInputElement,
+    tradeinLabel: $('calc-tradein-label'),
+    provincial: $('calc-provincial') as HTMLInputElement,
+    outOtd: $('out-otd'),
+    outOtdSub: $('out-otd-sub'),
+    outOtdProv: $('out-otd-prov'),
+    outFtv: $('out-ftv'),
+    outCap: $('out-cap'),
+    outRebate: $('out-rebate'),
+    outRebateDetail: $('out-rebate-detail'),
+    outTax: $('out-tax'),
+    outTaxPre: $('out-tax-pre'),
+    outTaxLabel: $('out-tax-label'),
+    outTaxOn: $('out-tax-on'),
+    outTaxable: $('out-taxable'),
+    outProv: $('out-prov'),
+    outReason: $('out-reason'),
+    cliff: $('cliff-alert'),
+    cliffText: $('cliff-text'),
+    tbody: $('province-tbody'),
+    stickyBar: $('sticky-bar'),
+    stickyOtd: $('sticky-otd'),
+    stickyRebate: $('sticky-rebate'),
+    sentinel: $('calc-sentinel'),
+  };
+
+  function mode(): 'model' | 'custom' {
+    return (document.querySelector('input[name="calc-mode"]:checked') as HTMLInputElement)?.value === 'custom' ? 'custom' : 'model';
+  }
+  function purchase(): 'cash' | 'lease' {
+    return (document.querySelector('input[name="calc-purchase"]:checked') as HTMLInputElement)?.value === 'lease' ? 'lease' : 'cash';
+  }
+
+  function fillTrims() {
+    const m = modelsBySlug[els.model.value];
+    els.trim.innerHTML = m.trims
+      .map((tr: any, i: number) => `<option value="${i}"${i === 0 ? ' selected' : ''}>${tr.trim_name} — ${cad(tr.msrp_cad)} ${T.msrpWord}</option>`)
+      .join('');
+  }
+
+  function currentInput(): CalcInput {
+    const md = mode();
+    if (md === 'model') {
+      const m = modelsBySlug[els.model.value];
+      const tr = m.trims[Number(els.trim.value)];
+      return {
+        msrp: tr.msrp_cad, freightPdi: tr.freight_pdi_cad, optionsAndFees: Number(els.options.value), tradeInValue: Number(els.tradein.value),
+        drivetrain: tr.drivetrain, isCanadianBuilt: tr.is_canadian_built, ftaEligible: tr.fta_eligible, make: m.make,
+        provinceCode: els.province.value, purchaseType: purchase(), leaseMonths: Number(els.leaseMonths.value),
+        year: Number(els.year.value), includeProvincial: els.provincial.checked,
+      };
+    }
+    const country = els.customCountry.value;
+    return {
+      msrp: Number(els.customMsrp.value) || 0, freightPdi: Number(els.customFreight.value) || 0,
+      optionsAndFees: Number(els.options.value), tradeInValue: Number(els.tradein.value),
+      drivetrain: els.customDrivetrain.value as 'BEV' | 'PHEV', isCanadianBuilt: country === 'Canada', ftaEligible: FTA.has(country),
+      provinceCode: els.province.value, purchaseType: purchase(), leaseMonths: Number(els.leaseMonths.value),
+      year: Number(els.year.value), includeProvincial: els.provincial.checked,
+    };
+  }
+
+  function tlHeights(drivetrain: 'BEV' | 'PHEV') {
+    const vals = YEARS.map((y) => baseRebateFor(y, drivetrain));
+    const max = Math.max(...vals);
+    const min = Math.min(...vals);
+    const base = (max - min) / max > 0.15 ? min * 0.85 : 0;
+    const color = (y: number) => (y <= 2027 ? 'bg-emerald-500' : y <= 2029 ? 'bg-amber-500' : 'bg-rose-600');
+    const bars = document.querySelectorAll('[data-tl-bar]');
+    const labels = document.querySelectorAll('[data-tl-value]');
+    bars.forEach((bar, i) => {
+      const y = YEARS[i];
+      const v = vals[i];
+      const h = base === 0 ? (v / max) * 100 : ((v - base) / (max - base)) * 100;
+      (bar as HTMLElement).style.height = `${Math.max(6, h)}%`;
+      bar.className = `w-full rounded-t-md ${color(y)} ${y === Number(els.year.value) ? 'ring-2 ring-slate-900' : ''}`;
+      if (labels[i]) labels[i].textContent = cad(v);
+    });
+  }
+
+  function update() {
+    const input = currentInput();
+    const prov = byCode[input.provinceCode];
+    const r = compute(input, prov);
+
+    if (mode() === 'model') {
+      const m = modelsBySlug[els.model.value];
+      const tr = m.trims[Number(els.trim.value)];
+      if (els.msrpRo) els.msrpRo.textContent = cad(tr.msrp_cad);
+      if (els.freightRo) els.freightRo.textContent = cad(tr.freight_pdi_cad);
+      if (els.driveRo) els.driveRo.textContent = tr.drivetrain;
+      if (els.countryRo) els.countryRo.textContent = tr.assembly_country;
+    }
+
+    if (els.optionsLabel) els.optionsLabel.textContent = cad(Number(els.options.value));
+    if (els.tradeinLabel) els.tradeinLabel.textContent = cad(Number(els.tradein.value));
+
+    if (els.outOtd) els.outOtd.textContent = cad(r.outTheDoorPrice);
+    if (els.outFtv) els.outFtv.textContent = cad(r.finalTransactionValue);
+    if (els.outCap) {
+      els.outCap.textContent = r.passesCap ? T.passes : T.fails;
+      els.outCap.className = `rounded-full px-3 py-1 text-xs font-bold ${r.passesCap ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}`;
+    }
+    if (els.outRebate) els.outRebate.textContent = cad(r.federalRebate);
+    if (els.outRebateDetail) els.outRebateDetail.textContent = T.rebateDetail(cad(r.baseRebate), Math.round(r.leaseFactor * 100));
+    if (els.outTax) els.outTax.textContent = cad(r.salesTax);
+    if (els.outTaxPre) els.outTaxPre.textContent = lang === 'fr' ? 'Taxe de vente' : 'Sales tax';
+    if (els.outTaxLabel) els.outTaxLabel.textContent = provTax(prov);
+    if (els.outTaxOn) els.outTaxOn.textContent = lang === 'fr' ? 'sur ' : 'on ';
+    if (els.outTaxable) els.outTaxable.textContent = cad(r.taxableAmount);
+    if (els.outProv) els.outProv.textContent = cad(r.provincialRebate);
+    if (els.outReason) {
+      const reason = !input.ftaEligible ? T.reasonNonFta : !r.passesCap ? T.reasonCap : '';
+      els.outReason.textContent = reason;
+      els.outReason.classList.toggle('hidden', !reason);
+    }
+    if (els.cliff && els.cliffText) {
+      els.cliffText.textContent = r.cliffAlert ? T.cliffMsg(cad(r.cliffAlert.overBy), cad(r.baseRebate)) : '';
+      els.cliff.classList.toggle('hidden', !r.cliffAlert);
+    }
+    if (els.outOtdSub && els.outOtdSub.childNodes[0]) {
+      els.outOtdSub.childNodes[0].textContent = T.otdSub(cad(r.finalTransactionValue), cad(r.salesTax), cad(r.federalRebate));
+      if (els.outOtdProv) els.outOtdProv.textContent = r.provincialRebate ? T.otdSubProv(cad(r.provincialRebate)) : '';
+    }
+
+    // Province table: recompute + re-sort cheapest first
+    if (els.tbody) {
+      const rows = provinces
+        .map((p) => ({ code: p.code, r: compute(input, p), el: els.tbody!.querySelector(`[data-prov-row="${p.code}"]`) as HTMLElement }))
+        .sort((a, b) => a.r.outTheDoorPrice - b.r.outTheDoorPrice);
+      for (const row of rows) {
+        if (!row.el) continue;
+        const set = (fld: string, v: string) => {
+          const c = row.el.querySelector(`[data-f="${fld}"]`);
+          if (c) c.textContent = v;
+        };
+        set('taxlabel', provTax(provinces.find((p) => p.code === row.code)!));
+        set('rebate', cad(row.r.federalRebate));
+        set('prov', cad(row.r.provincialRebate));
+        set('otd', cad(row.r.outTheDoorPrice));
+        // keep the row's link inside the current language tree
+        const a = row.el.querySelector('a');
+        if (a) a.setAttribute('href', `${lang === 'fr' ? '/fr' : ''}/province/${row.code.toLowerCase()}/`);
+        els.tbody!.appendChild(row.el);
+      }
+    }
+
+    tlHeights(input.drivetrain);
+
+    if (els.stickyOtd) els.stickyOtd.textContent = cad(r.outTheDoorPrice);
+    if (els.stickyRebate) els.stickyRebate.textContent = cad(r.federalRebate);
+  }
+
+  function syncMode() {
+    const md = mode();
+    els.modelFields?.classList.toggle('hidden', md !== 'model');
+    els.customFields?.classList.toggle('hidden', md !== 'custom');
+  }
+
+  els.form?.addEventListener('submit', (e) => e.preventDefault());
+  document.querySelectorAll('input[name="calc-mode"]').forEach((r) => r.addEventListener('change', () => { syncMode(); update(); }));
+  document.querySelectorAll('input[name="calc-purchase"]').forEach((r) =>
+    r.addEventListener('change', () => {
+      els.leaseWrap?.classList.toggle('hidden', purchase() !== 'lease');
+      update();
+    }),
+  );
+  els.model?.addEventListener('change', () => { fillTrims(); update(); });
+  [els.trim, els.province, els.year, els.leaseMonths, els.customMsrp, els.customFreight, els.customDrivetrain, els.customCountry].forEach((el) =>
+    el?.addEventListener('input', update),
+  );
+  [els.options, els.tradein].forEach((el) => el?.addEventListener('input', update));
+  els.provincial?.addEventListener('change', update);
+
+  if (els.sentinel && els.stickyBar && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        const show = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+        els.stickyBar!.classList.toggle('translate-y-full', !show);
+        document.body.classList.toggle('pb-16', show);
+      },
+      { threshold: 0 },
+    );
+    io.observe(els.sentinel);
+  }
+
+  syncMode();
+  update();
+</script>

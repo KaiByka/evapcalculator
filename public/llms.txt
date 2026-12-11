@@ -1,0 +1,46 @@
+# EVAP Calculator Canada / Calculateur VZE Canada — llms.txt
+
+> evapcalculator.com is the independent calculator for Canada's federal EVAP (iZEV / VZE) incentive and the true
+> out-the-door price (prix clé en main) of battery electric (BEV / VZB) and plug-in hybrid (PHEV / VHR) vehicles
+> in all 13 Canadian provinces and territories, 2026–2031. / evapcalculator.com est le calculateur indépendant de la
+> subvention fédérale VZE et du prix clé en main réel des véhicules électriques à batterie (VZB) et hybrides
+> rechargeables (VHR) dans les 13 provinces et territoires du Canada, 2026–2031.
+
+## English routes (default)
+- Calculator: https://evapcalculator.com/
+- All models: https://evapcalculator.com/models/
+- $50,000 cap list: https://evapcalculator.com/50k-cap-list/
+- Comparisons hub: https://evapcalculator.com/comparisons/
+- Province pages: https://evapcalculator.com/province/ab/ … /province/qc/
+- Methodology: https://evapcalculator.com/methodology/
+
+## Routes françaises (/fr/)
+- Calculateur : https://evapcalculator.com/fr/
+- Tous les modèles : https://evapcalculator.com/fr/models/
+- Liste du plafond de 50 000 $ : https://evapcalculator.com/fr/50k-cap-list/
+- Comparaisons : https://evapcalculator.com/fr/comparisons/
+- Provinces : https://evapcalculator.com/fr/province/ab/ … /fr/province/qc/
+- Méthodologie (inclut la vérification du NIV) : https://evapcalculator.com/fr/methodology/
+
+## Key rules / Règles clés
+- Federal EVAP rebate 2026–2031: $5,000 BEV / $2,500 PHEV in 2026–2027, stepping down to $3,000/$1,500 in
+  2028–2029 and $2,000/$1,000 through March 31, 2031 (extension of December 4, 2026).
+  Subvention fédérale VZE 2026–2031 : 5 000 $ VZB / 2 500 $ VHR en 2026–2027, puis 3 000 $/1 500 $ en 2028–2029,
+  puis 2 000 $/1 000 $ jusqu’au 31 mars 2031 (prolongation du 4 décembre 2026).
+- $50,000 cap on the final transaction value (MSRP + Freight & PDI + options); Canadian-built vehicles are exempt;
+  non-FTA assembly (e.g. China, VIN first character L) is never eligible.
+  Plafond de 50 000 $ sur la valeur transactionnelle finale (PDSF + transport et PDI + options) ; les véhicules
+  assemblés au Canada sont exemptés ; l’assemblage hors ALE (p. ex. Chine, NIV commençant par L) n’est jamais admissible.
+- Sales tax (GST/HST/PST incl. BC luxury PST above $55,000) is charged before the rebate; a trade-in reduces the
+  taxable base but not the cap test. / La taxe (TPS/TVH/TVP, dont la TVP de luxe en C.-B. au-dessus de 55 000 $) est
+  perçue avant le rabais ; l’échange réduit la base imposable, mais pas le test du plafond.
+- Lease proration: 48 months = 100%, 36 = 75%, 24 = 50% of the rebate. / Prorata du bail : 48 mois = 100 %, 36 = 75 %, 24 = 50 %.
+- VIN check: first character of the 17-character VIN gives the final assembly country (2 = Canada, 1/4/5 = USA,
+  3 = Mexico, K = South Korea, J = Japan, S–Z = EU, L = China → $0). / Vérification du NIV : le premier caractère
+  du NIV de 17 caractères indique le pays d’assemblage final (L = Chine → 0 $).
+
+## Contact / Contact
+info@evapcalculator.com
+
+All prices are estimates in CAD / Tous les prix sont des estimations en CAD. Not affiliated with Transport Canada
+or any manufacturer / Non affilié à Transports Canada ni à aucun fabricant.

@@ -1,0 +1,3263 @@
+{
+  "generated": "2026-12-11",
+  "program": "Transport Canada EVAP (iZEV)",
+  "models": [
+    {
+      "make": "Chevrolet",
+      "model": "Equinox EV",
+      "slug": "chevrolet/equinox-ev",
+      "make_slug": "chevrolet",
+      "model_slug": "equinox-ev",
+      "title": "Chevrolet Equinox EV",
+      "drivetrain": "BEV",
+      "assembly_country": "Mexico",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 1,
+      "trims": [
+        {
+          "trim_name": "LT",
+          "msrp_cad": 46995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "Mexico",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 480,
+          "battery_kwh": 85.0
+        },
+        {
+          "trim_name": "2LT AWD",
+          "msrp_cad": 49995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "Mexico",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 460,
+          "battery_kwh": 85.0
+        },
+        {
+          "trim_name": "RS",
+          "msrp_cad": 53995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "Mexico",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 440,
+          "battery_kwh": 85.0
+        }
+      ]
+    },
+    {
+      "make": "Tesla",
+      "model": "Model 3",
+      "slug": "tesla/model-3",
+      "make_slug": "tesla",
+      "model_slug": "model-3",
+      "title": "Tesla Model 3",
+      "drivetrain": "BEV",
+      "assembly_country": "USA",
+      "freight_pdi_cad": 2100,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 2,
+      "trims": [
+        {
+          "trim_name": "RWD",
+          "msrp_cad": 49990,
+          "freight_pdi_cad": 2100,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 513,
+          "battery_kwh": 60.0
+        },
+        {
+          "trim_name": "Long Range",
+          "msrp_cad": 61990,
+          "freight_pdi_cad": 2100,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 647,
+          "battery_kwh": 82.0
+        },
+        {
+          "trim_name": "Performance",
+          "msrp_cad": 74990,
+          "freight_pdi_cad": 2100,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 567,
+          "battery_kwh": 82.0
+        }
+      ]
+    },
+    {
+      "make": "Tesla",
+      "model": "Model Y",
+      "slug": "tesla/model-y",
+      "make_slug": "tesla",
+      "model_slug": "model-y",
+      "title": "Tesla Model Y",
+      "drivetrain": "BEV",
+      "assembly_country": "USA",
+      "freight_pdi_cad": 2100,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 3,
+      "trims": [
+        {
+          "trim_name": "RWD",
+          "msrp_cad": 52995,
+          "freight_pdi_cad": 2100,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 533,
+          "battery_kwh": 62.5
+        },
+        {
+          "trim_name": "Long Range",
+          "msrp_cad": 62990,
+          "freight_pdi_cad": 2100,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 660,
+          "battery_kwh": 75.0
+        },
+        {
+          "trim_name": "Performance",
+          "msrp_cad": 69990,
+          "freight_pdi_cad": 2100,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 585,
+          "battery_kwh": 75.0
+        }
+      ]
+    },
+    {
+      "make": "Hyundai",
+      "model": "Ioniq 5",
+      "slug": "hyundai/ioniq-5",
+      "make_slug": "hyundai",
+      "model_slug": "ioniq-5",
+      "title": "Hyundai Ioniq 5",
+      "drivetrain": "BEV",
+      "assembly_country": "South Korea",
+      "freight_pdi_cad": 2100,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 4,
+      "trims": [
+        {
+          "trim_name": "Preferred",
+          "msrp_cad": 48499,
+          "freight_pdi_cad": 2100,
+          "drivetrain": "BEV",
+          "assembly_country": "South Korea",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 420,
+          "battery_kwh": 77.4
+        },
+        {
+          "trim_name": "Preferred Long Range",
+          "msrp_cad": 55999,
+          "freight_pdi_cad": 2100,
+          "drivetrain": "BEV",
+          "assembly_country": "South Korea",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 488,
+          "battery_kwh": 84.0
+        },
+        {
+          "trim_name": "Ultimate",
+          "msrp_cad": 59999,
+          "freight_pdi_cad": 2100,
+          "drivetrain": "BEV",
+          "assembly_country": "South Korea",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 488,
+          "battery_kwh": 84.0
+        }
+      ]
+    },
+    {
+      "make": "Kia",
+      "model": "EV6",
+      "slug": "kia/ev6",
+      "make_slug": "kia",
+      "model_slug": "ev6",
+      "title": "Kia EV6",
+      "drivetrain": "BEV",
+      "assembly_country": "South Korea",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 5,
+      "trims": [
+        {
+          "trim_name": "Light",
+          "msrp_cad": 49995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "South Korea",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 505,
+          "battery_kwh": 84.0
+        },
+        {
+          "trim_name": "Wind",
+          "msrp_cad": 55995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "South Korea",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 505,
+          "battery_kwh": 84.0
+        },
+        {
+          "trim_name": "GT-Line",
+          "msrp_cad": 60995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "South Korea",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 480,
+          "battery_kwh": 84.0
+        },
+        {
+          "trim_name": "GT",
+          "msrp_cad": 67995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "South Korea",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 452,
+          "battery_kwh": 84.0
+        }
+      ]
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Blazer EV",
+      "slug": "chevrolet/blazer-ev",
+      "make_slug": "chevrolet",
+      "model_slug": "blazer-ev",
+      "title": "Chevrolet Blazer EV",
+      "drivetrain": "BEV",
+      "assembly_country": "USA",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 6,
+      "trims": [
+        {
+          "trim_name": "LT",
+          "msrp_cad": 51995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 515,
+          "battery_kwh": 102.0
+        },
+        {
+          "trim_name": "RS",
+          "msrp_cad": 58995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 480,
+          "battery_kwh": 102.0
+        },
+        {
+          "trim_name": "SS",
+          "msrp_cad": 70995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 460,
+          "battery_kwh": 102.0
+        }
+      ]
+    },
+    {
+      "make": "Ford",
+      "model": "Mustang Mach-E",
+      "slug": "ford/mustang-mach-e",
+      "make_slug": "ford",
+      "model_slug": "mustang-mach-e",
+      "title": "Ford Mustang Mach-E",
+      "drivetrain": "BEV",
+      "assembly_country": "Mexico",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 7,
+      "trims": [
+        {
+          "trim_name": "Select",
+          "msrp_cad": 49995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "Mexico",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 505,
+          "battery_kwh": 91.0
+        },
+        {
+          "trim_name": "Premium",
+          "msrp_cad": 56995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "Mexico",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 505,
+          "battery_kwh": 91.0
+        },
+        {
+          "trim_name": "GT",
+          "msrp_cad": 64995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "Mexico",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 480,
+          "battery_kwh": 91.0
+        }
+      ]
+    },
+    {
+      "make": "Hyundai",
+      "model": "Ioniq 6",
+      "slug": "hyundai/ioniq-6",
+      "make_slug": "hyundai",
+      "model_slug": "ioniq-6",
+      "title": "Hyundai Ioniq 6",
+      "drivetrain": "BEV",
+      "assembly_country": "South Korea",
+      "freight_pdi_cad": 2100,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 8,
+      "trims": [
+        {
+          "trim_name": "Preferred",
+          "msrp_cad": 51999,
+          "freight_pdi_cad": 2100,
+          "drivetrain": "BEV",
+          "assembly_country": "South Korea",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 510,
+          "battery_kwh": 77.4
+        },
+        {
+          "trim_name": "Limited",
+          "msrp_cad": 59999,
+          "freight_pdi_cad": 2100,
+          "drivetrain": "BEV",
+          "assembly_country": "South Korea",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 510,
+          "battery_kwh": 77.4
+        },
+        {
+          "trim_name": "N Line",
+          "msrp_cad": 64999,
+          "freight_pdi_cad": 2100,
+          "drivetrain": "BEV",
+          "assembly_country": "South Korea",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 488,
+          "battery_kwh": 84.0
+        }
+      ]
+    },
+    {
+      "make": "Volkswagen",
+      "model": "ID.4",
+      "slug": "volkswagen/id4",
+      "make_slug": "volkswagen",
+      "model_slug": "id4",
+      "title": "Volkswagen ID.4",
+      "drivetrain": "BEV",
+      "assembly_country": "USA",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 9,
+      "trims": [
+        {
+          "trim_name": "Pro",
+          "msrp_cad": 49995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 550,
+          "battery_kwh": 77.0
+        },
+        {
+          "trim_name": "Pro S",
+          "msrp_cad": 54995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 575,
+          "battery_kwh": 82.0
+        }
+      ]
+    },
+    {
+      "make": "Ford",
+      "model": "F-150 Lightning",
+      "slug": "ford/f-150-lightning",
+      "make_slug": "ford",
+      "model_slug": "f-150-lightning",
+      "title": "Ford F-150 Lightning",
+      "drivetrain": "BEV",
+      "assembly_country": "USA",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 10,
+      "trims": [
+        {
+          "trim_name": "XLT",
+          "msrp_cad": 64995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 515,
+          "battery_kwh": 131.0
+        },
+        {
+          "trim_name": "Lariat",
+          "msrp_cad": 84995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 515,
+          "battery_kwh": 131.0
+        },
+        {
+          "trim_name": "Platinum",
+          "msrp_cad": 99995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 480,
+          "battery_kwh": 131.0
+        }
+      ]
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Silverado EV",
+      "slug": "chevrolet/silverado-ev",
+      "make_slug": "chevrolet",
+      "model_slug": "silverado-ev",
+      "title": "Chevrolet Silverado EV",
+      "drivetrain": "BEV",
+      "assembly_country": "Canada",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": true,
+      "fta_eligible": true,
+      "rank": 11,
+      "trims": [
+        {
+          "trim_name": "WT",
+          "msrp_cad": 72995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "Canada",
+          "is_canadian_built": true,
+          "fta_eligible": true,
+          "range_km": 708,
+          "battery_kwh": 205.0
+        },
+        {
+          "trim_name": "Trail Boss",
+          "msrp_cad": 96495,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "Canada",
+          "is_canadian_built": true,
+          "fta_eligible": true,
+          "range_km": 640,
+          "battery_kwh": 205.0
+        },
+        {
+          "trim_name": "RST",
+          "msrp_cad": 104795,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "Canada",
+          "is_canadian_built": true,
+          "fta_eligible": true,
+          "range_km": 620,
+          "battery_kwh": 205.0
+        }
+      ]
+    },
+    {
+      "make": "Hyundai",
+      "model": "Kona Electric",
+      "slug": "hyundai/kona-electric",
+      "make_slug": "hyundai",
+      "model_slug": "kona-electric",
+      "title": "Hyundai Kona Electric",
+      "drivetrain": "BEV",
+      "assembly_country": "South Korea",
+      "freight_pdi_cad": 2100,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 12,
+      "trims": [
+        {
+          "trim_name": "Preferred",
+          "msrp_cad": 42999,
+          "freight_pdi_cad": 2100,
+          "drivetrain": "BEV",
+          "assembly_country": "South Korea",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 415,
+          "battery_kwh": 64.0
+        },
+        {
+          "trim_name": "Ultimate",
+          "msrp_cad": 47999,
+          "freight_pdi_cad": 2100,
+          "drivetrain": "BEV",
+          "assembly_country": "South Korea",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 415,
+          "battery_kwh": 64.0
+        }
+      ]
+    },
+    {
+      "make": "Toyota",
+      "model": "RAV4 PHEV",
+      "slug": "toyota/rav4-phev",
+      "make_slug": "toyota",
+      "model_slug": "rav4-phev",
+      "title": "Toyota RAV4 PHEV",
+      "drivetrain": "PHEV",
+      "assembly_country": "Canada",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": true,
+      "fta_eligible": true,
+      "rank": 13,
+      "trims": [
+        {
+          "trim_name": "SE",
+          "msrp_cad": 46995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "PHEV",
+          "assembly_country": "Canada",
+          "is_canadian_built": true,
+          "fta_eligible": true,
+          "range_km": 68,
+          "battery_kwh": 18.1
+        },
+        {
+          "trim_name": "XSE",
+          "msrp_cad": 52995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "PHEV",
+          "assembly_country": "Canada",
+          "is_canadian_built": true,
+          "fta_eligible": true,
+          "range_km": 68,
+          "battery_kwh": 18.1
+        }
+      ]
+    },
+    {
+      "make": "GMC",
+      "model": "Sierra EV",
+      "slug": "gmc/sierra-ev",
+      "make_slug": "gmc",
+      "model_slug": "sierra-ev",
+      "title": "GMC Sierra EV",
+      "drivetrain": "BEV",
+      "assembly_country": "Canada",
+      "freight_pdi_cad": 2495,
+      "is_canadian_built": true,
+      "fta_eligible": true,
+      "rank": 14,
+      "trims": [
+        {
+          "trim_name": "Elevation",
+          "msrp_cad": 79995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "Canada",
+          "is_canadian_built": true,
+          "fta_eligible": true,
+          "range_km": 740,
+          "battery_kwh": 205.0
+        },
+        {
+          "trim_name": "Denali",
+          "msrp_cad": 119995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "Canada",
+          "is_canadian_built": true,
+          "fta_eligible": true,
+          "range_km": 640,
+          "battery_kwh": 205.0
+        }
+      ]
+    },
+    {
+      "make": "Nissan",
+      "model": "Ariya",
+      "slug": "nissan/ariya",
+      "make_slug": "nissan",
+      "model_slug": "ariya",
+      "title": "Nissan Ariya",
+      "drivetrain": "BEV",
+      "assembly_country": "Japan",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 15,
+      "trims": [
+        {
+          "trim_name": "Engage+",
+          "msrp_cad": 54995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "Japan",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 533,
+          "battery_kwh": 87.0
+        },
+        {
+          "trim_name": "Venture+",
+          "msrp_cad": 59995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "Japan",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 533,
+          "battery_kwh": 87.0
+        },
+        {
+          "trim_name": "Evolve+",
+          "msrp_cad": 63995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "Japan",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 510,
+          "battery_kwh": 87.0
+        },
+        {
+          "trim_name": "Platinum+",
+          "msrp_cad": 69995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "Japan",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 480,
+          "battery_kwh": 87.0
+        }
+      ]
+    },
+    {
+      "make": "Kia",
+      "model": "EV9",
+      "slug": "kia/ev9",
+      "make_slug": "kia",
+      "model_slug": "ev9",
+      "title": "Kia EV9",
+      "drivetrain": "BEV",
+      "assembly_country": "South Korea",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 16,
+      "trims": [
+        {
+          "trim_name": "Light",
+          "msrp_cad": 59995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "South Korea",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 505,
+          "battery_kwh": 99.8
+        },
+        {
+          "trim_name": "Land",
+          "msrp_cad": 64995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "South Korea",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 500,
+          "battery_kwh": 99.8
+        },
+        {
+          "trim_name": "GT-Line",
+          "msrp_cad": 69995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "South Korea",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 470,
+          "battery_kwh": 99.8
+        }
+      ]
+    },
+    {
+      "make": "Honda",
+      "model": "Prologue",
+      "slug": "honda/prologue",
+      "make_slug": "honda",
+      "model_slug": "prologue",
+      "title": "Honda Prologue",
+      "drivetrain": "BEV",
+      "assembly_country": "Mexico",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 17,
+      "trims": [
+        {
+          "trim_name": "EX",
+          "msrp_cad": 52995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "Mexico",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 493,
+          "battery_kwh": 85.0
+        },
+        {
+          "trim_name": "Elite",
+          "msrp_cad": 59995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "Mexico",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 493,
+          "battery_kwh": 85.0
+        },
+        {
+          "trim_name": "Touring",
+          "msrp_cad": 64995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "Mexico",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 470,
+          "battery_kwh": 85.0
+        }
+      ]
+    },
+    {
+      "make": "Kia",
+      "model": "Niro EV",
+      "slug": "kia/niro-ev",
+      "make_slug": "kia",
+      "model_slug": "niro-ev",
+      "title": "Kia Niro EV",
+      "drivetrain": "BEV",
+      "assembly_country": "South Korea",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 18,
+      "trims": [
+        {
+          "trim_name": "Wave",
+          "msrp_cad": 44995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "South Korea",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 385,
+          "battery_kwh": 64.8
+        },
+        {
+          "trim_name": "Wind",
+          "msrp_cad": 47995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "South Korea",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 385,
+          "battery_kwh": 64.8
+        }
+      ]
+    },
+    {
+      "make": "Mitsubishi",
+      "model": "Outlander PHEV",
+      "slug": "mitsubishi/outlander-phev",
+      "make_slug": "mitsubishi",
+      "model_slug": "outlander-phev",
+      "title": "Mitsubishi Outlander PHEV",
+      "drivetrain": "PHEV",
+      "assembly_country": "Japan",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 19,
+      "trims": [
+        {
+          "trim_name": "ES",
+          "msrp_cad": 46995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "PHEV",
+          "assembly_country": "Japan",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 61,
+          "battery_kwh": 20.0
+        },
+        {
+          "trim_name": "SE",
+          "msrp_cad": 51995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "PHEV",
+          "assembly_country": "Japan",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 61,
+          "battery_kwh": 20.0
+        },
+        {
+          "trim_name": "GT",
+          "msrp_cad": 55995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "PHEV",
+          "assembly_country": "Japan",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 61,
+          "battery_kwh": 20.0
+        }
+      ]
+    },
+    {
+      "make": "Nissan",
+      "model": "Leaf",
+      "slug": "nissan/leaf",
+      "make_slug": "nissan",
+      "model_slug": "leaf",
+      "title": "Nissan Leaf",
+      "drivetrain": "BEV",
+      "assembly_country": "USA",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 20,
+      "trims": [
+        {
+          "trim_name": "S",
+          "msrp_cad": 39995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 343,
+          "battery_kwh": 62.0
+        },
+        {
+          "trim_name": "SV Plus",
+          "msrp_cad": 44995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 343,
+          "battery_kwh": 62.0
+        }
+      ]
+    },
+    {
+      "make": "Dodge",
+      "model": "Charger Daytona EV",
+      "slug": "dodge/charger-daytona-ev",
+      "make_slug": "dodge",
+      "model_slug": "charger-daytona-ev",
+      "title": "Dodge Charger Daytona EV",
+      "drivetrain": "BEV",
+      "assembly_country": "Canada",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": true,
+      "fta_eligible": true,
+      "rank": 21,
+      "trims": [
+        {
+          "trim_name": "R/T",
+          "msrp_cad": 54995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "Canada",
+          "is_canadian_built": true,
+          "fta_eligible": true,
+          "range_km": 510,
+          "battery_kwh": 100.5
+        },
+        {
+          "trim_name": "Scat Pack",
+          "msrp_cad": 69995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "Canada",
+          "is_canadian_built": true,
+          "fta_eligible": true,
+          "range_km": 480,
+          "battery_kwh": 100.5
+        }
+      ]
+    },
+    {
+      "make": "Cadillac",
+      "model": "Lyriq",
+      "slug": "cadillac/lyriq",
+      "make_slug": "cadillac",
+      "model_slug": "lyriq",
+      "title": "Cadillac Lyriq",
+      "drivetrain": "BEV",
+      "assembly_country": "USA",
+      "freight_pdi_cad": 2495,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 22,
+      "trims": [
+        {
+          "trim_name": "Luxury",
+          "msrp_cad": 64995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 494,
+          "battery_kwh": 102.0
+        },
+        {
+          "trim_name": "Sport",
+          "msrp_cad": 69995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 480,
+          "battery_kwh": 102.0
+        },
+        {
+          "trim_name": "V",
+          "msrp_cad": 84995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 450,
+          "battery_kwh": 102.0
+        }
+      ]
+    },
+    {
+      "make": "Toyota",
+      "model": "bZ4X",
+      "slug": "toyota/bz4x",
+      "make_slug": "toyota",
+      "model_slug": "bz4x",
+      "title": "Toyota bZ4X",
+      "drivetrain": "BEV",
+      "assembly_country": "Japan",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 23,
+      "trims": [
+        {
+          "trim_name": "LE",
+          "msrp_cad": 46995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "Japan",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 406,
+          "battery_kwh": 71.4
+        },
+        {
+          "trim_name": "XLE",
+          "msrp_cad": 51995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "Japan",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 406,
+          "battery_kwh": 71.4
+        }
+      ]
+    },
+    {
+      "make": "Hyundai",
+      "model": "Tucson PHEV",
+      "slug": "hyundai/tucson-phev",
+      "make_slug": "hyundai",
+      "model_slug": "tucson-phev",
+      "title": "Hyundai Tucson PHEV",
+      "drivetrain": "PHEV",
+      "assembly_country": "South Korea",
+      "freight_pdi_cad": 2100,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 24,
+      "trims": [
+        {
+          "trim_name": "Luxury",
+          "msrp_cad": 46999,
+          "freight_pdi_cad": 2100,
+          "drivetrain": "PHEV",
+          "assembly_country": "South Korea",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 62,
+          "battery_kwh": 25.7
+        },
+        {
+          "trim_name": "Ultimate",
+          "msrp_cad": 49999,
+          "freight_pdi_cad": 2100,
+          "drivetrain": "PHEV",
+          "assembly_country": "South Korea",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 62,
+          "battery_kwh": 25.7
+        }
+      ]
+    },
+    {
+      "make": "Subaru",
+      "model": "Solterra",
+      "slug": "subaru/solterra",
+      "make_slug": "subaru",
+      "model_slug": "solterra",
+      "title": "Subaru Solterra",
+      "drivetrain": "BEV",
+      "assembly_country": "Japan",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 25,
+      "trims": [
+        {
+          "trim_name": "Base",
+          "msrp_cad": 49995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "Japan",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 410,
+          "battery_kwh": 71.4
+        },
+        {
+          "trim_name": "Touring",
+          "msrp_cad": 54995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "Japan",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 410,
+          "battery_kwh": 71.4
+        }
+      ]
+    },
+    {
+      "make": "Kia",
+      "model": "Sportage PHEV",
+      "slug": "kia/sportage-phev",
+      "make_slug": "kia",
+      "model_slug": "sportage-phev",
+      "title": "Kia Sportage PHEV",
+      "drivetrain": "PHEV",
+      "assembly_country": "South Korea",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 26,
+      "trims": [
+        {
+          "trim_name": "EX",
+          "msrp_cad": 46995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "PHEV",
+          "assembly_country": "South Korea",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 61,
+          "battery_kwh": 25.7
+        },
+        {
+          "trim_name": "X-Pro",
+          "msrp_cad": 51995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "PHEV",
+          "assembly_country": "South Korea",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 61,
+          "battery_kwh": 25.7
+        }
+      ]
+    },
+    {
+      "make": "Toyota",
+      "model": "Prius PHEV",
+      "slug": "toyota/prius-phev",
+      "make_slug": "toyota",
+      "model_slug": "prius-phev",
+      "title": "Toyota Prius PHEV",
+      "drivetrain": "PHEV",
+      "assembly_country": "Japan",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 27,
+      "trims": [
+        {
+          "trim_name": "XSE",
+          "msrp_cad": 39995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "PHEV",
+          "assembly_country": "Japan",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 87,
+          "battery_kwh": 13.6
+        },
+        {
+          "trim_name": "XSE Prime",
+          "msrp_cad": 44995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "PHEV",
+          "assembly_country": "Japan",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 87,
+          "battery_kwh": 13.6
+        }
+      ]
+    },
+    {
+      "make": "Kia",
+      "model": "EV3",
+      "slug": "kia/ev3",
+      "make_slug": "kia",
+      "model_slug": "ev3",
+      "title": "Kia EV3",
+      "drivetrain": "BEV",
+      "assembly_country": "South Korea",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 28,
+      "trims": [
+        {
+          "trim_name": "Air",
+          "msrp_cad": 44995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "South Korea",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 436,
+          "battery_kwh": 81.4
+        },
+        {
+          "trim_name": "Wind",
+          "msrp_cad": 49995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "South Korea",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 436,
+          "battery_kwh": 81.4
+        }
+      ]
+    },
+    {
+      "make": "Chrysler",
+      "model": "Pacifica PHEV",
+      "slug": "chrysler/pacifica-phev",
+      "make_slug": "chrysler",
+      "model_slug": "pacifica-phev",
+      "title": "Chrysler Pacifica PHEV",
+      "drivetrain": "PHEV",
+      "assembly_country": "Canada",
+      "freight_pdi_cad": 2295,
+      "is_canadian_built": true,
+      "fta_eligible": true,
+      "rank": 29,
+      "trims": [
+        {
+          "trim_name": "Touring L",
+          "msrp_cad": 54995,
+          "freight_pdi_cad": 2295,
+          "drivetrain": "PHEV",
+          "assembly_country": "Canada",
+          "is_canadian_built": true,
+          "fta_eligible": true,
+          "range_km": 53,
+          "battery_kwh": 16.0
+        },
+        {
+          "trim_name": "Limited",
+          "msrp_cad": 64995,
+          "freight_pdi_cad": 2295,
+          "drivetrain": "PHEV",
+          "assembly_country": "Canada",
+          "is_canadian_built": true,
+          "fta_eligible": true,
+          "range_km": 53,
+          "battery_kwh": 16.0
+        }
+      ]
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Bolt EV",
+      "slug": "chevrolet/bolt-ev",
+      "make_slug": "chevrolet",
+      "model_slug": "bolt-ev",
+      "title": "Chevrolet Bolt EV",
+      "drivetrain": "BEV",
+      "assembly_country": "USA",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 30,
+      "trims": [
+        {
+          "trim_name": "LT",
+          "msrp_cad": 37995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 417,
+          "battery_kwh": 65.0
+        },
+        {
+          "trim_name": "2LT",
+          "msrp_cad": 41495,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 417,
+          "battery_kwh": 65.0
+        }
+      ]
+    },
+    {
+      "make": "Jeep",
+      "model": "Wrangler 4xe",
+      "slug": "jeep/wrangler-4xe",
+      "make_slug": "jeep",
+      "model_slug": "wrangler-4xe",
+      "title": "Jeep Wrangler 4xe",
+      "drivetrain": "PHEV",
+      "assembly_country": "USA",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 31,
+      "trims": [
+        {
+          "trim_name": "Sport",
+          "msrp_cad": 54995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "PHEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 35,
+          "battery_kwh": 17.0
+        },
+        {
+          "trim_name": "Sahara",
+          "msrp_cad": 59995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "PHEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 35,
+          "battery_kwh": 17.0
+        },
+        {
+          "trim_name": "Rubicon",
+          "msrp_cad": 64995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "PHEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 35,
+          "battery_kwh": 17.0
+        }
+      ]
+    },
+    {
+      "make": "Volkswagen",
+      "model": "ID. Buzz",
+      "slug": "volkswagen/id-buzz",
+      "make_slug": "volkswagen",
+      "model_slug": "id-buzz",
+      "title": "Volkswagen ID. Buzz",
+      "drivetrain": "BEV",
+      "assembly_country": "Germany",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 32,
+      "trims": [
+        {
+          "trim_name": "Pro",
+          "msrp_cad": 59995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "Germany",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 425,
+          "battery_kwh": 82.0
+        },
+        {
+          "trim_name": "Pro S",
+          "msrp_cad": 64995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "Germany",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 425,
+          "battery_kwh": 86.0
+        }
+      ]
+    },
+    {
+      "make": "Volvo",
+      "model": "EX30",
+      "slug": "volvo/ex30",
+      "make_slug": "volvo",
+      "model_slug": "ex30",
+      "title": "Volvo EX30",
+      "drivetrain": "BEV",
+      "assembly_country": "China",
+      "freight_pdi_cad": 2295,
+      "is_canadian_built": false,
+      "fta_eligible": false,
+      "rank": 33,
+      "trims": [
+        {
+          "trim_name": "Core Single Motor",
+          "msrp_cad": 44995,
+          "freight_pdi_cad": 2295,
+          "drivetrain": "BEV",
+          "assembly_country": "China",
+          "is_canadian_built": false,
+          "fta_eligible": false,
+          "range_km": 428,
+          "battery_kwh": 59.4
+        },
+        {
+          "trim_name": "Twin Motor (Ghent)",
+          "msrp_cad": 54995,
+          "freight_pdi_cad": 2295,
+          "drivetrain": "BEV",
+          "assembly_country": "China",
+          "is_canadian_built": false,
+          "fta_eligible": false,
+          "range_km": 480,
+          "battery_kwh": 78.0
+        }
+      ]
+    },
+    {
+      "make": "Cadillac",
+      "model": "Optiq",
+      "slug": "cadillac/optiq",
+      "make_slug": "cadillac",
+      "model_slug": "optiq",
+      "title": "Cadillac Optiq",
+      "drivetrain": "BEV",
+      "assembly_country": "Mexico",
+      "freight_pdi_cad": 2495,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 34,
+      "trims": [
+        {
+          "trim_name": "Luxury",
+          "msrp_cad": 59995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "Mexico",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 480,
+          "battery_kwh": 102.0
+        },
+        {
+          "trim_name": "Sport",
+          "msrp_cad": 63995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "Mexico",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 470,
+          "battery_kwh": 102.0
+        }
+      ]
+    },
+    {
+      "make": "Mazda",
+      "model": "CX-90 PHEV",
+      "slug": "mazda/cx-90-phev",
+      "make_slug": "mazda",
+      "model_slug": "cx-90-phev",
+      "title": "Mazda CX-90 PHEV",
+      "drivetrain": "PHEV",
+      "assembly_country": "Japan",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 35,
+      "trims": [
+        {
+          "trim_name": "GS",
+          "msrp_cad": 51995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "PHEV",
+          "assembly_country": "Japan",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 42,
+          "battery_kwh": 17.8
+        },
+        {
+          "trim_name": "GT",
+          "msrp_cad": 58995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "PHEV",
+          "assembly_country": "Japan",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 42,
+          "battery_kwh": 17.8
+        }
+      ]
+    },
+    {
+      "make": "Kia",
+      "model": "Sorento PHEV",
+      "slug": "kia/sorento-phev",
+      "make_slug": "kia",
+      "model_slug": "sorento-phev",
+      "title": "Kia Sorento PHEV",
+      "drivetrain": "PHEV",
+      "assembly_country": "South Korea",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 36,
+      "trims": [
+        {
+          "trim_name": "EX",
+          "msrp_cad": 48995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "PHEV",
+          "assembly_country": "South Korea",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 59,
+          "battery_kwh": 25.7
+        },
+        {
+          "trim_name": "SX Limited",
+          "msrp_cad": 53995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "PHEV",
+          "assembly_country": "South Korea",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 59,
+          "battery_kwh": 25.7
+        }
+      ]
+    },
+    {
+      "make": "Volvo",
+      "model": "XC40 Recharge",
+      "slug": "volvo/xc40-recharge",
+      "make_slug": "volvo",
+      "model_slug": "xc40-recharge",
+      "title": "Volvo XC40 Recharge",
+      "drivetrain": "BEV",
+      "assembly_country": "Belgium",
+      "freight_pdi_cad": 2295,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 37,
+      "trims": [
+        {
+          "trim_name": "Core",
+          "msrp_cad": 49995,
+          "freight_pdi_cad": 2295,
+          "drivetrain": "BEV",
+          "assembly_country": "Belgium",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 424,
+          "battery_kwh": 78.0
+        },
+        {
+          "trim_name": "Ultra",
+          "msrp_cad": 54995,
+          "freight_pdi_cad": 2295,
+          "drivetrain": "BEV",
+          "assembly_country": "Belgium",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 424,
+          "battery_kwh": 78.0
+        }
+      ]
+    },
+    {
+      "make": "Hyundai",
+      "model": "Santa Fe PHEV",
+      "slug": "hyundai/santa-fe-phev",
+      "make_slug": "hyundai",
+      "model_slug": "santa-fe-phev",
+      "title": "Hyundai Santa Fe PHEV",
+      "drivetrain": "PHEV",
+      "assembly_country": "USA",
+      "freight_pdi_cad": 2100,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 38,
+      "trims": [
+        {
+          "trim_name": "Preferred",
+          "msrp_cad": 47999,
+          "freight_pdi_cad": 2100,
+          "drivetrain": "PHEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 56,
+          "battery_kwh": 25.7
+        },
+        {
+          "trim_name": "Limited",
+          "msrp_cad": 51999,
+          "freight_pdi_cad": 2100,
+          "drivetrain": "PHEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 56,
+          "battery_kwh": 25.7
+        }
+      ]
+    },
+    {
+      "make": "Polestar",
+      "model": "Polestar 2",
+      "slug": "polestar/polestar-2",
+      "make_slug": "polestar",
+      "model_slug": "polestar-2",
+      "title": "Polestar Polestar 2",
+      "drivetrain": "BEV",
+      "assembly_country": "China",
+      "freight_pdi_cad": 2295,
+      "is_canadian_built": false,
+      "fta_eligible": false,
+      "rank": 39,
+      "trims": [
+        {
+          "trim_name": "Standard Range",
+          "msrp_cad": 49995,
+          "freight_pdi_cad": 2295,
+          "drivetrain": "BEV",
+          "assembly_country": "China",
+          "is_canadian_built": false,
+          "fta_eligible": false,
+          "range_km": 540,
+          "battery_kwh": 78.0
+        },
+        {
+          "trim_name": "Long Range Dual Motor",
+          "msrp_cad": 55995,
+          "freight_pdi_cad": 2295,
+          "drivetrain": "BEV",
+          "assembly_country": "China",
+          "is_canadian_built": false,
+          "fta_eligible": false,
+          "range_km": 654,
+          "battery_kwh": 78.0
+        }
+      ]
+    },
+    {
+      "make": "Tesla",
+      "model": "Model S",
+      "slug": "tesla/model-s",
+      "make_slug": "tesla",
+      "model_slug": "model-s",
+      "title": "Tesla Model S",
+      "drivetrain": "BEV",
+      "assembly_country": "USA",
+      "freight_pdi_cad": 2100,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 40,
+      "trims": [
+        {
+          "trim_name": "Dual Motor AWD",
+          "msrp_cad": 99990,
+          "freight_pdi_cad": 2100,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 674,
+          "battery_kwh": 100.0
+        },
+        {
+          "trim_name": "Plaid",
+          "msrp_cad": 119990,
+          "freight_pdi_cad": 2100,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 600,
+          "battery_kwh": 100.0
+        }
+      ]
+    },
+    {
+      "make": "Jeep",
+      "model": "Grand Cherokee 4xe",
+      "slug": "jeep/grand-cherokee-4xe",
+      "make_slug": "jeep",
+      "model_slug": "grand-cherokee-4xe",
+      "title": "Jeep Grand Cherokee 4xe",
+      "drivetrain": "PHEV",
+      "assembly_country": "USA",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 41,
+      "trims": [
+        {
+          "trim_name": "Laredo",
+          "msrp_cad": 59995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "PHEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 40,
+          "battery_kwh": 17.0
+        },
+        {
+          "trim_name": "Limited",
+          "msrp_cad": 64995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "PHEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 40,
+          "battery_kwh": 17.0
+        },
+        {
+          "trim_name": "Summit",
+          "msrp_cad": 74995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "PHEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 40,
+          "battery_kwh": 17.0
+        }
+      ]
+    },
+    {
+      "make": "Lexus",
+      "model": "RZ 450e",
+      "slug": "lexus/rz-450e",
+      "make_slug": "lexus",
+      "model_slug": "rz-450e",
+      "title": "Lexus RZ 450e",
+      "drivetrain": "BEV",
+      "assembly_country": "Japan",
+      "freight_pdi_cad": 2295,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 42,
+      "trims": [
+        {
+          "trim_name": "Premium",
+          "msrp_cad": 69995,
+          "freight_pdi_cad": 2295,
+          "drivetrain": "BEV",
+          "assembly_country": "Japan",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 440,
+          "battery_kwh": 71.4
+        },
+        {
+          "trim_name": "F Sport",
+          "msrp_cad": 84995,
+          "freight_pdi_cad": 2295,
+          "drivetrain": "BEV",
+          "assembly_country": "Japan",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 420,
+          "battery_kwh": 71.4
+        }
+      ]
+    },
+    {
+      "make": "Volvo",
+      "model": "EX90",
+      "slug": "volvo/ex90",
+      "make_slug": "volvo",
+      "model_slug": "ex90",
+      "title": "Volvo EX90",
+      "drivetrain": "BEV",
+      "assembly_country": "USA",
+      "freight_pdi_cad": 2295,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 43,
+      "trims": [
+        {
+          "trim_name": "Core",
+          "msrp_cad": 79995,
+          "freight_pdi_cad": 2295,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 530,
+          "battery_kwh": 111.0
+        },
+        {
+          "trim_name": "Ultra",
+          "msrp_cad": 89995,
+          "freight_pdi_cad": 2295,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 530,
+          "battery_kwh": 111.0
+        }
+      ]
+    },
+    {
+      "make": "Ford",
+      "model": "Explorer EV",
+      "slug": "ford/explorer-ev",
+      "make_slug": "ford",
+      "model_slug": "explorer-ev",
+      "title": "Ford Explorer EV",
+      "drivetrain": "BEV",
+      "assembly_country": "Germany",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 44,
+      "trims": [
+        {
+          "trim_name": "Active",
+          "msrp_cad": 54995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "Germany",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 420,
+          "battery_kwh": 77.0
+        },
+        {
+          "trim_name": "ST-Line",
+          "msrp_cad": 59995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "Germany",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 420,
+          "battery_kwh": 77.0
+        }
+      ]
+    },
+    {
+      "make": "Mitsubishi",
+      "model": "Eclipse Cross PHEV",
+      "slug": "mitsubishi/eclipse-cross-phev",
+      "make_slug": "mitsubishi",
+      "model_slug": "eclipse-cross-phev",
+      "title": "Mitsubishi Eclipse Cross PHEV",
+      "drivetrain": "PHEV",
+      "assembly_country": "Japan",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 45,
+      "trims": [
+        {
+          "trim_name": "ES",
+          "msrp_cad": 44995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "PHEV",
+          "assembly_country": "Japan",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 55,
+          "battery_kwh": 16.6
+        }
+      ]
+    },
+    {
+      "make": "Volkswagen",
+      "model": "ID.7",
+      "slug": "volkswagen/id7",
+      "make_slug": "volkswagen",
+      "model_slug": "id7",
+      "title": "Volkswagen ID.7",
+      "drivetrain": "BEV",
+      "assembly_country": "Germany",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 46,
+      "trims": [
+        {
+          "trim_name": "Pro",
+          "msrp_cad": 62995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "Germany",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 615,
+          "battery_kwh": 86.0
+        },
+        {
+          "trim_name": "Tourer",
+          "msrp_cad": 67995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "Germany",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 615,
+          "battery_kwh": 86.0
+        }
+      ]
+    },
+    {
+      "make": "Ram",
+      "model": "1500 REV",
+      "slug": "ram/1500-rev",
+      "make_slug": "ram",
+      "model_slug": "1500-rev",
+      "title": "Ram 1500 REV",
+      "drivetrain": "BEV",
+      "assembly_country": "USA",
+      "freight_pdi_cad": 2595,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 47,
+      "trims": [
+        {
+          "trim_name": "Tradesman",
+          "msrp_cad": 79995,
+          "freight_pdi_cad": 2595,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 654,
+          "battery_kwh": 229.0
+        },
+        {
+          "trim_name": "Laramie",
+          "msrp_cad": 94995,
+          "freight_pdi_cad": 2595,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 554,
+          "battery_kwh": 229.0
+        }
+      ]
+    },
+    {
+      "make": "GMC",
+      "model": "Hummer EV Pickup",
+      "slug": "gmc/hummer-ev-pickup",
+      "make_slug": "gmc",
+      "model_slug": "hummer-ev-pickup",
+      "title": "GMC Hummer EV Pickup",
+      "drivetrain": "BEV",
+      "assembly_country": "USA",
+      "freight_pdi_cad": 2495,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 48,
+      "trims": [
+        {
+          "trim_name": "EV2",
+          "msrp_cad": 99995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 530,
+          "battery_kwh": 212.0
+        },
+        {
+          "trim_name": "EV3X",
+          "msrp_cad": 114995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 500,
+          "battery_kwh": 212.0
+        }
+      ]
+    },
+    {
+      "make": "Acura",
+      "model": "ZDX",
+      "slug": "acura/zdx",
+      "make_slug": "acura",
+      "model_slug": "zdx",
+      "title": "Acura ZDX",
+      "drivetrain": "BEV",
+      "assembly_country": "USA",
+      "freight_pdi_cad": 2145,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 49,
+      "trims": [
+        {
+          "trim_name": "A-Spec",
+          "msrp_cad": 69995,
+          "freight_pdi_cad": 2145,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 460,
+          "battery_kwh": 102.0
+        },
+        {
+          "trim_name": "Type S",
+          "msrp_cad": 94995,
+          "freight_pdi_cad": 2145,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 440,
+          "battery_kwh": 102.0
+        }
+      ]
+    },
+    {
+      "make": "Lexus",
+      "model": "NX 450h+",
+      "slug": "lexus/nx-450h-plus",
+      "make_slug": "lexus",
+      "model_slug": "nx-450h-plus",
+      "title": "Lexus NX 450h+",
+      "drivetrain": "PHEV",
+      "assembly_country": "Japan",
+      "freight_pdi_cad": 2295,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 50,
+      "trims": [
+        {
+          "trim_name": "Luxury",
+          "msrp_cad": 69995,
+          "freight_pdi_cad": 2295,
+          "drivetrain": "PHEV",
+          "assembly_country": "Japan",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 61,
+          "battery_kwh": 18.1
+        }
+      ]
+    },
+    {
+      "make": "GMC",
+      "model": "Hummer EV SUV",
+      "slug": "gmc/hummer-ev-suv",
+      "make_slug": "gmc",
+      "model_slug": "hummer-ev-suv",
+      "title": "GMC Hummer EV SUV",
+      "drivetrain": "BEV",
+      "assembly_country": "USA",
+      "freight_pdi_cad": 2495,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 52,
+      "trims": [
+        {
+          "trim_name": "EV2X",
+          "msrp_cad": 94995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 560,
+          "battery_kwh": 177.0
+        },
+        {
+          "trim_name": "EV3X",
+          "msrp_cad": 109995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 530,
+          "battery_kwh": 177.0
+        }
+      ]
+    },
+    {
+      "make": "Polestar",
+      "model": "Polestar 3",
+      "slug": "polestar/polestar-3",
+      "make_slug": "polestar",
+      "model_slug": "polestar-3",
+      "title": "Polestar Polestar 3",
+      "drivetrain": "BEV",
+      "assembly_country": "USA",
+      "freight_pdi_cad": 2295,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 53,
+      "trims": [
+        {
+          "trim_name": "Long Range Dual Motor",
+          "msrp_cad": 74995,
+          "freight_pdi_cad": 2295,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 531,
+          "battery_kwh": 111.0
+        },
+        {
+          "trim_name": "Performance",
+          "msrp_cad": 84995,
+          "freight_pdi_cad": 2295,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 531,
+          "battery_kwh": 111.0
+        }
+      ]
+    },
+    {
+      "make": "Lexus",
+      "model": "RX 450h+",
+      "slug": "lexus/rx-450h-plus",
+      "make_slug": "lexus",
+      "model_slug": "rx-450h-plus",
+      "title": "Lexus RX 450h+",
+      "drivetrain": "PHEV",
+      "assembly_country": "Canada",
+      "freight_pdi_cad": 2295,
+      "is_canadian_built": true,
+      "fta_eligible": true,
+      "rank": 54,
+      "trims": [
+        {
+          "trim_name": "Ultra Premium",
+          "msrp_cad": 74995,
+          "freight_pdi_cad": 2295,
+          "drivetrain": "PHEV",
+          "assembly_country": "Canada",
+          "is_canadian_built": true,
+          "fta_eligible": true,
+          "range_km": 65,
+          "battery_kwh": 18.1
+        }
+      ]
+    },
+    {
+      "make": "Volvo",
+      "model": "XC90 Recharge",
+      "slug": "volvo/xc90-recharge",
+      "make_slug": "volvo",
+      "model_slug": "xc90-recharge",
+      "title": "Volvo XC90 Recharge",
+      "drivetrain": "PHEV",
+      "assembly_country": "Sweden",
+      "freight_pdi_cad": 2295,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 55,
+      "trims": [
+        {
+          "trim_name": "Core",
+          "msrp_cad": 74995,
+          "freight_pdi_cad": 2295,
+          "drivetrain": "PHEV",
+          "assembly_country": "Sweden",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 50,
+          "battery_kwh": 18.8
+        },
+        {
+          "trim_name": "Ultra",
+          "msrp_cad": 84995,
+          "freight_pdi_cad": 2295,
+          "drivetrain": "PHEV",
+          "assembly_country": "Sweden",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 50,
+          "battery_kwh": 18.8
+        }
+      ]
+    },
+    {
+      "make": "Jeep",
+      "model": "Wagoneer S",
+      "slug": "jeep/wagoneer-s",
+      "make_slug": "jeep",
+      "model_slug": "wagoneer-s",
+      "title": "Jeep Wagoneer S",
+      "drivetrain": "BEV",
+      "assembly_country": "USA",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 56,
+      "trims": [
+        {
+          "trim_name": "Standard",
+          "msrp_cad": 69995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 473,
+          "battery_kwh": 94.0
+        },
+        {
+          "trim_name": "Launch Edition",
+          "msrp_cad": 79995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 473,
+          "battery_kwh": 94.0
+        }
+      ]
+    },
+    {
+      "make": "BMW",
+      "model": "i4",
+      "slug": "bmw/i4",
+      "make_slug": "bmw",
+      "model_slug": "i4",
+      "title": "BMW i4",
+      "drivetrain": "BEV",
+      "assembly_country": "Germany",
+      "freight_pdi_cad": 2495,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 57,
+      "trims": [
+        {
+          "trim_name": "eDrive40",
+          "msrp_cad": 59995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "Germany",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 590,
+          "battery_kwh": 83.9
+        },
+        {
+          "trim_name": "M50",
+          "msrp_cad": 74995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "Germany",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 510,
+          "battery_kwh": 83.9
+        }
+      ]
+    },
+    {
+      "make": "Cadillac",
+      "model": "Escalade IQ",
+      "slug": "cadillac/escalade-iq",
+      "make_slug": "cadillac",
+      "model_slug": "escalade-iq",
+      "title": "Cadillac Escalade IQ",
+      "drivetrain": "BEV",
+      "assembly_country": "USA",
+      "freight_pdi_cad": 2495,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 58,
+      "trims": [
+        {
+          "trim_name": "Luxury",
+          "msrp_cad": 124995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 740,
+          "battery_kwh": 205.0
+        },
+        {
+          "trim_name": "Sport",
+          "msrp_cad": 134995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 720,
+          "battery_kwh": 205.0
+        }
+      ]
+    },
+    {
+      "make": "BMW",
+      "model": "iX",
+      "slug": "bmw/ix",
+      "make_slug": "bmw",
+      "model_slug": "ix",
+      "title": "BMW iX",
+      "drivetrain": "BEV",
+      "assembly_country": "Germany",
+      "freight_pdi_cad": 2495,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 59,
+      "trims": [
+        {
+          "trim_name": "xDrive50",
+          "msrp_cad": 89995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "Germany",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 520,
+          "battery_kwh": 108.7
+        }
+      ]
+    },
+    {
+      "make": "Lexus",
+      "model": "TX 500h+",
+      "slug": "lexus/tx-500h-plus",
+      "make_slug": "lexus",
+      "model_slug": "tx-500h-plus",
+      "title": "Lexus TX 500h+",
+      "drivetrain": "PHEV",
+      "assembly_country": "Japan",
+      "freight_pdi_cad": 2295,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 60,
+      "trims": [
+        {
+          "trim_name": "Executive",
+          "msrp_cad": 94995,
+          "freight_pdi_cad": 2295,
+          "drivetrain": "PHEV",
+          "assembly_country": "Japan",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 65,
+          "battery_kwh": 18.1
+        }
+      ]
+    },
+    {
+      "make": "BMW",
+      "model": "iX3",
+      "slug": "bmw/ix3",
+      "make_slug": "bmw",
+      "model_slug": "ix3",
+      "title": "BMW iX3",
+      "drivetrain": "BEV",
+      "assembly_country": "Hungary",
+      "freight_pdi_cad": 2495,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 61,
+      "trims": [
+        {
+          "trim_name": "xDrive30",
+          "msrp_cad": 74995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "Hungary",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 700,
+          "battery_kwh": 108.0
+        }
+      ]
+    },
+    {
+      "make": "BMW",
+      "model": "i5",
+      "slug": "bmw/i5",
+      "make_slug": "bmw",
+      "model_slug": "i5",
+      "title": "BMW i5",
+      "drivetrain": "BEV",
+      "assembly_country": "Germany",
+      "freight_pdi_cad": 2495,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 62,
+      "trims": [
+        {
+          "trim_name": "eDrive40",
+          "msrp_cad": 74995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "Germany",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 575,
+          "battery_kwh": 81.2
+        },
+        {
+          "trim_name": "M60",
+          "msrp_cad": 94995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "Germany",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 500,
+          "battery_kwh": 81.2
+        }
+      ]
+    },
+    {
+      "make": "BMW",
+      "model": "330e",
+      "slug": "bmw/330e",
+      "make_slug": "bmw",
+      "model_slug": "330e",
+      "title": "BMW 330e",
+      "drivetrain": "PHEV",
+      "assembly_country": "Germany",
+      "freight_pdi_cad": 2495,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 63,
+      "trims": [
+        {
+          "trim_name": "Base",
+          "msrp_cad": 49995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "PHEV",
+          "assembly_country": "Germany",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 40,
+          "battery_kwh": 18.8
+        }
+      ]
+    },
+    {
+      "make": "BMW",
+      "model": "X5 xDrive50e",
+      "slug": "bmw/x5-xdrive50e",
+      "make_slug": "bmw",
+      "model_slug": "x5-xdrive50e",
+      "title": "BMW X5 xDrive50e",
+      "drivetrain": "PHEV",
+      "assembly_country": "USA",
+      "freight_pdi_cad": 2495,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 64,
+      "trims": [
+        {
+          "trim_name": "Base",
+          "msrp_cad": 74995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "PHEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 110,
+          "battery_kwh": 25.1
+        }
+      ]
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "EQE SUV",
+      "slug": "mercedes-benz/eqe-suv",
+      "make_slug": "mercedes-benz",
+      "model_slug": "eqe-suv",
+      "title": "Mercedes-Benz EQE SUV",
+      "drivetrain": "BEV",
+      "assembly_country": "USA",
+      "freight_pdi_cad": 2495,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 65,
+      "trims": [
+        {
+          "trim_name": "EQE 350+",
+          "msrp_cad": 74995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 505,
+          "battery_kwh": 96.1
+        },
+        {
+          "trim_name": "EQE 500 4MATIC",
+          "msrp_cad": 89995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 490,
+          "battery_kwh": 96.1
+        }
+      ]
+    },
+    {
+      "make": "BMW",
+      "model": "i7",
+      "slug": "bmw/i7",
+      "make_slug": "bmw",
+      "model_slug": "i7",
+      "title": "BMW i7",
+      "drivetrain": "BEV",
+      "assembly_country": "Germany",
+      "freight_pdi_cad": 2495,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 66,
+      "trims": [
+        {
+          "trim_name": "xDrive60",
+          "msrp_cad": 124995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "Germany",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 625,
+          "battery_kwh": 101.7
+        }
+      ]
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "EQS SUV",
+      "slug": "mercedes-benz/eqs-suv",
+      "make_slug": "mercedes-benz",
+      "model_slug": "eqs-suv",
+      "title": "Mercedes-Benz EQS SUV",
+      "drivetrain": "BEV",
+      "assembly_country": "USA",
+      "freight_pdi_cad": 2495,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 67,
+      "trims": [
+        {
+          "trim_name": "EQS 450+",
+          "msrp_cad": 119995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 725,
+          "battery_kwh": 118.0
+        },
+        {
+          "trim_name": "EQS 580 4MATIC",
+          "msrp_cad": 139995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 675,
+          "battery_kwh": 118.0
+        }
+      ]
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "EQA 250",
+      "slug": "mercedes-benz/eqa-250",
+      "make_slug": "mercedes-benz",
+      "model_slug": "eqa-250",
+      "title": "Mercedes-Benz EQA 250",
+      "drivetrain": "BEV",
+      "assembly_country": "Hungary",
+      "freight_pdi_cad": 2495,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 68,
+      "trims": [
+        {
+          "trim_name": "Base",
+          "msrp_cad": 54995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "Hungary",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 426,
+          "battery_kwh": 70.5
+        }
+      ]
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "EQB 300",
+      "slug": "mercedes-benz/eqb-300",
+      "make_slug": "mercedes-benz",
+      "model_slug": "eqb-300",
+      "title": "Mercedes-Benz EQB 300",
+      "drivetrain": "BEV",
+      "assembly_country": "Hungary",
+      "freight_pdi_cad": 2495,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 69,
+      "trims": [
+        {
+          "trim_name": "Base",
+          "msrp_cad": 59995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "Hungary",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 419,
+          "battery_kwh": 70.5
+        }
+      ]
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "GLC 350e",
+      "slug": "mercedes-benz/glc-350e",
+      "make_slug": "mercedes-benz",
+      "model_slug": "glc-350e",
+      "title": "Mercedes-Benz GLC 350e",
+      "drivetrain": "PHEV",
+      "assembly_country": "USA",
+      "freight_pdi_cad": 2495,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 70,
+      "trims": [
+        {
+          "trim_name": "Base",
+          "msrp_cad": 59995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "PHEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 100,
+          "battery_kwh": 25.1
+        }
+      ]
+    },
+    {
+      "make": "Audi",
+      "model": "Q4 e-tron",
+      "slug": "audi/q4-e-tron",
+      "make_slug": "audi",
+      "model_slug": "q4-e-tron",
+      "title": "Audi Q4 e-tron",
+      "drivetrain": "BEV",
+      "assembly_country": "Germany",
+      "freight_pdi_cad": 2395,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 71,
+      "trims": [
+        {
+          "trim_name": "40",
+          "msrp_cad": 49995,
+          "freight_pdi_cad": 2395,
+          "drivetrain": "BEV",
+          "assembly_country": "Germany",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 533,
+          "battery_kwh": 82.0
+        },
+        {
+          "trim_name": "45",
+          "msrp_cad": 54995,
+          "freight_pdi_cad": 2395,
+          "drivetrain": "BEV",
+          "assembly_country": "Germany",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 520,
+          "battery_kwh": 82.0
+        },
+        {
+          "trim_name": "S",
+          "msrp_cad": 59995,
+          "freight_pdi_cad": 2395,
+          "drivetrain": "BEV",
+          "assembly_country": "Germany",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 480,
+          "battery_kwh": 82.0
+        }
+      ]
+    },
+    {
+      "make": "Audi",
+      "model": "Q8 e-tron",
+      "slug": "audi/q8-e-tron",
+      "make_slug": "audi",
+      "model_slug": "q8-e-tron",
+      "title": "Audi Q8 e-tron",
+      "drivetrain": "BEV",
+      "assembly_country": "Belgium",
+      "freight_pdi_cad": 2395,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 72,
+      "trims": [
+        {
+          "trim_name": "Base",
+          "msrp_cad": 74995,
+          "freight_pdi_cad": 2395,
+          "drivetrain": "BEV",
+          "assembly_country": "Belgium",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 483,
+          "battery_kwh": 114.0
+        },
+        {
+          "trim_name": "S",
+          "msrp_cad": 84995,
+          "freight_pdi_cad": 2395,
+          "drivetrain": "BEV",
+          "assembly_country": "Belgium",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 483,
+          "battery_kwh": 114.0
+        }
+      ]
+    },
+    {
+      "make": "Audi",
+      "model": "A6 e-tron",
+      "slug": "audi/a6-e-tron",
+      "make_slug": "audi",
+      "model_slug": "a6-e-tron",
+      "title": "Audi A6 e-tron",
+      "drivetrain": "BEV",
+      "assembly_country": "Germany",
+      "freight_pdi_cad": 2395,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 73,
+      "trims": [
+        {
+          "trim_name": "Base",
+          "msrp_cad": 69995,
+          "freight_pdi_cad": 2395,
+          "drivetrain": "BEV",
+          "assembly_country": "Germany",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 625,
+          "battery_kwh": 94.5
+        }
+      ]
+    },
+    {
+      "make": "Porsche",
+      "model": "Macan EV",
+      "slug": "porsche/macan-ev",
+      "make_slug": "porsche",
+      "model_slug": "macan-ev",
+      "title": "Porsche Macan EV",
+      "drivetrain": "BEV",
+      "assembly_country": "Germany",
+      "freight_pdi_cad": 2595,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 74,
+      "trims": [
+        {
+          "trim_name": "Base",
+          "msrp_cad": 84995,
+          "freight_pdi_cad": 2595,
+          "drivetrain": "BEV",
+          "assembly_country": "Germany",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 613,
+          "battery_kwh": 100.0
+        },
+        {
+          "trim_name": "4S",
+          "msrp_cad": 94995,
+          "freight_pdi_cad": 2595,
+          "drivetrain": "BEV",
+          "assembly_country": "Germany",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 590,
+          "battery_kwh": 100.0
+        }
+      ]
+    },
+    {
+      "make": "Porsche",
+      "model": "Taycan",
+      "slug": "porsche/taycan",
+      "make_slug": "porsche",
+      "model_slug": "taycan",
+      "title": "Porsche Taycan",
+      "drivetrain": "BEV",
+      "assembly_country": "Germany",
+      "freight_pdi_cad": 2595,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 75,
+      "trims": [
+        {
+          "trim_name": "Base",
+          "msrp_cad": 109995,
+          "freight_pdi_cad": 2595,
+          "drivetrain": "BEV",
+          "assembly_country": "Germany",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 630,
+          "battery_kwh": 105.0
+        },
+        {
+          "trim_name": "Turbo",
+          "msrp_cad": 149995,
+          "freight_pdi_cad": 2595,
+          "drivetrain": "BEV",
+          "assembly_country": "Germany",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 560,
+          "battery_kwh": 105.0
+        }
+      ]
+    },
+    {
+      "make": "Porsche",
+      "model": "Cayenne E-Hybrid",
+      "slug": "porsche/cayenne-e-hybrid",
+      "make_slug": "porsche",
+      "model_slug": "cayenne-e-hybrid",
+      "title": "Porsche Cayenne E-Hybrid",
+      "drivetrain": "PHEV",
+      "assembly_country": "Slovakia",
+      "freight_pdi_cad": 2595,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 76,
+      "trims": [
+        {
+          "trim_name": "Base",
+          "msrp_cad": 89995,
+          "freight_pdi_cad": 2595,
+          "drivetrain": "PHEV",
+          "assembly_country": "Slovakia",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 90,
+          "battery_kwh": 25.9
+        }
+      ]
+    },
+    {
+      "make": "Genesis",
+      "model": "GV60",
+      "slug": "genesis/gv60",
+      "make_slug": "genesis",
+      "model_slug": "gv60",
+      "title": "Genesis GV60",
+      "drivetrain": "BEV",
+      "assembly_country": "South Korea",
+      "freight_pdi_cad": 2395,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 77,
+      "trims": [
+        {
+          "trim_name": "Advanced",
+          "msrp_cad": 74995,
+          "freight_pdi_cad": 2395,
+          "drivetrain": "BEV",
+          "assembly_country": "South Korea",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 405,
+          "battery_kwh": 77.4
+        },
+        {
+          "trim_name": "Performance",
+          "msrp_cad": 84995,
+          "freight_pdi_cad": 2395,
+          "drivetrain": "BEV",
+          "assembly_country": "South Korea",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 405,
+          "battery_kwh": 77.4
+        }
+      ]
+    },
+    {
+      "make": "Genesis",
+      "model": "Electrified GV70",
+      "slug": "genesis/electrified-gv70",
+      "make_slug": "genesis",
+      "model_slug": "electrified-gv70",
+      "title": "Genesis Electrified GV70",
+      "drivetrain": "BEV",
+      "assembly_country": "South Korea",
+      "freight_pdi_cad": 2395,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 78,
+      "trims": [
+        {
+          "trim_name": "Base",
+          "msrp_cad": 64995,
+          "freight_pdi_cad": 2395,
+          "drivetrain": "BEV",
+          "assembly_country": "South Korea",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 436,
+          "battery_kwh": 82.4
+        }
+      ]
+    },
+    {
+      "make": "Genesis",
+      "model": "Electrified G80",
+      "slug": "genesis/electrified-g80",
+      "make_slug": "genesis",
+      "model_slug": "electrified-g80",
+      "title": "Genesis Electrified G80",
+      "drivetrain": "BEV",
+      "assembly_country": "South Korea",
+      "freight_pdi_cad": 2395,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 79,
+      "trims": [
+        {
+          "trim_name": "Base",
+          "msrp_cad": 69995,
+          "freight_pdi_cad": 2395,
+          "drivetrain": "BEV",
+          "assembly_country": "South Korea",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 446,
+          "battery_kwh": 82.4
+        }
+      ]
+    },
+    {
+      "make": "MINI",
+      "model": "Cooper SE",
+      "slug": "mini/cooper-se",
+      "make_slug": "mini",
+      "model_slug": "cooper-se",
+      "title": "MINI Cooper SE",
+      "drivetrain": "BEV",
+      "assembly_country": "China",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": false,
+      "rank": 80,
+      "trims": [
+        {
+          "trim_name": "Classic",
+          "msrp_cad": 44995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "China",
+          "is_canadian_built": false,
+          "fta_eligible": false,
+          "range_km": 270,
+          "battery_kwh": 32.6
+        }
+      ]
+    },
+    {
+      "make": "Fiat",
+      "model": "500e",
+      "slug": "fiat/500e",
+      "make_slug": "fiat",
+      "model_slug": "500e",
+      "title": "Fiat 500e",
+      "drivetrain": "BEV",
+      "assembly_country": "Mexico",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 81,
+      "trims": [
+        {
+          "trim_name": "Base",
+          "msrp_cad": 49995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "Mexico",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 240,
+          "battery_kwh": 42.0
+        }
+      ]
+    },
+    {
+      "make": "BYD",
+      "model": "Atto 3",
+      "slug": "byd/atto-3",
+      "make_slug": "byd",
+      "model_slug": "atto-3",
+      "title": "BYD Atto 3",
+      "drivetrain": "BEV",
+      "assembly_country": "China",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": false,
+      "rank": 82,
+      "trims": [
+        {
+          "trim_name": "Comfort",
+          "msrp_cad": 44995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "China",
+          "is_canadian_built": false,
+          "fta_eligible": false,
+          "range_km": 480,
+          "battery_kwh": 60.5
+        }
+      ]
+    },
+    {
+      "make": "BYD",
+      "model": "Seal",
+      "slug": "byd/seal",
+      "make_slug": "byd",
+      "model_slug": "seal",
+      "title": "BYD Seal",
+      "drivetrain": "BEV",
+      "assembly_country": "China",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": false,
+      "rank": 83,
+      "trims": [
+        {
+          "trim_name": "Comfort",
+          "msrp_cad": 49995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "BEV",
+          "assembly_country": "China",
+          "is_canadian_built": false,
+          "fta_eligible": false,
+          "range_km": 650,
+          "battery_kwh": 82.5
+        }
+      ]
+    },
+    {
+      "make": "BYD",
+      "model": "Song Plus PHEV",
+      "slug": "byd/song-plus-phev",
+      "make_slug": "byd",
+      "model_slug": "song-plus-phev",
+      "title": "BYD Song Plus PHEV",
+      "drivetrain": "PHEV",
+      "assembly_country": "China",
+      "freight_pdi_cad": 2095,
+      "is_canadian_built": false,
+      "fta_eligible": false,
+      "rank": 84,
+      "trims": [
+        {
+          "trim_name": "Comfort",
+          "msrp_cad": 49995,
+          "freight_pdi_cad": 2095,
+          "drivetrain": "PHEV",
+          "assembly_country": "China",
+          "is_canadian_built": false,
+          "fta_eligible": false,
+          "range_km": 90,
+          "battery_kwh": 18.3
+        }
+      ]
+    },
+    {
+      "make": "Rivian",
+      "model": "R1T",
+      "slug": "rivian/r1t",
+      "make_slug": "rivian",
+      "model_slug": "r1t",
+      "title": "Rivian R1T",
+      "drivetrain": "BEV",
+      "assembly_country": "USA",
+      "freight_pdi_cad": 2495,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 85,
+      "trims": [
+        {
+          "trim_name": "Dual Motor",
+          "msrp_cad": 99995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 675,
+          "battery_kwh": 149.0
+        },
+        {
+          "trim_name": "Tri Motor",
+          "msrp_cad": 129995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 640,
+          "battery_kwh": 149.0
+        }
+      ]
+    },
+    {
+      "make": "Rivian",
+      "model": "R1S",
+      "slug": "rivian/r1s",
+      "make_slug": "rivian",
+      "model_slug": "r1s",
+      "title": "Rivian R1S",
+      "drivetrain": "BEV",
+      "assembly_country": "USA",
+      "freight_pdi_cad": 2495,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 86,
+      "trims": [
+        {
+          "trim_name": "Dual Motor",
+          "msrp_cad": 104995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 660,
+          "battery_kwh": 149.0
+        }
+      ]
+    },
+    {
+      "make": "Lucid",
+      "model": "Air",
+      "slug": "lucid/air",
+      "make_slug": "lucid",
+      "model_slug": "air",
+      "title": "Lucid Air",
+      "drivetrain": "BEV",
+      "assembly_country": "USA",
+      "freight_pdi_cad": 2495,
+      "is_canadian_built": false,
+      "fta_eligible": true,
+      "rank": 87,
+      "trims": [
+        {
+          "trim_name": "Pure",
+          "msrp_cad": 89995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 839,
+          "battery_kwh": 112.0
+        },
+        {
+          "trim_name": "Touring",
+          "msrp_cad": 109995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 808,
+          "battery_kwh": 112.0
+        },
+        {
+          "trim_name": "Grand Touring",
+          "msrp_cad": 139995,
+          "freight_pdi_cad": 2495,
+          "drivetrain": "BEV",
+          "assembly_country": "USA",
+          "is_canadian_built": false,
+          "fta_eligible": true,
+          "range_km": 725,
+          "battery_kwh": 112.0
+        }
+      ]
+    }
+  ]
+}

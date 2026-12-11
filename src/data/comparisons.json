@@ -1,0 +1,245 @@
+{
+  "generated": "2026-12-11",
+  "comparisons": [
+    {
+      "slug": "chevrolet-equinox-ev-vs-hyundai-ioniq-5",
+      "title": "Chevrolet Equinox EV vs Hyundai Ioniq 5",
+      "model_a": "chevrolet/equinox-ev",
+      "model_b": "hyundai/ioniq-5"
+    },
+    {
+      "slug": "chevrolet-blazer-ev-vs-ford-mustang-mach-e",
+      "title": "Chevrolet Blazer EV vs Ford Mustang Mach-E",
+      "model_a": "chevrolet/blazer-ev",
+      "model_b": "ford/mustang-mach-e"
+    },
+    {
+      "slug": "tesla-model-y-vs-ford-mustang-mach-e",
+      "title": "Tesla Model Y vs Ford Mustang Mach-E",
+      "model_a": "tesla/model-y",
+      "model_b": "ford/mustang-mach-e"
+    },
+    {
+      "slug": "tesla-model-3-vs-hyundai-ioniq-6",
+      "title": "Tesla Model 3 vs Hyundai Ioniq 6",
+      "model_a": "tesla/model-3",
+      "model_b": "hyundai/ioniq-6"
+    },
+    {
+      "slug": "toyota-rav4-phev-vs-mitsubishi-outlander-phev",
+      "title": "Toyota RAV4 PHEV vs Mitsubishi Outlander PHEV",
+      "model_a": "toyota/rav4-phev",
+      "model_b": "mitsubishi/outlander-phev"
+    },
+    {
+      "slug": "hyundai-kona-electric-vs-kia-niro-ev",
+      "title": "Hyundai Kona Electric vs Kia Niro EV",
+      "model_a": "hyundai/kona-electric",
+      "model_b": "kia/niro-ev"
+    },
+    {
+      "slug": "volkswagen-id4-vs-nissan-ariya",
+      "title": "Volkswagen ID.4 vs Nissan Ariya",
+      "model_a": "volkswagen/id4",
+      "model_b": "nissan/ariya"
+    },
+    {
+      "slug": "kia-ev6-vs-hyundai-ioniq-5",
+      "title": "Kia EV6 vs Hyundai Ioniq 5",
+      "model_a": "kia/ev6",
+      "model_b": "hyundai/ioniq-5"
+    },
+    {
+      "slug": "kia-ev9-vs-volvo-ex90",
+      "title": "Kia EV9 vs Volvo EX90",
+      "model_a": "kia/ev9",
+      "model_b": "volvo/ex90"
+    },
+    {
+      "slug": "ford-f-150-lightning-vs-chevrolet-silverado-ev",
+      "title": "Ford F-150 Lightning vs Chevrolet Silverado EV",
+      "model_a": "ford/f-150-lightning",
+      "model_b": "chevrolet/silverado-ev"
+    },
+    {
+      "slug": "gmc-sierra-ev-vs-ram-1500-rev",
+      "title": "GMC Sierra EV vs Ram 1500 REV",
+      "model_a": "gmc/sierra-ev",
+      "model_b": "ram/1500-rev"
+    },
+    {
+      "slug": "volkswagen-id-buzz-vs-chrysler-pacifica-phev",
+      "title": "Volkswagen ID. Buzz vs Chrysler Pacifica PHEV",
+      "model_a": "volkswagen/id-buzz",
+      "model_b": "chrysler/pacifica-phev"
+    },
+    {
+      "slug": "dodge-charger-daytona-ev-vs-tesla-model-3",
+      "title": "Dodge Charger Daytona EV vs Tesla Model 3",
+      "model_a": "dodge/charger-daytona-ev",
+      "model_b": "tesla/model-3"
+    },
+    {
+      "slug": "hyundai-tucson-phev-vs-kia-sportage-phev",
+      "title": "Hyundai Tucson PHEV vs Kia Sportage PHEV",
+      "model_a": "hyundai/tucson-phev",
+      "model_b": "kia/sportage-phev"
+    },
+    {
+      "slug": "toyota-prius-phev-vs-hyundai-ioniq-6",
+      "title": "Toyota Prius PHEV vs Hyundai Ioniq 6",
+      "model_a": "toyota/prius-phev",
+      "model_b": "hyundai/ioniq-6"
+    },
+    {
+      "slug": "subaru-solterra-vs-toyota-bz4x",
+      "title": "Subaru Solterra vs Toyota bZ4X",
+      "model_a": "subaru/solterra",
+      "model_b": "toyota/bz4x"
+    },
+    {
+      "slug": "honda-prologue-vs-volkswagen-id4",
+      "title": "Honda Prologue vs Volkswagen ID.4",
+      "model_a": "honda/prologue",
+      "model_b": "volkswagen/id4"
+    },
+    {
+      "slug": "nissan-leaf-vs-hyundai-kona-electric",
+      "title": "Nissan Leaf vs Hyundai Kona Electric",
+      "model_a": "nissan/leaf",
+      "model_b": "hyundai/kona-electric"
+    },
+    {
+      "slug": "bmw-i4-vs-tesla-model-3",
+      "title": "BMW i4 vs Tesla Model 3",
+      "model_a": "bmw/i4",
+      "model_b": "tesla/model-3"
+    },
+    {
+      "slug": "audi-q4-e-tron-vs-bmw-i4",
+      "title": "Audi Q4 e-tron vs BMW i4",
+      "model_a": "audi/q4-e-tron",
+      "model_b": "bmw/i4"
+    },
+    {
+      "slug": "mercedes-benz-eqe-suv-vs-bmw-ix",
+      "title": "Mercedes-Benz EQE SUV vs BMW iX",
+      "model_a": "mercedes-benz/eqe-suv",
+      "model_b": "bmw/ix"
+    },
+    {
+      "slug": "volvo-ex30-vs-mini-cooper-se",
+      "title": "Volvo EX30 vs MINI Cooper SE",
+      "model_a": "volvo/ex30",
+      "model_b": "mini/cooper-se"
+    },
+    {
+      "slug": "polestar-polestar-2-vs-volvo-ex30",
+      "title": "Polestar Polestar 2 vs Volvo EX30",
+      "model_a": "polestar/polestar-2",
+      "model_b": "volvo/ex30"
+    },
+    {
+      "slug": "porsche-macan-ev-vs-tesla-model-y",
+      "title": "Porsche Macan EV vs Tesla Model Y",
+      "model_a": "porsche/macan-ev",
+      "model_b": "tesla/model-y"
+    },
+    {
+      "slug": "cadillac-lyriq-vs-genesis-gv60",
+      "title": "Cadillac Lyriq vs Genesis GV60",
+      "model_a": "cadillac/lyriq",
+      "model_b": "genesis/gv60"
+    },
+    {
+      "slug": "hyundai-santa-fe-phev-vs-mitsubishi-outlander-phev",
+      "title": "Hyundai Santa Fe PHEV vs Mitsubishi Outlander PHEV",
+      "model_a": "hyundai/santa-fe-phev",
+      "model_b": "mitsubishi/outlander-phev"
+    },
+    {
+      "slug": "kia-sorento-phev-vs-toyota-rav4-phev",
+      "title": "Kia Sorento PHEV vs Toyota RAV4 PHEV",
+      "model_a": "kia/sorento-phev",
+      "model_b": "toyota/rav4-phev"
+    },
+    {
+      "slug": "jeep-wrangler-4xe-vs-ford-f-150-lightning",
+      "title": "Jeep Wrangler 4xe vs Ford F-150 Lightning",
+      "model_a": "jeep/wrangler-4xe",
+      "model_b": "ford/f-150-lightning"
+    },
+    {
+      "slug": "chrysler-pacifica-phev-vs-kia-sorento-phev",
+      "title": "Chrysler Pacifica PHEV vs Kia Sorento PHEV",
+      "model_a": "chrysler/pacifica-phev",
+      "model_b": "kia/sorento-phev"
+    },
+    {
+      "slug": "lexus-rz-450e-vs-audi-q4-e-tron",
+      "title": "Lexus RZ 450e vs Audi Q4 e-tron",
+      "model_a": "lexus/rz-450e",
+      "model_b": "audi/q4-e-tron"
+    },
+    {
+      "slug": "tesla-model-y-vs-kia-ev6",
+      "title": "Tesla Model Y vs Kia EV6",
+      "model_a": "tesla/model-y",
+      "model_b": "kia/ev6"
+    },
+    {
+      "slug": "chevrolet-bolt-ev-vs-nissan-leaf",
+      "title": "Chevrolet Bolt EV vs Nissan Leaf",
+      "model_a": "chevrolet/bolt-ev",
+      "model_b": "nissan/leaf"
+    },
+    {
+      "slug": "volkswagen-id7-vs-tesla-model-3",
+      "title": "Volkswagen ID.7 vs Tesla Model 3",
+      "model_a": "volkswagen/id7",
+      "model_b": "tesla/model-3"
+    },
+    {
+      "slug": "ford-explorer-ev-vs-hyundai-ioniq-5",
+      "title": "Ford Explorer EV vs Hyundai Ioniq 5",
+      "model_a": "ford/explorer-ev",
+      "model_b": "hyundai/ioniq-5"
+    },
+    {
+      "slug": "gmc-hummer-ev-pickup-vs-rivian-r1t",
+      "title": "GMC Hummer EV Pickup vs Rivian R1T",
+      "model_a": "gmc/hummer-ev-pickup",
+      "model_b": "rivian/r1t"
+    },
+    {
+      "slug": "bmw-ix3-vs-mercedes-benz-eqa-250",
+      "title": "BMW iX3 vs Mercedes-Benz EQA 250",
+      "model_a": "bmw/ix3",
+      "model_b": "mercedes-benz/eqa-250"
+    },
+    {
+      "slug": "audi-q8-e-tron-vs-bmw-ix",
+      "title": "Audi Q8 e-tron vs BMW iX",
+      "model_a": "audi/q8-e-tron",
+      "model_b": "bmw/ix"
+    },
+    {
+      "slug": "porsche-taycan-vs-lucid-air",
+      "title": "Porsche Taycan vs Lucid Air",
+      "model_a": "porsche/taycan",
+      "model_b": "lucid/air"
+    },
+    {
+      "slug": "toyota-bz4x-vs-nissan-ariya",
+      "title": "Toyota bZ4X vs Nissan Ariya",
+      "model_a": "toyota/bz4x",
+      "model_b": "nissan/ariya"
+    },
+    {
+      "slug": "kia-ev3-vs-hyundai-kona-electric",
+      "title": "Kia EV3 vs Hyundai Kona Electric",
+      "model_a": "kia/ev3",
+      "model_b": "hyundai/kona-electric"
+    }
+  ]
+}

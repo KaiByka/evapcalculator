@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Links are never underlined on hover; colour change only. */
+a {
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: none;
+}
+
+/* All interactive targets >= 44px */
+button,
+select,
+input[type="range"],
+input[type="checkbox"] + label,
+a.btn,
+.touch-target {
+  min-height: 44px;
+}
+
+select,
+input[type="text"],
+input[type="number"] {
+  min-height: 44px;
+}
+
+/* Ad slots keep a fixed min-height so layout never shifts (no CLS) */
+.ad-slot {
+  min-height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .ad-slot {
+    min-height: 100px;
+  }
+}
+
+/* Range slider thumb >= 44px touch area */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: #d4d4d8;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -19px;
+  height: 44px;
+  width: 44px;
+  border-radius: 9999px;
+  background: #0f172a;
+  border: 3px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: #d4d4d8;
+}
+input[type="range"]::-moz-range-thumb {
+  height: 44px;
+  width: 44px;
+  border-radius: 9999px;
+  background: #0f172a;
+  border: 3px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* Checkbox >= 44px */
+input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  accent-color: #0f172a;
+}
+
+::selection {
+  background: #0f172a;
+  color: #ffffff;
+}

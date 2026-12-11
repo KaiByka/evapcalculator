@@ -1,0 +1,171 @@
+---
+import Base from '../../layouts/Base.astro';
+import Calculator from '../../components/Calculator.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { SITE, fitDesc, fitTitle, breadcrumb } from '../../lib/site';
+import { geoForIndexFr, INDEX_FAQ_FR } from '../../i18n/fr';
+import { cadLang, provName, provTaxLabel } from '../../lib/i18n';
+import { compute, baseRebateFor, type Province } from '../../lib/evap-calculator';
+import modelsData from '../../data/evap-models.json';
+import provincesData from '../../data/provinces.json';
+import comparisonsData from '../../data/comparisons.json';
+
+const lang = 'fr' as const;
+const cad = (n: number) => cadLang(lang, n);
+const title = fitTitle('Calculateur VZE 2026–2031 | Prix clé en main, plafond 50 000 $');
+const description = fitDesc(
+  "Calculez la subvention fédérale VZE (EVAP) et le prix clé en main réel de tout véhicule électrique ou hybride rechargeable au Canada pour 2026–2031 — test du plafond de 50 000 $, TVP de luxe en C.-B., prorata de bail et les 13 provinces.",
+);
+const models = modelsData.models;
+const provinces = provincesData.provinces as (Province & { name_fr?: string; tax_label_fr?: string })[];
+const comparisons = comparisonsData.comparisons;
+const byCode = Object.fromEntries(provinces.map((p) => [p.code, p]));
+
+const popular = models.slice(0, 12);
+const topComparisons = comparisons.slice(0, 8);
+
+const webApplication = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Calculateur VZE Canada',
+  url: SITE + '/fr/',
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Any',
+  inLanguage: 'fr-CA',
+  description,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'CAD' },
+  featureList: [
+    'Subvention fédérale VZE 2026–2031',
+    'Test du plafond de 50 000 $ incluant transport et PDI',
+    'Tranches de luxe de la TVP en C.-B.',
+    'Prorata de bail 48/36/24 mois',
+    'Prix clé en main pour les 13 provinces et territoires',
+  ],
+};
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Calculateur VZE Canada',
+  url: SITE + '/fr/',
+  inLanguage: 'fr-CA',
+  description,
+};
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: INDEX_FAQ_FR.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<Base title={title} description={description} path="/fr/" jsonLd={[webApplication, website, faqLd]}>
+  <section class="border-b border-slate-200 bg-slate-50">
+    <div class="mx-auto max-w-6xl px-4 py-8">
+      <p data-geo class="max-w-4xl text-sm leading-relaxed text-slate-700 sm:text-base">{geoForIndexFr()}</p>
+    </div>
+  </section>
+
+  <Calculator lang="fr" heading="Calculateur de la subvention VZE et du prix clé en main au Canada (2026–2031)" />
+
+  <section class="mx-auto max-w-6xl px-4 pt-14" aria-labelledby="popular-models">
+    <div class="flex items-end justify-between gap-4">
+      <h2 id="popular-models" class="text-2xl font-extrabold tracking-tight text-slate-900">Modèles VZB et VHR populaires au Canada</h2>
+      <a href="/fr/models/" class="min-h-[44px] shrink-0 rounded-lg px-3 py-2 text-sm font-bold text-slate-900 hover:bg-slate-100">Tous les modèles →</a>
+    </div>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        popular.map((m) => {
+          const t = m.trims[0];
+          const input = {
+            msrp: t.msrp_cad, freightPdi: t.freight_pdi_cad, optionsAndFees: 0, tradeInValue: 0,
+            drivetrain: t.drivetrain, isCanadianBuilt: t.is_canadian_built, ftaEligible: t.fta_eligible,
+            make: m.make, provinceCode: 'QC', purchaseType: 'cash' as const, leaseMonths: 48, year: 2027, includeProvincial: false,
+          };
+          const r = compute(input, byCode['QC']);
+          return (
+            <a
+              href={`/fr/model/${m.slug}/`}
+              class="block rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-slate-400 hover:bg-slate-50"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-extrabold text-slate-900">{m.title}</h3>
+                <span class="rounded-full bg-slate-100 px-2 py-1 text-[11px] font-bold text-slate-700">{t.drivetrain === 'BEV' ? 'VZB' : 'VHR'}</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-600">
+                Dès {cad(t.msrp_cad)} de PDSF + {cad(t.freight_pdi_cad)} transport et PDI · {t.assembly_country}
+              </p>
+              <p class="mt-2 text-sm text-slate-600">
+                VZE 2027 : <span class="font-bold text-emerald-700">{cad(r.federalRebate)}</span> · clé en main au Québec :{' '}
+                <span class="font-bold text-slate-900">{cad(r.outTheDoorPrice)}</span>
+              </p>
+              <span class="mt-3 inline-block min-h-[44px] rounded-lg px-3 py-2 text-sm font-bold text-slate-900 hover:bg-slate-200">
+                Voir versions et prix →
+              </span>
+            </a>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <AdSlot label="Publicité" />
+
+  <section class="mx-auto max-w-6xl px-4 pt-14" aria-labelledby="provinces-heading">
+    <h2 id="provinces-heading" class="text-2xl font-extrabold tracking-tight text-slate-900">Incitatifs et taxes par province et territoire</h2>
+    <p class="mt-2 max-w-3xl text-sm text-slate-600">
+      La taxe de vente et les rabais provinciaux varient dans les 13 provinces et territoires. Comparez le prix clé en
+      main du même véhicule de l’Alberta au Québec.
+    </p>
+    <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        provinces.map((p) => (
+          <a
+            href={`/fr/province/${p.code.toLowerCase()}/`}
+            class="flex min-h-[44px] items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 transition-colors hover:border-slate-400 hover:bg-slate-50"
+          >
+            <span class="text-sm font-bold text-slate-900">
+              {provName(p, lang)} ({p.code})
+            </span>
+            <span class="text-xs font-semibold text-slate-500">{provTaxLabel(p, lang)}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-14" aria-labelledby="comparisons-heading">
+    <div class="flex items-end justify-between gap-4">
+      <h2 id="comparisons-heading" class="text-2xl font-extrabold tracking-tight text-slate-900">Comparaisons populaires</h2>
+      <a href="/fr/comparisons/" class="min-h-[44px] shrink-0 rounded-lg px-3 py-2 text-sm font-bold text-slate-900 hover:bg-slate-100">Les 40 comparaisons →</a>
+    </div>
+    <div class="mt-6 grid gap-3 sm:grid-cols-2">
+      {
+        topComparisons.map((c) => (
+          <a
+            href={`/fr/compare/${c.slug}/`}
+            class="flex min-h-[44px] items-center rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-900 transition-colors hover:border-slate-400 hover:bg-slate-50"
+          >
+            {c.title} — lequel coûte moins cher après la VZE?
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-14" aria-labelledby="faq-heading">
+    <h2 id="faq-heading" class="text-2xl font-extrabold tracking-tight text-slate-900">Foire aux questions</h2>
+    <div class="mt-6 space-y-4">
+      {
+        INDEX_FAQ_FR.map((f) => (
+          <details class="rounded-xl border border-slate-200 bg-white p-4 open:bg-slate-50">
+            <summary class="min-h-[44px] cursor-pointer text-base font-bold text-slate-900">{f.q}</summary>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+</Base>

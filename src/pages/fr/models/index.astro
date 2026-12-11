@@ -1,0 +1,61 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { SITE, fitDesc, fitTitle, breadcrumb } from '../../../lib/site';
+import { cadLang } from '../../../lib/i18n';
+import modelsData from '../../../data/evap-models.json';
+
+const lang = 'fr' as const;
+const cad = (n: number) => cadLang(lang, n);
+const title = fitTitle('Tous les modèles VZB et VHR au Canada | Subvention VZE 2026–2031');
+const description = fitDesc(
+  'Parcourez chaque modèle 100 % électrique (VZB) et hybride rechargeable (VHR) vendu au Canada avec le PDSF, le transport et PDI, le pays d’assemblage, le statut du plafond de 50 000 $ et le rabais fédéral VZE de 2027 — groupés par marque.',
+);
+
+const models = modelsData.models;
+const byMake = new Map<string, typeof models>();
+for (const m of models) {
+  const list = byMake.get(m.make) ?? [];
+  list.push(m);
+  byMake.set(m.make, list);
+}
+const makes = [...byMake.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+---
+
+<Base title={title} description={description} path="/fr/models/" jsonLd={[breadcrumb([['Accueil', SITE + '/fr/'], ['Modèles', SITE + '/fr/models/']])]}>
+  <section class="mx-auto max-w-6xl px-4 pt-10">
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Tous les modèles VZB et VHR au Canada</h1>
+    <p data-geo class="mt-3 max-w-3xl text-base leading-relaxed text-slate-600">
+      Chaque modèle ci-dessous est vendu au Canada comme véhicule 100 % électrique (VZB) ou hybride rechargeable (VHR).
+      Chaque page de modèle liste toutes les versions avec le PDSF, le transport et PDI, le test du plafond de 50 000 $
+      et le prix clé en main par province pour 2026–2031, afin que chaque modèle soit accessible en deux clics de l’accueil.
+    </p>
+
+    {
+      makes.map(([make, list]) => (
+        <div class="mt-10">
+          <h2 class="border-b border-slate-200 pb-2 text-xl font-extrabold text-slate-900">{make}</h2>
+          <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {list.map((m) => {
+              const t = m.trims[0];
+              return (
+                <li>
+                  <a
+                    href={`/fr/model/${m.slug}/`}
+                    class="block min-h-[44px] rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-slate-400 hover:bg-slate-50"
+                  >
+                    <span class="block text-sm font-extrabold text-slate-900">
+                      {m.model} <span class="ml-1 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-600">{t.drivetrain === 'BEV' ? 'VZB' : 'VHR'}</span>
+                    </span>
+                    <span class="mt-1 block text-xs text-slate-600">
+                      dès {cad(t.msrp_cad)} de PDSF · {m.trims.length} versions · {m.assembly_country}
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))
+    }
+  </section>
+</Base>

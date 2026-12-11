@@ -1,0 +1,209 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Calculator from '../../../components/Calculator.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import { SITE, fitDesc, fitTitle } from '../../../lib/site';
+import { geoForModelFr, modelFaqFr } from '../../../i18n/fr';
+import { cadLang } from '../../../lib/i18n';
+import { compute, baseRebateFor, type Province } from '../../../lib/evap-calculator';
+import modelsData from '../../../data/evap-models.json';
+import provincesData from '../../../data/provinces.json';
+import comparisonsData from '../../../data/comparisons.json';
+
+export function getStaticPaths() {
+  return modelsData.models.map((m) => ({ params: { slug: m.slug } }));
+}
+
+const lang = 'fr' as const;
+const cad = (n: number) => cadLang(lang, n);
+const { slug } = Astro.params;
+const models = modelsData.models;
+const provinces = provincesData.provinces as Province[];
+const comparisons = comparisonsData.comparisons;
+const byCode = Object.fromEntries(provinces.map((p) => [p.code, p]));
+const model = models.find((m) => m.slug === slug)!;
+const base = model.trims[0];
+
+const title = fitTitle(`${model.title} — Rabais VZE et prix clé en main 2026–2031`);
+const ftvBase = base.msrp_cad + base.freight_pdi_cad;
+const capWord =
+  model.is_canadian_built && ftvBase > 50000
+    ? 'exempte du plafond (assemblée au Canada)'
+    : ftvBase <= 50000
+      ? 'sous le plafond de 50 000 $'
+      : 'au-dessus du plafond de 50 000 $';
+const description = fitDesc(
+  `Versions de la ${model.title} dès ${cad(base.msrp_cad)} de PDSF + ${cad(base.freight_pdi_cad)} de transport et PDI, assemblée en ${model.assembly_country} — ${capWord}. Voir le rabais VZE 2026–2031 et le prix clé en main dans les 13 provinces.`,
+);
+
+const h1 = `${model.title} : rabais VZE et prix clé en main au Canada (2026–2031)`;
+
+function calcFor(trim: (typeof model.trims)[number], prov: Province, year = 2027) {
+  return compute(
+    {
+      msrp: trim.msrp_cad, freightPdi: trim.freight_pdi_cad, optionsAndFees: 0, tradeInValue: 0,
+      drivetrain: trim.drivetrain, isCanadianBuilt: trim.is_canadian_built, ftaEligible: trim.fta_eligible,
+      make: model.make, provinceCode: prov.code, purchaseType: 'cash', leaseMonths: 48, year, includeProvincial: false,
+    },
+    prov,
+  );
+}
+
+const trimRows = model.trims.map((t) => {
+  const ftv = t.msrp_cad + t.freight_pdi_cad;
+  const r27 = calcFor(t, byCode['QC'], 2027);
+  const r28 = calcFor(t, byCode['QC'], 2028);
+  const passes = t.is_canadian_built || ftv <= 50000;
+  return { t, ftv, r27, r28, passes };
+});
+
+const relatedComparisons = comparisons.filter((c) => c.model_a === slug || c.model_b === slug).slice(0, 6);
+const sameMake = models.filter((m) => m.make === model.make && m.slug !== slug).slice(0, 6);
+
+const faq = modelFaqFr(model.title, base.trim_name, base.msrp_cad, base.freight_pdi_cad);
+
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE + '/fr/' },
+    { '@type': 'ListItem', position: 2, name: 'Modèles', item: SITE + '/fr/models/' },
+    { '@type': 'ListItem', position: 3, name: model.title, item: `${SITE}/fr/model/${slug}/` },
+  ],
+};
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+
+// E-E-A-T : avertissement NIV pour modèles assemblés en Chine ou à usine variable
+const VARIABLE_PLANT_SLUGS = ['volvo/ex30', 'polestar/polestar-2', 'tesla/model-3', 'tesla/model-y'];
+const needsVinNote = model.assembly_country === 'China' || VARIABLE_PLANT_SLUGS.includes(slug);
+const vinNote =
+  model.assembly_country === 'China'
+    ? `Cette ${model.title} est assemblée en Chine : un NIV commençant par L signifie un rabais fédéral VZE de 0 $, même sous 50 000 $.`
+    : `Pour le Canada, cette ${model.title} peut provenir de différentes usines selon l'année et la version (p. ex. L… Chine vs 5…/7… É-U ou Y… Belgique) : vérifiez le premier caractère du NIV avant de verser un acompte — une unité assemblée en Chine reçoit 0 $ de rabais fédéral.`;
+---
+
+<Base title={title} description={description} path={`/fr/model/${slug}/`} jsonLd={[breadcrumb, faqLd]}>
+  <section class="border-b border-slate-200 bg-slate-50">
+    <div class="mx-auto max-w-6xl px-4 py-8">
+      <nav aria-label="Fil d'Ariane" class="text-xs font-semibold text-slate-500">
+        <a href="/fr/" class="hover:text-slate-900">Accueil</a> / <a href="/fr/models/" class="hover:text-slate-900">Modèles</a> /
+        <span class="text-slate-900">{model.title}</span>
+      </nav>
+      <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{h1}</h1>
+      <p data-geo class="mt-3 max-w-4xl text-sm leading-relaxed text-slate-700 sm:text-base">{geoForModelFr(model, provinces)}</p>
+    </div>
+  </section>
+
+  <Calculator lang="fr" modelSlug={slug} heading={`${model.title} — calculateur VZE et prix clé en main`} />
+
+  <section class="mx-auto max-w-6xl px-4 pt-14" aria-labelledby="trims-heading">
+    <h2 id="trims-heading" class="text-2xl font-extrabold tracking-tight text-slate-900">Toutes les versions de la {model.title} — test du plafond de 50 000 $</h2>
+    <p class="mt-2 max-w-3xl text-sm text-slate-600">
+      Le plafond est testé sur la valeur transactionnelle finale (PDSF + transport et PDI). Les versions marquées « Au-dessus
+      du plafond » reçoivent un rabais fédéral de 0 $, sauf si le véhicule est assemblé au Canada.
+    </p>
+    <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200">
+      <table class="w-full min-w-[760px] border-collapse text-left text-sm">
+        <thead>
+          <tr class="bg-slate-900 text-white">
+            <th scope="col" class="px-4 py-3 font-bold">Version</th>
+            <th scope="col" class="px-4 py-3 font-bold">PDSF</th>
+            <th scope="col" class="px-4 py-3 font-bold">Transport et PDI</th>
+            <th scope="col" class="px-4 py-3 font-bold">Valeur finale</th>
+            <th scope="col" class="px-4 py-3 font-bold">Plafond 50 000 $</th>
+            <th scope="col" class="px-4 py-3 font-bold">VZE 2027</th>
+            <th scope="col" class="px-4 py-3 font-bold">VZE 2028</th>
+            <th scope="col" class="px-4 py-3 font-bold">Clé en main (QC) 2027</th>
+            <th scope="col" class="px-4 py-3 font-bold">Autonomie</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            trimRows.map((row, i) => (
+              <tr class={i % 2 ? 'bg-slate-50' : 'bg-white'}>
+                <th scope="row" class="px-4 py-3 font-semibold text-slate-900">{row.t.trim_name}</th>
+                <td class="px-4 py-3 text-slate-700">{cad(row.t.msrp_cad)}</td>
+                <td class="px-4 py-3 text-slate-700">{cad(row.t.freight_pdi_cad)}</td>
+                <td class="px-4 py-3 font-semibold text-slate-900">{cad(row.ftv)}</td>
+                <td class="px-4 py-3">
+                  {row.passes ? (
+                    <span class="rounded-full bg-emerald-100 px-2 py-1 text-[11px] font-bold text-emerald-800">
+                      {row.t.is_canadian_built && row.ftv > 50000 ? 'Exemptée (assemblée au Canada)' : 'Passe'}
+                    </span>
+                  ) : (
+                    <span class="rounded-full bg-rose-100 px-2 py-1 text-[11px] font-bold text-rose-800">
+                      Au-dessus de {cad(row.ftv - 50000)}
+                    </span>
+                  )}
+                </td>
+                <td class="px-4 py-3 font-bold text-emerald-700">{cad(row.r27.federalRebate)}</td>
+                <td class="px-4 py-3 text-slate-700">{cad(row.r28.federalRebate)}</td>
+                <td class="px-4 py-3 font-bold text-slate-900">{cad(row.r27.outTheDoorPrice)}</td>
+                <td class="px-4 py-3 text-slate-600">{row.t.range_km} km</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-2 text-xs text-slate-500">
+      La {model.title} est assemblée en {model.assembly_country} ({model.fta_eligible ? 'pays visé par un ALE — admissible si sous le plafond' : "pays non visé — jamais admissible au rabais fédéral"}
+      {model.is_canadian_built ? ', et assemblée au Canada, donc le plafond de 50 000 $ ne s’applique pas' : ''}). Batterie {base.battery_kwh} kWh, autonomie jusqu’à {Math.max(...model.trims.map((t) => t.range_km))} km.
+    </p>
+    {
+      needsVinNote && (
+        <div class="mt-4 rounded-xl border-2 border-amber-400 bg-amber-50 p-4">
+          <p class="text-sm leading-relaxed text-slate-800">
+            <strong class="font-extrabold text-slate-900">Vérification du NIV avant de signer :</strong> {vinNote}{' '}
+            <a href="/fr/methodology/" class="font-bold text-slate-900 hover:text-slate-600">
+              Voir « Vérification du pays d’assemblage avant la signature (NIV) » dans notre méthodologie →
+            </a>
+          </p>
+        </div>
+      )
+    }
+  </section>
+
+  <AdSlot label="Publicité" />
+
+  <section class="mx-auto max-w-6xl px-4 pt-14" aria-labelledby="related-heading">
+    <h2 id="related-heading" class="text-2xl font-extrabold tracking-tight text-slate-900">Comparer et modèles connexes</h2>
+    <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        relatedComparisons.map((c) => (
+          <a href={`/fr/compare/${c.slug}/`} class="flex min-h-[44px] items-center rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-900 transition-colors hover:border-slate-400 hover:bg-slate-50">
+            {c.title}
+          </a>
+        ))
+      }
+      {
+        sameMake.map((m) => (
+          <a href={`/fr/model/${m.slug}/`} class="flex min-h-[44px] items-center rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-900 transition-colors hover:border-slate-400 hover:bg-slate-50">
+            {m.title} — versions et prix VZE
+          </a>
+        ))
+      }
+      <a href="/fr/50k-cap-list/" class="flex min-h-[44px] items-center rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-900 transition-colors hover:border-slate-400 hover:bg-slate-50">
+        Liste complète du plafond de 50 000 $ →
+      </a>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-14" aria-labelledby="model-faq">
+    <h2 id="model-faq" class="text-2xl font-extrabold tracking-tight text-slate-900">{model.title} — FAQ</h2>
+    <div class="mt-6 space-y-4">
+      {
+        faq.map((f) => (
+          <details class="rounded-xl border border-slate-200 bg-white p-4 open:bg-slate-50">
+            <summary class="min-h-[44px] cursor-pointer text-base font-bold text-slate-900">{f.q}</summary>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+</Base>

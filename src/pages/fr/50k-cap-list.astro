@@ -1,0 +1,84 @@
+---
+import Base from '../../layouts/Base.astro';
+import CapTable from '../../components/CapTable.astro';
+import { SITE, fitDesc, fitTitle, breadcrumb } from '../../lib/site';
+import { cadLang } from '../../lib/i18n';
+import modelsData from '../../data/evap-models.json';
+
+const lang = 'fr' as const;
+const title = fitTitle('Liste du plafond VZE de 50 000 $ — quelles versions passent, 2026–2031');
+const description = fitDesc(
+  "Référence complète du plafond fédéral VZE de 50 000 $ : chaque version de chaque véhicule électrique et hybride rechargeable vendu au Canada, classée en admissibles sous 50 000 $, au-dessus du plafond mais à moins de 3 000 $, et non admissibles (assemblage hors ALE) — incluant les exemptions pour les véhicules assemblés au Canada.",
+);
+
+interface Row {
+  model: string;
+  slug: string;
+  trim: string;
+  msrp: number;
+  freight: number;
+  ftv: number;
+  overBy: number;
+  country: string;
+  drivetrain: string;
+  fta: boolean;
+  canadian: boolean;
+}
+
+const rows: Row[] = [];
+for (const m of modelsData.models) {
+  for (const t of m.trims) {
+    const ftv = t.msrp_cad + t.freight_pdi_cad;
+    rows.push({
+      model: m.title,
+      slug: m.slug,
+      trim: t.trim_name,
+      msrp: t.msrp_cad,
+      freight: t.freight_pdi_cad,
+      ftv,
+      overBy: Math.max(0, ftv - 50000),
+      country: t.assembly_country,
+      drivetrain: t.drivetrain,
+      fta: t.fta_eligible,
+      canadian: t.is_canadian_built,
+    });
+  }
+}
+
+const qualifies = rows.filter((r) => r.ftv <= 50000 && r.fta).sort((a, b) => a.ftv - b.ftv);
+const canadianExempt = rows.filter((r) => r.ftv > 50000 && r.canadian).sort((a, b) => a.ftv - b.ftv);
+const overClose = rows.filter((r) => r.ftv > 50000 && r.ftv <= 53000 && !r.canadian && r.fta).sort((a, b) => a.overBy - b.overBy);
+const overFar = rows.filter((r) => r.ftv > 53000 && !r.canadian && r.fta).sort((a, b) => a.overBy - b.overBy);
+const nonFta = rows.filter((r) => !r.fta).sort((a, b) => a.ftv - b.ftv);
+---
+
+<Base title={title} description={description} path="/fr/50k-cap-list/" jsonLd={[breadcrumb([['Accueil', SITE + '/fr/'], ['Plafond 50 000 $', SITE + '/fr/50k-cap-list/']])]}>
+  <section class="mx-auto max-w-6xl px-4 pt-10">
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Liste du plafond VZE de 50 000 $ — chaque version, 2026–2031</h1>
+    <p data-geo class="mt-3 max-w-4xl text-base leading-relaxed text-slate-600">
+      La subvention fédérale VZE disparaît dès que la valeur transactionnelle finale — PDSF plus transport et PDI plus
+      options et frais — dépasse 50 000 $, sauf si le véhicule est assemblé au Canada. Cette référence liste chaque
+      version de chaque modèle vendu au Canada en trois groupes : admissibles sous le plafond, au-dessus du plafond mais
+      à moins de 3 000 $ (la zone de falaise), et non admissibles en raison d’un assemblage hors ALE.
+    </p>
+
+    <h2 class="mt-10 text-xl font-extrabold text-slate-900">Admissibles sous le plafond de 50 000 $ ({qualifies.length} versions)</h2>
+    <p class="mt-1 text-sm text-slate-600">Valeur transactionnelle finale à 50 000 $ ou moins dans un pays visé par un ALE → rabais fédéral complet en 2026–2027.</p>
+    <div class="mt-4"><CapTable items={qualifies} note="Marge sous le plafond" lang="fr" /></div>
+
+    <h2 class="mt-12 text-xl font-extrabold text-slate-900">Assemblées au Canada — exemptées du plafond ({canadianExempt.length} versions)</h2>
+    <p class="mt-1 text-sm text-slate-600">Assemblées au Canada (Windsor ou Oshawa), donc la limite de 50 000 $ ne s’applique pas même au-dessus de 50 000 $.</p>
+    <div class="mt-4"><CapTable items={canadianExempt} note="Au-dessus de 50 000 $, mais exempté" lang="fr" /></div>
+
+    <h2 class="mt-12 text-xl font-extrabold text-slate-900">Au-dessus du plafond de 50 000 $ — proche, à moins de 3 000 $ ({overClose.length} versions)</h2>
+    <p class="mt-1 text-sm text-slate-600">La zone de falaise : un petit changement de transport/PDI ou d’options décide entre un rabais de 5 000 $ et 0 $.</p>
+    <div class="mt-4"><CapTable items={overClose} note="Au-dessus de" lang="fr" /></div>
+
+    <h2 class="mt-12 text-xl font-extrabold text-slate-900">Au-dessus du plafond de 50 000 $ — au-delà de 3 000 $ ({overFar.length} versions)</h2>
+    <div class="mt-4"><CapTable items={overFar} note="Au-dessus de" lang="fr" /></div>
+
+    <h2 class="mt-12 text-xl font-extrabold text-slate-900">Non admissibles — assemblage hors ALE ({nonFta.length} versions)</h2>
+    <p class="mt-1 text-sm text-slate-600">Les véhicules assemblés en Chine ne sont jamais admissibles au rabais fédéral VZE, même sous 50 000 $.</p>
+    <div class="mt-4"><CapTable items={nonFta} note="Rabais" lang="fr" /></div>
+  </section>
+</Base>

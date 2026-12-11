@@ -1,0 +1,200 @@
+---
+import Base from '../../layouts/Base.astro';
+import Calculator from '../../components/Calculator.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { SITE, fitDesc, fitTitle } from '../../lib/site';
+import { geoForModel } from '../../lib/geo';
+import { modelFaq } from '../../lib/content';
+import { compute, baseRebateFor, cad, type Province } from '../../lib/evap-calculator';
+import modelsData from '../../data/evap-models.json';
+import provincesData from '../../data/provinces.json';
+import comparisonsData from '../../data/comparisons.json';
+
+export function getStaticPaths() {
+  return modelsData.models.map((m) => ({ params: { slug: m.slug } }));
+}
+
+const { slug } = Astro.params;
+const models = modelsData.models;
+const provinces = provincesData.provinces as Province[];
+const comparisons = comparisonsData.comparisons;
+const byCode = Object.fromEntries(provinces.map((p) => [p.code, p]));
+const model = models.find((m) => m.slug === slug)!;
+const base = model.trims[0];
+
+const title = fitTitle(`${model.title} EVAP & OTD Price 2026–2031 | Canada`);
+const ftvBase = base.msrp_cad + base.freight_pdi_cad;
+const capWord = model.is_canadian_built && ftvBase > 50000 ? 'cap-exempt (Canadian-built)' : ftvBase <= 50000 ? 'under the $50,000 cap' : 'over the $50,000 cap';
+const description = fitDesc(`${model.title} trims from $${base.msrp_cad.toLocaleString('en-CA')} MSRP + $${base.freight_pdi_cad.toLocaleString('en-CA')} Freight & PDI, assembled in ${model.assembly_country} — ${capWord}. See the 2026–2031 EVAP rebate and out-the-door price in all 13 provinces.`);
+
+const h1 = `${model.title} EVAP Rebate & Out-the-Door Price Canada (2026–2031)`;
+
+function calcFor(trim: (typeof model.trims)[number], prov: Province, year = 2027) {
+  return compute(
+    {
+      msrp: trim.msrp_cad, freightPdi: trim.freight_pdi_cad, optionsAndFees: 0, tradeInValue: 0,
+      drivetrain: trim.drivetrain, isCanadianBuilt: trim.is_canadian_built, ftaEligible: trim.fta_eligible,
+      make: model.make, provinceCode: prov.code, purchaseType: 'cash', leaseMonths: 48, year, includeProvincial: false,
+    },
+    prov,
+  );
+}
+
+const trimRows = model.trims.map((t) => {
+  const ftv = t.msrp_cad + t.freight_pdi_cad;
+  const r27 = calcFor(t, byCode['ON'], 2027);
+  const r28 = calcFor(t, byCode['ON'], 2028);
+  const passes = t.is_canadian_built || ftv <= 50000;
+  return { t, ftv, r27, r28, passes };
+});
+
+const relatedComparisons = comparisons.filter((c) => c.model_a === slug || c.model_b === slug).slice(0, 6);
+const sameMake = models.filter((m) => m.make === model.make && m.slug !== slug).slice(0, 6);
+
+const faq = modelFaq(model.title, base.trim_name, base.msrp_cad, base.freight_pdi_cad);
+
+// E-E-A-T: VIN first-character warning for China-assembled or variable-plant models
+const VARIABLE_PLANT_SLUGS = ['volvo/ex30', 'polestar/polestar-2', 'tesla/model-3', 'tesla/model-y'];
+const needsVinNote = model.assembly_country === 'China' || VARIABLE_PLANT_SLUGS.includes(slug);
+const vinNote =
+  model.assembly_country === 'China'
+    ? `This ${model.title} is assembled in China, so a VIN starting with L means a $0 federal EVAP rebate even when the price is under $50,000.`
+    : `For Canada, this ${model.title} can arrive from different plants depending on model year and trim (e.g. L… China vs 5…/7… USA or Y… Belgium), so check the first VIN character before paying a deposit — a China-built unit gets $0 federal EVAP.`;
+
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+    { '@type': 'ListItem', position: 2, name: 'Models', item: SITE + '/models/' },
+    { '@type': 'ListItem', position: 3, name: model.title, item: `${SITE}/model/${slug}/` },
+  ],
+};
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<Base title={title} description={description} path={`/model/${slug}/`} jsonLd={[breadcrumb, faqLd]}>
+  <section class="border-b border-slate-200 bg-slate-50">
+    <div class="mx-auto max-w-6xl px-4 py-8">
+      <nav aria-label="Breadcrumb" class="text-xs font-semibold text-slate-500">
+        <a href="/" class="hover:text-slate-900">Home</a> / <a href="/models/" class="hover:text-slate-900">Models</a> /
+        <span class="text-slate-900">{model.title}</span>
+      </nav>
+      <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{h1}</h1>
+      <p data-geo class="mt-3 max-w-4xl text-sm leading-relaxed text-slate-700 sm:text-base">{geoForModel(model, provinces)}</p>
+    </div>
+  </section>
+
+  <Calculator modelSlug={slug} heading={`${model.title} — EVAP & out-the-door calculator`} />
+
+  <section class="mx-auto max-w-6xl px-4 pt-14" aria-labelledby="trims-heading">
+    <h2 id="trims-heading" class="text-2xl font-extrabold tracking-tight text-slate-900">All {model.title} trims — $50,000 cap test</h2>
+    <p class="mt-2 max-w-3xl text-sm text-slate-600">
+      The cap is tested on the final transaction value (MSRP + Freight &amp; PDI). Trims marked “Over cap” receive a
+      $0 federal rebate unless the vehicle is Canadian-built.
+    </p>
+    <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200">
+      <table class="w-full min-w-[760px] border-collapse text-left text-sm">
+        <thead>
+          <tr class="bg-slate-900 text-white">
+            <th scope="col" class="px-4 py-3 font-bold">Trim</th>
+            <th scope="col" class="px-4 py-3 font-bold">MSRP</th>
+            <th scope="col" class="px-4 py-3 font-bold">Freight &amp; PDI</th>
+            <th scope="col" class="px-4 py-3 font-bold">Final value</th>
+            <th scope="col" class="px-4 py-3 font-bold">$50k cap</th>
+            <th scope="col" class="px-4 py-3 font-bold">EVAP 2027</th>
+            <th scope="col" class="px-4 py-3 font-bold">EVAP 2028</th>
+            <th scope="col" class="px-4 py-3 font-bold">OTD Ontario 2027</th>
+            <th scope="col" class="px-4 py-3 font-bold">Range</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            trimRows.map((row, i) => (
+              <tr class={i % 2 ? 'bg-slate-50' : 'bg-white'}>
+                <th scope="row" class="px-4 py-3 font-semibold text-slate-900">{row.t.trim_name}</th>
+                <td class="px-4 py-3 text-slate-700">{cad(row.t.msrp_cad)}</td>
+                <td class="px-4 py-3 text-slate-700">{cad(row.t.freight_pdi_cad)}</td>
+                <td class="px-4 py-3 font-semibold text-slate-900">{cad(row.ftv)}</td>
+                <td class="px-4 py-3">
+                  {row.passes ? (
+                    <span class="rounded-full bg-emerald-100 px-2 py-1 text-[11px] font-bold text-emerald-800">
+                      {row.t.is_canadian_built && row.ftv > 50000 ? 'Exempt (CA-built)' : 'Passes'}
+                    </span>
+                  ) : (
+                    <span class="rounded-full bg-rose-100 px-2 py-1 text-[11px] font-bold text-rose-800">
+                      Over by {cad(row.ftv - 50000)}
+                    </span>
+                  )}
+                </td>
+                <td class="px-4 py-3 font-bold text-emerald-700">{cad(row.r27.federalRebate)}</td>
+                <td class="px-4 py-3 text-slate-700">{cad(row.r28.federalRebate)}</td>
+                <td class="px-4 py-3 font-bold text-slate-900">{cad(row.r27.outTheDoorPrice)}</td>
+                <td class="px-4 py-3 text-slate-600">{row.t.range_km} km</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-2 text-xs text-slate-500">
+      {model.title} is assembled in {model.assembly_country} ({model.fta_eligible ? 'FTA country — eligible if under the cap' : 'non-FTA country — never eligible for the federal rebate'}
+      {model.is_canadian_built ? ', and Canadian-built, so the $50,000 cap does not apply' : ''}). Battery {base.battery_kwh} kWh, EPA-style range up to {Math.max(...model.trims.map((t) => t.range_km))} km.
+    </p>
+    {
+      needsVinNote && (
+        <div class="mt-4 rounded-xl border-2 border-amber-400 bg-amber-50 p-4">
+          <p class="text-sm leading-relaxed text-slate-800">
+            <strong class="font-extrabold text-slate-900">VIN check before you sign:</strong> {vinNote}{' '}
+            <a href="/methodology/" class="font-bold text-slate-900 hover:text-slate-600">
+              Read “How to Verify Assembly Country Before Signing (VIN Check)” in our methodology →
+            </a>
+          </p>
+        </div>
+      )
+    }
+  </section>
+
+  <AdSlot />
+
+  <section class="mx-auto max-w-6xl px-4 pt-14" aria-labelledby="related-heading">
+    <h2 id="related-heading" class="text-2xl font-extrabold tracking-tight text-slate-900">Compare &amp; related</h2>
+    <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        relatedComparisons.map((c) => (
+          <a href={`/compare/${c.slug}/`} class="flex min-h-[44px] items-center rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-900 transition-colors hover:border-slate-400 hover:bg-slate-50">
+            {c.title}
+          </a>
+        ))
+      }
+      {
+        sameMake.map((m) => (
+          <a href={`/model/${m.slug}/`} class="flex min-h-[44px] items-center rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-900 transition-colors hover:border-slate-400 hover:bg-slate-50">
+            {m.title} — trims &amp; EVAP price
+          </a>
+        ))
+      }
+      <a href="/50k-cap-list/" class="flex min-h-[44px] items-center rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-900 transition-colors hover:border-slate-400 hover:bg-slate-50">
+        Full $50,000 cap list →
+      </a>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-14" aria-labelledby="model-faq">
+    <h2 id="model-faq" class="text-2xl font-extrabold tracking-tight text-slate-900">{model.title} — FAQ</h2>
+    <div class="mt-6 space-y-4">
+      {
+        faq.map((f) => (
+          <details class="rounded-xl border border-slate-200 bg-white p-4 open:bg-slate-50">
+            <summary class="min-h-[44px] cursor-pointer text-base font-bold text-slate-900">{f.q}</summary>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+</Base>

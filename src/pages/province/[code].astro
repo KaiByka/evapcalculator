@@ -1,0 +1,172 @@
+---
+import Base from '../../layouts/Base.astro';
+import Calculator from '../../components/Calculator.astro';
+import { SITE, fitDesc } from '../../lib/site';
+import { geoForProvince } from '../../lib/geo';
+import { PROVINCE_FAQ } from '../../lib/content';
+import { compute, cad, type Province } from '../../lib/evap-calculator';
+import modelsData from '../../data/evap-models.json';
+import provincesData from '../../data/provinces.json';
+
+export function getStaticPaths() {
+  return provincesData.provinces.map((p) => ({ params: { code: p.code.toLowerCase() } }));
+}
+
+const { code } = Astro.params;
+const provinces = provincesData.provinces as Province[];
+const models = modelsData.models;
+const prov = provinces.find((p) => p.code.toLowerCase() === code)!;
+
+let title = `${prov.name} EV Taxes & Out-the-Door Prices 2026–2031`;
+if (title.length > 65) title = `${prov.name} EV Taxes & OTD Prices 2026–2031`;
+if (title.length < 40) title += ' Canada';
+const reb = prov.provincial_rebate;
+const rebateWord =
+  reb.status === 'none' ? 'no provincial rebate' : reb.status === 'paused' ? 'a paused provincial rebate' : reb.status === 'ended_2027' ? 'Roulez vert ending Dec 31, 2026' : `a provincial rebate up to ${cad(reb.amount_bev)}`;
+const description = fitDesc(`${prov.name} charges ${prov.tax_label} on new EVs with ${rebateWord}. Compare the federal EVAP rebate and out-the-door prices for top models in ${prov.name}, 2026–2031.`);
+const h1 = `${prov.name} EV Incentives, Taxes & Out-the-Door Prices (2026–2031)`;
+
+// Top 8 cheapest eligible models in this province (base trim, 2027, cash, provincial rebate included)
+const topModels = models
+  .map((m) => {
+    const t = m.trims[0];
+    const r = compute(
+      {
+        msrp: t.msrp_cad, freightPdi: t.freight_pdi_cad, optionsAndFees: 0, tradeInValue: 0,
+        drivetrain: t.drivetrain, isCanadianBuilt: t.is_canadian_built, ftaEligible: t.fta_eligible,
+        make: m.make, provinceCode: prov.code, purchaseType: 'cash', leaseMonths: 48, year: 2027, includeProvincial: true,
+      },
+      prov,
+    );
+    return { m, t, r };
+  })
+  .sort((a, b) => a.r.outTheDoorPrice - b.r.outTheDoorPrice)
+  .slice(0, 8);
+
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+    { '@type': 'ListItem', position: 2, name: prov.name, item: `${SITE}/province/${code}/` },
+  ],
+};
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: PROVINCE_FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<Base title={title} description={description} path={`/province/${code}/`} jsonLd={[breadcrumb, faqLd]}>
+  <section class="border-b border-slate-200 bg-slate-50">
+    <div class="mx-auto max-w-6xl px-4 py-8">
+      <nav aria-label="Breadcrumb" class="text-xs font-semibold text-slate-500">
+        <a href="/" class="hover:text-slate-900">Home</a> / <span class="text-slate-900">{prov.name}</span>
+      </nav>
+      <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{h1}</h1>
+      <p data-geo class="mt-3 max-w-4xl text-sm leading-relaxed text-slate-700 sm:text-base">{geoForProvince(prov, models)}</p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-10" aria-labelledby="rules-heading">
+    <h2 id="rules-heading" class="text-2xl font-extrabold tracking-tight text-slate-900">Tax &amp; incentive rules in {prov.name}</h2>
+    <div class="mt-6 grid gap-4 md:grid-cols-2">
+      <div class="rounded-2xl border border-slate-200 bg-white p-5">
+        <h3 class="text-base font-extrabold text-slate-900">Sales tax</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          {prov.name} charges <strong class="font-bold text-slate-900">{prov.tax_label}</strong> on the taxable amount
+          (final transaction value minus any trade-in), before the federal EVAP rebate is deducted.
+        </p>
+        {
+          prov.tax_type === 'bc_progressive' && (
+            <table class="mt-4 w-full border-collapse text-left text-xs">
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th class="px-3 py-2 font-bold">Vehicle price</th>
+                  <th class="px-3 py-2 font-bold">PST rate (on top of 5% GST)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="bg-white"><td class="px-3 py-2">Up to $54,999</td><td class="px-3 py-2 font-semibold">7%</td></tr>
+                <tr class="bg-slate-50"><td class="px-3 py-2">$55,000 – $55,999</td><td class="px-3 py-2 font-semibold">8%</td></tr>
+                <tr class="bg-white"><td class="px-3 py-2">$56,000 – $56,999</td><td class="px-3 py-2 font-semibold">9%</td></tr>
+                <tr class="bg-slate-50"><td class="px-3 py-2">$57,000 – $124,999</td><td class="px-3 py-2 font-semibold">10%</td></tr>
+                <tr class="bg-white"><td class="px-3 py-2">$125,000 and above</td><td class="px-3 py-2 font-semibold">15%</td></tr>
+              </tbody>
+            </table>
+          )
+        }
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-5">
+        <h3 class="text-base font-extrabold text-slate-900">Provincial / territorial incentive</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          <span
+            class={`mr-2 rounded-full px-2 py-1 text-[11px] font-bold ${
+              reb.status === 'active' ? 'bg-emerald-100 text-emerald-800' : reb.status === 'conditional' ? 'bg-amber-100 text-amber-800' : reb.status === 'ended_2027' ? 'bg-amber-100 text-amber-800' : reb.status === 'paused' ? 'bg-slate-200 text-slate-700' : 'bg-slate-100 text-slate-600'
+            }`}
+          >
+            {reb.status}
+          </span>
+          {reb.note}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-14" aria-labelledby="top-models-heading">
+    <h2 id="top-models-heading" class="text-2xl font-extrabold tracking-tight text-slate-900">Cheapest EVs out the door in {prov.name} (2027)</h2>
+    <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200">
+      <table class="w-full min-w-[720px] border-collapse text-left text-sm">
+        <thead>
+          <tr class="bg-slate-900 text-white">
+            <th scope="col" class="px-4 py-3 font-bold">Model (base trim)</th>
+            <th scope="col" class="px-4 py-3 font-bold">MSRP + Freight &amp; PDI</th>
+            <th scope="col" class="px-4 py-3 font-bold">Sales tax</th>
+            <th scope="col" class="px-4 py-3 font-bold">Federal EVAP 2027</th>
+            <th scope="col" class="px-4 py-3 font-bold">Provincial</th>
+            <th scope="col" class="px-4 py-3 font-bold">Out-the-door</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            topModels.map(({ m, t, r }, i) => (
+              <tr class={i % 2 ? 'bg-slate-50' : 'bg-white'}>
+                <th scope="row" class="px-4 py-3 font-semibold text-slate-900">
+                  <a href={`/model/${m.slug}/`} class="text-slate-900 hover:text-slate-600">
+                    {m.title} {t.trim_name}
+                  </a>
+                </th>
+                <td class="px-4 py-3 text-slate-700">
+                  {cad(t.msrp_cad)} + {cad(t.freight_pdi_cad)}
+                </td>
+                <td class="px-4 py-3 text-slate-700">{cad(r.salesTax)}</td>
+                <td class="px-4 py-3 font-bold text-emerald-700">{cad(r.federalRebate)}</td>
+                <td class="px-4 py-3 text-slate-700">{cad(r.provincialRebate)}</td>
+                <td class="px-4 py-3 font-extrabold text-slate-900">{cad(r.outTheDoorPrice)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="pt-14">
+    <Calculator heading={`EVAP & out-the-door calculator — ${prov.name}`} />
+  </div>
+
+  <section class="mx-auto max-w-6xl px-4 py-14" aria-labelledby="prov-faq">
+    <h2 class="text-2xl font-extrabold tracking-tight text-slate-900">FAQ</h2>
+    <div class="mt-6 space-y-4">
+      {
+        PROVINCE_FAQ.map((f) => (
+          <details class="rounded-xl border border-slate-200 bg-white p-4 open:bg-slate-50">
+            <summary class="min-h-[44px] cursor-pointer text-base font-bold text-slate-900">{f.q}</summary>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+</Base>

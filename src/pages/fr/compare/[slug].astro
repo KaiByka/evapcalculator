@@ -1,0 +1,191 @@
+---
+import Base from '../../../layouts/Base.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import { SITE, fitDesc, fitTitle } from '../../../lib/site';
+import { geoForCompareFr, compareFaqFr } from '../../../i18n/fr';
+import { cadLang } from '../../../lib/i18n';
+import { compute, type Province } from '../../../lib/evap-calculator';
+import modelsData from '../../../data/evap-models.json';
+import provincesData from '../../../data/provinces.json';
+import comparisonsData from '../../../data/comparisons.json';
+
+export function getStaticPaths() {
+  return comparisonsData.comparisons.map((c) => ({ params: { slug: c.slug } }));
+}
+
+const lang = 'fr' as const;
+const cad = (n: number) => cadLang(lang, n);
+const { slug } = Astro.params;
+const models = modelsData.models;
+const provinces = provincesData.provinces as Province[];
+const comparisons = comparisonsData.comparisons;
+const bySlug = Object.fromEntries(models.map((m) => [m.slug, m]));
+const byCode = Object.fromEntries(provinces.map((p) => [p.code, p]));
+const comp = comparisons.find((c) => c.slug === slug)!;
+const A = bySlug[comp.model_a];
+const B = bySlug[comp.model_b];
+
+let title = fitTitle(`${A.title} vs ${B.title} | VZE et prix 2026–2031`);
+const description = fitDesc(
+  `${A.title} vs ${B.title} : comparaison du prix clé en main à l’équilibre au Canada après la subvention fédérale VZE, le test du plafond de 50 000 $ et les taxes — 2026–2031, toutes les versions et configurations de base.`,
+);
+const h1 = `${A.title} vs ${B.title} — rabais VZE et prix clé en main (2026–2031)`;
+
+function baseCalc(m: (typeof models)[number], prov: Province, year = 2027) {
+  const t = m.trims[0];
+  return compute(
+    {
+      msrp: t.msrp_cad, freightPdi: t.freight_pdi_cad, optionsAndFees: 0, tradeInValue: 0,
+      drivetrain: t.drivetrain, isCanadianBuilt: t.is_canadian_built, ftaEligible: t.fta_eligible,
+      make: m.make, provinceCode: prov.code, purchaseType: 'cash', leaseMonths: 48, year, includeProvincial: false,
+    },
+    prov,
+  );
+}
+
+const on = byCode['ON'];
+const ra = baseCalc(A, on);
+const rb = baseCalc(B, on);
+const ta = A.trims[0];
+const tb = B.trims[0];
+const ftvA = ta.msrp_cad + ta.freight_pdi_cad;
+const ftvB = tb.msrp_cad + tb.freight_pdi_cad;
+const breakEven = ra.outTheDoorPrice - rb.outTheDoorPrice;
+const winner = breakEven <= 0 ? A.title : B.title;
+
+const faq = compareFaqFr(A.title, B.title);
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE + '/fr/' },
+    { '@type': 'ListItem', position: 2, name: 'Comparaisons', item: SITE + '/fr/comparisons/' },
+    { '@type': 'ListItem', position: 3, name: `${A.title} vs ${B.title}`, item: `${SITE}/fr/compare/${slug}/` },
+  ],
+};
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+
+const otherComparisons = comparisons.filter((c) => c.slug !== slug).slice(0, 6);
+---
+
+<Base title={title} description={description} path={`/fr/compare/${slug}/`} jsonLd={[breadcrumb, faqLd]}>
+  <section class="border-b border-slate-200 bg-slate-50">
+    <div class="mx-auto max-w-6xl px-4 py-8">
+      <nav aria-label="Fil d'Ariane" class="text-xs font-semibold text-slate-500">
+        <a href="/fr/" class="hover:text-slate-900">Accueil</a> / <a href="/fr/comparisons/" class="hover:text-slate-900">Comparaisons</a> /
+        <span class="text-slate-900">{A.title} vs {B.title}</span>
+      </nav>
+      <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{h1}</h1>
+      <p data-geo class="mt-3 max-w-4xl text-sm leading-relaxed text-slate-700 sm:text-base">{geoForCompareFr(A, B, provinces)}</p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-10" aria-labelledby="versus-heading">
+    <h2 id="versus-heading" class="text-2xl font-extrabold tracking-tight text-slate-900">Équilibre après rabais VZE et taxe (Ontario, 2027, versions de base)</h2>
+    <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200">
+      <table class="w-full min-w-[720px] border-collapse text-left text-sm">
+        <thead>
+          <tr class="bg-slate-900 text-white">
+            <th scope="col" class="px-4 py-3 font-bold">Mesure</th>
+            <th scope="col" class="px-4 py-3 font-bold">{A.title} ({ta.trim_name})</th>
+            <th scope="col" class="px-4 py-3 font-bold">{B.title} ({tb.trim_name})</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="bg-white">
+            <th scope="row" class="px-4 py-3 font-semibold text-slate-900">PDSF</th>
+            <td class="px-4 py-3 text-slate-700">{cad(ta.msrp_cad)}</td>
+            <td class="px-4 py-3 text-slate-700">{cad(tb.msrp_cad)}</td>
+          </tr>
+          <tr class="bg-slate-50">
+            <th scope="row" class="px-4 py-3 font-semibold text-slate-900">Transport et PDI</th>
+            <td class="px-4 py-3 text-slate-700">{cad(ta.freight_pdi_cad)}</td>
+            <td class="px-4 py-3 text-slate-700">{cad(tb.freight_pdi_cad)}</td>
+          </tr>
+          <tr class="bg-white">
+            <th scope="row" class="px-4 py-3 font-semibold text-slate-900">Valeur transactionnelle finale</th>
+            <td class="px-4 py-3 font-semibold text-slate-900">{cad(ftvA)}</td>
+            <td class="px-4 py-3 font-semibold text-slate-900">{cad(ftvB)}</td>
+          </tr>
+          <tr class="bg-slate-50">
+            <th scope="row" class="px-4 py-3 font-semibold text-slate-900">Test du plafond de 50 000 $</th>
+            <td class="px-4 py-3">
+              <span class={`rounded-full px-2 py-1 text-[11px] font-bold ${ra.passesCap ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}`}>{ra.passesCap ? 'Passe' : 'Échoue'}</span>
+            </td>
+            <td class="px-4 py-3">
+              <span class={`rounded-full px-2 py-1 text-[11px] font-bold ${rb.passesCap ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}`}>{rb.passesCap ? 'Passe' : 'Échoue'}</span>
+            </td>
+          </tr>
+          <tr class="bg-white">
+            <th scope="row" class="px-4 py-3 font-semibold text-slate-900">Pays d’assemblage</th>
+            <td class="px-4 py-3 text-slate-700">{ta.assembly_country}</td>
+            <td class="px-4 py-3 text-slate-700">{tb.assembly_country}</td>
+          </tr>
+          <tr class="bg-slate-50">
+            <th scope="row" class="px-4 py-3 font-semibold text-slate-900">Subvention fédérale VZE 2027</th>
+            <td class="px-4 py-3 font-bold text-emerald-700">{cad(ra.federalRebate)}</td>
+            <td class="px-4 py-3 font-bold text-emerald-700">{cad(rb.federalRebate)}</td>
+          </tr>
+          <tr class="bg-white">
+            <th scope="row" class="px-4 py-3 font-semibold text-slate-900">TVH de 13 % (avant le rabais)</th>
+            <td class="px-4 py-3 text-slate-700">{cad(ra.salesTax)}</td>
+            <td class="px-4 py-3 text-slate-700">{cad(rb.salesTax)}</td>
+          </tr>
+          <tr class="bg-slate-50">
+            <th scope="row" class="px-4 py-3 font-semibold text-slate-900">Prix clé en main (Ontario, 2027)</th>
+            <td class="px-4 py-3 font-extrabold text-slate-900">{cad(ra.outTheDoorPrice)}</td>
+            <td class="px-4 py-3 font-extrabold text-slate-900">{cad(rb.outTheDoorPrice)}</td>
+          </tr>
+          <tr class="bg-white">
+            <th scope="row" class="px-4 py-3 font-semibold text-slate-900">Autonomie / batterie</th>
+            <td class="px-4 py-3 text-slate-700">{ta.range_km} km · {ta.battery_kwh} kWh</td>
+            <td class="px-4 py-3 text-slate-700">{tb.range_km} km · {tb.battery_kwh} kWh</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-4 rounded-xl border border-slate-200 bg-white p-4 text-sm leading-relaxed text-slate-700">
+      <strong class="font-extrabold text-slate-900">Équilibre :</strong> après la subvention fédérale VZE et la TVH de 13 %,
+      la {A.title} revient à {cad(ra.outTheDoorPrice)} et la {B.title} à {cad(rb.outTheDoorPrice)} — un écart de{' '}
+      <strong class="font-bold text-slate-900">{cad(Math.abs(breakEven))}</strong>. C’est la{' '}
+      <strong class="font-bold text-slate-900">{winner}</strong> qui coûte moins cher clé en main en Ontario en 2027.
+    </p>
+    <div class="mt-4 flex flex-wrap gap-3">
+      <a href={`/fr/model/${A.slug}/`} class="flex min-h-[44px] items-center rounded-xl bg-slate-900 px-4 text-sm font-bold text-white hover:bg-slate-700">{A.title} — versions et prix →</a>
+      <a href={`/fr/model/${B.slug}/`} class="flex min-h-[44px] items-center rounded-xl bg-slate-900 px-4 text-sm font-bold text-white hover:bg-slate-700">{B.title} — versions et prix →</a>
+    </div>
+  </section>
+
+  <AdSlot label="Publicité" />
+
+  <section class="mx-auto max-w-6xl px-4 pt-10" aria-labelledby="more-comparisons">
+    <h2 id="more-comparisons" class="text-2xl font-extrabold tracking-tight text-slate-900">Plus de comparaisons</h2>
+    <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        otherComparisons.map((c) => (
+          <a href={`/fr/compare/${c.slug}/`} class="flex min-h-[44px] items-center rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-900 transition-colors hover:border-slate-400 hover:bg-slate-50">
+            {c.title}
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-14" aria-labelledby="compare-faq">
+    <h2 class="text-2xl font-extrabold tracking-tight text-slate-900">FAQ</h2>
+    <div class="mt-6 space-y-4">
+      {
+        faq.map((f) => (
+          <details class="rounded-xl border border-slate-200 bg-white p-4 open:bg-slate-50">
+            <summary class="min-h-[44px] cursor-pointer text-base font-bold text-slate-900">{f.q}</summary>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+</Base>

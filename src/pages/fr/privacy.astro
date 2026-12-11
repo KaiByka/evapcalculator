@@ -1,0 +1,94 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE, fitDesc, fitTitle, breadcrumb } from '../../lib/site';
+
+const title = fitTitle('Confidentialité — LIPI, LCAP et Consent Mode (RGPD)');
+const description = fitDesc(
+  'Comment evapcalculator.com traite vos données selon la LIPI et la LCAP canadiennes et le RGPD européen : les consentements par défaut sont refusés, aucune donnée personnelle n’est vendue, et vous pouvez nous joindre en tout temps.',
+);
+// info@evapcalculator.com, encodé en Base64 pour éviter la récolte d’adresses
+const EMAIL_B64 = 'aW5mb0BldmFwY2FsY3VsYXRvci5jb20=';
+---
+
+<Base title={title} description={description} path="/fr/privacy/" noindex hreflang={false} jsonLd={[breadcrumb([['Accueil', SITE + '/fr/'], ['Confidentialité', SITE + '/fr/privacy/']])]}>
+  <article class="mx-auto max-w-3xl px-4 pt-10">
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Politique de confidentialité</h1>
+    <p data-geo class="mt-3 text-base leading-relaxed text-slate-600">
+      Cette politique explique, en langage clair, ce qu’evapcalculator.com collecte et comment vos renseignements sont
+      protégés. Les lois applicables sont la LIPI et la LCAP au Canada, et le RGPD avec le Consent Mode v2 pour les
+      visiteurs de l’UE/EEE.
+    </p>
+
+    <section class="mt-10 space-y-3">
+      <h2 class="text-xl font-extrabold text-slate-900">1 · Qui nous sommes</h2>
+      <p class="text-sm leading-relaxed text-slate-700">
+        Le Calculateur VZE (evapcalculator.com) est un site d’information indépendant. Nous sommes le responsable du
+        traitement des données personnelles décrites ci-dessous. Pour nous joindre :
+        <a id="contact-email" href="#" data-email-b64={EMAIL_B64} class="font-bold text-slate-900 hover:text-slate-600">afficher l’adresse courriel</a>.
+      </p>
+    </section>
+
+    <section class="mt-8 space-y-3">
+      <h2 class="text-xl font-extrabold text-slate-900">2 · Ce que nous collectons</h2>
+      <p class="text-sm leading-relaxed text-slate-700">
+        Le calculateur fonctionne entièrement dans votre navigateur : le véhicule, la province, le bail et la valeur
+        d’échange que vous saisissez sont traités localement sur votre appareil et ne nous sont jamais transmis. Nous ne
+        créons pas de comptes et ne demandons pas votre nom, adresse ou numéro de téléphone. Comme la plupart des sites,
+        notre hébergement peut consigner des données techniques (adresse IP, type de navigateur, pages visitées,
+        horodatages) de façon agrégée et non identifiante.
+      </p>
+    </section>
+
+    <section class="mt-8 space-y-3">
+      <h2 class="text-xl font-extrabold text-slate-900">3 · Témoins et consentement — Consent Mode v2 du RGPD</h2>
+      <p class="text-sm leading-relaxed text-slate-700">
+        Pour les visiteurs de l’UE/EEE, nous mettons en œuvre le Consent Mode v2 de Google. Avant toute bannière de
+        consentement, tous les signaux — <code class="rounded bg-slate-100 px-1 py-0.5 text-[13px]">ad_storage</code>,
+        <code class="rounded bg-slate-100 px-1 py-0.5 text-[13px]">analytics_storage</code>,
+        <code class="rounded bg-slate-100 px-1 py-0.5 text-[13px]">ad_user_data</code> et
+        <code class="rounded bg-slate-100 px-1 py-0.5 text-[13px]">ad_personalization</code> — sont réglés par défaut sur
+        <code class="rounded bg-slate-100 px-1 py-0.5 text-[13px]">'denied'</code>. Les balises ne se déclenchent qu’après
+        votre consentement explicite, que vous pouvez modifier ou retirer en tout temps.
+      </p>
+    </section>
+
+    <section class="mt-8 space-y-3">
+      <h2 class="text-xl font-extrabold text-slate-900">4 · Droit canadien — LIPI et LCAP</h2>
+      <p class="text-sm leading-relaxed text-slate-700">
+        En vertu de la <em>Loi sur la protection des renseignements personnels et les documents électroniques</em> (LIPI),
+        nous ne collectons, utilisons et divulguons des renseignements personnels que pour des fins qu’une personne
+        raisonnable jugerait appropriées, et nous ne vendons jamais de données personnelles. En vertu de la
+        <em>Loi canadienne anti-pourriel</em> (LCAP), nous n’envoyons aucun message électronique commercial sans
+        consentement ; tout éventuel bulletin d’information exigerait un consentement exprès et inclurait un
+        désabonnement en un clic dans chaque message.
+      </p>
+    </section>
+
+    <section class="mt-8 space-y-3">
+      <h2 class="text-xl font-extrabold text-slate-900">5 · Vos droits</h2>
+      <p class="text-sm leading-relaxed text-slate-700">
+        Vous pouvez demander l’accès, la rectification ou la suppression de tout renseignement personnel que nous détenons
+        à votre sujet, et retirer votre consentement en tout temps, en communiquant avec nous à l’adresse ci-dessus. Nous
+        répondons aux demandes vérifiées dans les 30 jours, comme l’exigent la LIPI et le RGPD.
+      </p>
+    </section>
+
+    <section class="mt-8 space-y-3 border-t border-slate-200 pt-8">
+      <h2 class="text-xl font-extrabold text-slate-900">6 · Modifications</h2>
+      <p class="text-sm leading-relaxed text-slate-600">
+        Nous pouvons mettre à jour cette politique de temps à autre. La version à jour est toujours publiée sur cette page,
+        qui est exclue de l’indexation des moteurs de recherche et de notre plan du site.
+      </p>
+    </section>
+  </article>
+
+  <script>
+    // Décoder l’adresse de contact protégée en Base64 uniquement dans un vrai navigateur
+    const link = document.getElementById('contact-email');
+    if (link && link.dataset.emailB64) {
+      const addr = atob(link.dataset.emailB64);
+      link.textContent = addr;
+      link.href = `mailto:${addr}`;
+    }
+  </script>
+</Base>

@@ -1,0 +1,59 @@
+---
+import { cadLang, type Lang } from '../lib/i18n';
+
+interface Props {
+  items: Row[];
+  note: string;
+  lang?: Lang;
+}
+
+interface Row {
+  model: string;
+  slug: string;
+  trim: string;
+  msrp: number;
+  freight: number;
+  ftv: number;
+  overBy: number;
+  country: string;
+}
+
+const { items, note, lang = 'en' } = Astro.props;
+const cad = (n: number) => cadLang(lang, n);
+const prefix = lang === 'fr' ? '/fr' : '';
+---
+
+<div class="overflow-x-auto rounded-2xl border border-slate-200">
+  <table class="w-full min-w-[760px] border-collapse text-left text-sm">
+    <thead>
+      <tr class="bg-slate-900 text-white">
+        <th scope="col" class="px-4 py-3 font-bold">Model</th>
+        <th scope="col" class="px-4 py-3 font-bold">Trim</th>
+        <th scope="col" class="px-4 py-3 font-bold">MSRP</th>
+        <th scope="col" class="px-4 py-3 font-bold">Freight &amp; PDI</th>
+        <th scope="col" class="px-4 py-3 font-bold">Final value</th>
+        <th scope="col" class="px-4 py-3 font-bold">{note}</th>
+        <th scope="col" class="px-4 py-3 font-bold">Assembled in</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        items.map((r, i) => (
+          <tr class={i % 2 ? 'bg-slate-50' : 'bg-white'}>
+            <th scope="row" class="px-4 py-3 font-semibold text-slate-900">
+              <a href={`${prefix}/model/${r.slug}/`} class="text-slate-900 hover:text-slate-600">
+                {r.model}
+              </a>
+            </th>
+            <td class="px-4 py-3 text-slate-700">{r.trim}</td>
+            <td class="px-4 py-3 text-slate-700">{cad(r.msrp)}</td>
+            <td class="px-4 py-3 text-slate-700">{cad(r.freight)}</td>
+            <td class="px-4 py-3 font-semibold text-slate-900">{cad(r.ftv)}</td>
+            <td class="px-4 py-3 font-bold text-rose-700">{r.overBy > 0 ? `Over by ${cad(r.overBy)}` : '—'}</td>
+            <td class="px-4 py-3 text-slate-600">{r.country}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,174 @@
+---
+import Base from '../layouts/Base.astro';
+import Calculator from '../components/Calculator.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { SITE, fitDesc } from '../lib/site';
+import { geoForIndex } from '../lib/geo';
+import { INDEX_FAQ } from '../lib/content';
+import { compute, baseRebateFor, cad, type Province } from '../lib/evap-calculator';
+import modelsData from '../data/evap-models.json';
+import provincesData from '../data/provinces.json';
+import comparisonsData from '../data/comparisons.json';
+
+const title = 'EVAP Calculator Canada 2026–2031 | Out-the-Door & $50k Cap';
+const description = fitDesc(
+  'Calculate the federal EVAP (iZEV) rebate and the true out-the-door price of any EV or PHEV in Canada for 2026–2031 — $50,000 cap test, BC luxury PST, leasing proration and all 13 provinces.',
+);
+const models = modelsData.models;
+const provinces = provincesData.provinces as Province[];
+const comparisons = comparisonsData.comparisons;
+const byCode = Object.fromEntries(provinces.map((p) => [p.code, p]));
+
+const popular = models.slice(0, 12);
+const topComparisons = comparisons.slice(0, 8);
+
+const webApplication = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'EVAP Calculator Canada',
+  url: SITE + '/',
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Any',
+  inLanguage: 'en-CA',
+  description,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'CAD' },
+  featureList: [
+    'Federal EVAP rebate 2026–2031',
+    '$50,000 price cap test with Freight & PDI',
+    'BC progressive luxury PST tiers',
+    'Lease proration 48/36/24 months',
+    'Out-the-door price for all 13 provinces and territories',
+  ],
+};
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'EVAP Calculator Canada',
+  url: SITE + '/',
+  inLanguage: 'en-CA',
+  description,
+};
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: INDEX_FAQ.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+function rebate2027(m: (typeof models)[number]) {
+  const t = m.trims[0];
+  return baseRebateFor(2027, t.drivetrain);
+}
+---
+
+<Base title={title} description={description} path="/" jsonLd={[webApplication, website, faqLd]}>
+  <section class="border-b border-slate-200 bg-slate-50">
+    <div class="mx-auto max-w-6xl px-4 py-8">
+      <p data-geo class="max-w-4xl text-sm leading-relaxed text-slate-700 sm:text-base">{geoForIndex()}</p>
+    </div>
+  </section>
+
+  <Calculator heading="Canada EVAP Incentive & Out-the-Door Price Calculator (2026–2031)" />
+
+  <section class="mx-auto max-w-6xl px-4 pt-14" aria-labelledby="popular-models">
+    <div class="flex items-end justify-between gap-4">
+      <h2 id="popular-models" class="text-2xl font-extrabold tracking-tight text-slate-900">Popular EV &amp; PHEV models in Canada</h2>
+      <a href="/models/" class="min-h-[44px] shrink-0 rounded-lg px-3 py-2 text-sm font-bold text-slate-900 hover:bg-slate-100">All models →</a>
+    </div>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        popular.map((m) => {
+          const t = m.trims[0];
+          const input = {
+            msrp: t.msrp_cad, freightPdi: t.freight_pdi_cad, optionsAndFees: 0, tradeInValue: 0,
+            drivetrain: t.drivetrain, isCanadianBuilt: t.is_canadian_built, ftaEligible: t.fta_eligible,
+            make: m.make, provinceCode: 'ON', purchaseType: 'cash' as const, leaseMonths: 48, year: 2027, includeProvincial: false,
+          };
+          const r = compute(input, byCode['ON']);
+          return (
+            <a
+              href={`/model/${m.slug}/`}
+              class="block rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-slate-400 hover:bg-slate-50"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-extrabold text-slate-900">{m.title}</h3>
+                <span class="rounded-full bg-slate-100 px-2 py-1 text-[11px] font-bold text-slate-700">{t.drivetrain}</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-600">
+                From {cad(t.msrp_cad)} MSRP + {cad(t.freight_pdi_cad)} Freight &amp; PDI · {t.assembly_country}
+              </p>
+              <p class="mt-2 text-sm text-slate-600">
+                2027 EVAP: <span class="font-bold text-emerald-700">{cad(r.federalRebate)}</span> · OTD Ontario:{' '}
+                <span class="font-bold text-slate-900">{cad(r.outTheDoorPrice)}</span>
+              </p>
+              <span class="mt-3 inline-block min-h-[44px] rounded-lg px-3 py-2 text-sm font-bold text-slate-900 hover:bg-slate-200" style="min-height:44px">
+                See trims &amp; prices →
+              </span>
+            </a>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <AdSlot />
+
+  <section class="mx-auto max-w-6xl px-4 pt-14" aria-labelledby="provinces-heading">
+    <h2 id="provinces-heading" class="text-2xl font-extrabold tracking-tight text-slate-900">EV incentives &amp; taxes by province and territory</h2>
+    <p class="mt-2 max-w-3xl text-sm text-slate-600">
+      Sales tax and provincial rebates differ across all 13 provinces and territories. Compare the out-the-door price of
+      the same EV from Alberta to Quebec.
+    </p>
+    <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        provinces.map((p) => (
+          <a
+            href={`/province/${p.code.toLowerCase()}/`}
+            class="flex min-h-[44px] items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 transition-colors hover:border-slate-400 hover:bg-slate-50"
+          >
+            <span class="text-sm font-bold text-slate-900">
+              {p.name} ({p.code})
+            </span>
+            <span class="text-xs font-semibold text-slate-500">{p.tax_label}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-14" aria-labelledby="comparisons-heading">
+    <div class="flex items-end justify-between gap-4">
+      <h2 id="comparisons-heading" class="text-2xl font-extrabold tracking-tight text-slate-900">Top EV comparisons</h2>
+      <a href="/comparisons/" class="min-h-[44px] shrink-0 rounded-lg px-3 py-2 text-sm font-bold text-slate-900 hover:bg-slate-100">All 40 comparisons →</a>
+    </div>
+    <div class="mt-6 grid gap-3 sm:grid-cols-2">
+      {
+        topComparisons.map((c) => (
+          <a
+            href={`/compare/${c.slug}/`}
+            class="flex min-h-[44px] items-center rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-900 transition-colors hover:border-slate-400 hover:bg-slate-50"
+          >
+            {c.title} — which is cheaper after EVAP?
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-14" aria-labelledby="faq-heading">
+    <h2 id="faq-heading" class="text-2xl font-extrabold tracking-tight text-slate-900">Frequently asked questions</h2>
+    <div class="mt-6 space-y-4">
+      {
+        INDEX_FAQ.map((f) => (
+          <details class="rounded-xl border border-slate-200 bg-white p-4 open:bg-slate-50">
+            <summary class="min-h-[44px] cursor-pointer text-base font-bold text-slate-900">{f.q}</summary>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+</Base>

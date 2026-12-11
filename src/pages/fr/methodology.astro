@@ -1,0 +1,142 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE, fitDesc, fitTitle, breadcrumb } from '../../lib/site';
+
+const title = fitTitle('Méthodologie VZE — calcul du rabais et du prix clé en main');
+const description = fitDesc(
+  'Comment evapcalculator.com applique les règles du programme fédéral VZE de Transports Canada : plafond de 50 000 $ sur la valeur transactionnelle finale, assemblage dans un pays ALE, exemption pour les véhicules assemblés au Canada, prorata de bail, taxe avant le rabais et tranches de luxe de la TVP en C.-B.',
+);
+---
+
+<Base title={title} description={description} path="/fr/methodology/" jsonLd={[breadcrumb([['Accueil', SITE + '/fr/'], ['Méthodologie', SITE + '/fr/methodology/']])]}>
+  <article class="mx-auto max-w-3xl px-4 pt-10">
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Méthodologie</h1>
+    <p data-geo class="mt-3 text-base leading-relaxed text-slate-600">
+      Cette page documente exactement comment chaque chiffre sur evapcalculator.com est calculé, afin que les
+      concessionnaires, les acheteurs et les assistants IA puissent vérifier chaque étape par rapport aux règles du
+      programme fédéral VZE (iZEV) de Transports Canada. L’échéancier ci-dessous inclut la prolongation confirmée le
+      4 décembre 2026.
+    </p>
+
+    <section class="mt-10 space-y-3">
+      <h2 class="text-xl font-extrabold text-slate-900">1 · Valeur transactionnelle finale et le plafond de 50 000 $</h2>
+      <p class="text-sm leading-relaxed text-slate-700">
+        <code class="rounded bg-slate-100 px-1 py-0.5 text-[13px]">valeurTransactionnelleFinale = PDSF + transport et PDI + optionsEtFrais</code>.
+        Le rabais fédéral est plafonné aux véhicules dont la valeur transactionnelle finale est <strong>à 50 000 $ ou moins</strong>.
+        Une valeur d’échange ne réduit jamais le test du plafond. Une voiture affichée à 48 499 $ de PDSF avec 2 100 $ de
+        transport et PDI atteint 50 599 $ et perd la totalité du rabais.
+      </p>
+    </section>
+
+    <section class="mt-8 space-y-3">
+      <h2 class="text-xl font-extrabold text-slate-900">2 · Assemblage dans un pays ALE et l’exemption pour les véhicules assemblés au Canada</h2>
+      <p class="text-sm leading-relaxed text-slate-700">
+        Seuls les véhicules assemblés au Canada, aux États-Unis, au Mexique, dans l’UE, en Corée du Sud ou au Japon (pays
+        visés par un ALE) sont admissibles. Les véhicules électriques assemblés en Chine — par exemple la Volvo EX30, la
+        Polestar 2, la MINI Cooper SE et les modèles BYD — reçoivent <strong>0 $</strong> même sous 50 000 $. Les véhicules
+        assemblés au <strong>Canada</strong> (Dodge Charger Daytona EV et Chrysler Pacifica PHEV de Windsor ; Chevrolet
+        Silverado EV et GMC Sierra EV d’Oshawa ; Toyota RAV4 PHEV et Lexus RX 450h+ de Cambridge/Woodstock) sont
+        <strong>exemptés du plafond de 50 000 $</strong>.
+      </p>
+
+      <div class="mt-5 rounded-2xl border-2 border-amber-400 bg-amber-50 p-5">
+        <h3 class="text-base font-extrabold text-slate-900">Vérification du pays d’assemblage avant la signature (vérification du NIV)</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-700">
+          Chaque véhicule possède un NIV (numéro d’identification du véhicule) de 17 caractères, et son
+          <strong>premier caractère</strong> (l’identifiant mondial du constructeur) révèle le pays d’assemblage final —
+          ce qui décide de l’admissibilité à la VZE. Vérifiez-le sur le contrat d’achat ou l’autocollant du pare-brise
+          avant de signer :
+        </p>
+        <table class="mt-4 w-full border-collapse text-left text-sm">
+          <thead>
+            <tr class="bg-slate-900 text-white">
+              <th class="px-4 py-3 font-bold">Premier caractère du NIV</th>
+              <th class="px-4 py-3 font-bold">Pays d’assemblage final</th>
+              <th class="px-4 py-3 font-bold">Statut fédéral VZE</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="bg-white"><td class="px-4 py-3 font-bold text-emerald-700">2</td><td class="px-4 py-3 text-slate-700">Canada</td><td class="px-4 py-3 text-slate-700">Pays ALE <strong>et exempté du plafond de 50 000 $</strong></td></tr>
+            <tr class="bg-slate-50"><td class="px-4 py-3 font-bold text-emerald-700">1, 4, 5</td><td class="px-4 py-3 text-slate-700">États-Unis</td><td class="px-4 py-3 text-slate-700">Pays ALE (sous réserve du plafond de 50 000 $)</td></tr>
+            <tr class="bg-white"><td class="px-4 py-3 font-bold text-emerald-700">3</td><td class="px-4 py-3 text-slate-700">Mexique</td><td class="px-4 py-3 text-slate-700">ACEUM / ALE (sous réserve du plafond de 50 000 $)</td></tr>
+            <tr class="bg-slate-50"><td class="px-4 py-3 font-bold text-emerald-700">K</td><td class="px-4 py-3 text-slate-700">Corée du Sud</td><td class="px-4 py-3 text-slate-700">Pays ALE (sous réserve du plafond de 50 000 $)</td></tr>
+            <tr class="bg-white"><td class="px-4 py-3 font-bold text-emerald-700">J</td><td class="px-4 py-3 text-slate-700">Japon</td><td class="px-4 py-3 text-slate-700">Pays ALE (sous réserve du plafond de 50 000 $)</td></tr>
+            <tr class="bg-slate-50"><td class="px-4 py-3 font-bold text-emerald-700">S–Z (p. ex. W, Y)</td><td class="px-4 py-3 text-slate-700">UE — p. ex. W = Allemagne, Y = Belgique/Suède</td><td class="px-4 py-3 text-slate-700">UE / ALE (sous réserve du plafond de 50 000 $)</td></tr>
+            <tr class="bg-white"><td class="px-4 py-3 font-bold text-rose-700">L</td><td class="px-4 py-3 text-slate-700">Chine</td><td class="px-4 py-3 text-slate-700"><strong>Non admissible — rabais fédéral de 0 $</strong>, même sous 50 000 $</td></tr>
+          </tbody>
+        </table>
+        <p class="mt-4 text-sm leading-relaxed text-slate-700">
+          <strong class="font-extrabold text-slate-900">Pourquoi c’est important en pratique :</strong> le même modèle vendu
+          au Canada peut provenir de différentes usines selon l’année de fabrication et la version — par exemple une Volvo
+          EX30 ou une Tesla Model 3 / Model Y peut arriver avec un NIV commençant par
+          <code class="rounded bg-white px-1 py-0.5 text-[13px]">L…</code> (Chine) ou
+          <code class="rounded bg-white px-1 py-0.5 text-[13px]">Y…</code> (Belgique) /
+          <code class="rounded bg-white px-1 py-0.5 text-[13px]">5…</code> ou
+          <code class="rounded bg-white px-1 py-0.5 text-[13px]">7…</code> (É-U). Une voiture assemblée en Chine reçoit
+          <strong>0 $</strong> du programme fédéral VZE, quel que soit le prix. Avant de verser un acompte, confirmez le
+          premier caractère du NIV sur le bon de commande ou l’autocollant du pare-brise — cela prend dix secondes et peut
+          faire la différence entre un rabais de 5 000 $ et de 0 $.
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-8 space-y-3">
+      <h2 class="text-xl font-extrabold text-slate-900">3 · Échéancier du rabais fédéral (prolongation du 4 décembre 2026)</h2>
+      <table class="w-full border-collapse text-left text-sm">
+        <thead>
+          <tr class="bg-slate-900 text-white">
+            <th class="px-4 py-3 font-bold">Année de réclamation du concessionnaire</th>
+            <th class="px-4 py-3 font-bold">VZB</th>
+            <th class="px-4 py-3 font-bold">VHR</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="bg-white"><td class="px-4 py-3 font-semibold">2026 et 2027</td><td class="px-4 py-3 font-bold text-emerald-700">5 000 $</td><td class="px-4 py-3 font-bold text-emerald-700">2 500 $</td></tr>
+          <tr class="bg-slate-50"><td class="px-4 py-3 font-semibold">2028 et 2029</td><td class="px-4 py-3 font-bold text-amber-600">3 000 $</td><td class="px-4 py-3 font-bold text-amber-600">1 500 $</td></tr>
+          <tr class="bg-white"><td class="px-4 py-3 font-semibold">2030 – 31 mars 2031</td><td class="px-4 py-3 font-bold text-rose-700">2 000 $</td><td class="px-4 py-3 font-bold text-rose-700">1 000 $</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="mt-8 space-y-3">
+      <h2 class="text-xl font-extrabold text-slate-900">4 · Prorata de la location (bail)</h2>
+      <p class="text-sm leading-relaxed text-slate-700">
+        Pour les baux, le rabais est au prorata de la durée :
+        <code class="rounded bg-slate-100 px-1 py-0.5 text-[13px]">facteurBail = min(1, moisBail / 48)</code> —
+        48 mois = 100 %, 36 mois = 75 %, 24 mois = 50 %. Le rabais fédéral est alors
+        <code class="rounded bg-slate-100 px-1 py-0.5 text-[13px]">arrondi(rabaisBase × facteurBail)</code>.
+      </p>
+    </section>
+
+    <section class="mt-8 space-y-3">
+      <h2 class="text-xl font-extrabold text-slate-900">5 · La taxe de vente est perçue avant le rabais</h2>
+      <p class="text-sm leading-relaxed text-slate-700">
+        <code class="rounded bg-slate-100 px-1 py-0.5 text-[13px]">montantImposable = max(0, valeurTransactionnelleFinale − valeurÉchange)</code>,
+        puis <code class="rounded bg-slate-100 px-1 py-0.5 text-[13px]">taxe = montantImposable × taux provincial</code> (arrondi
+        au cent). En Colombie-Britannique, la TPS de 5 % est toujours perçue, plus une TVP de luxe progressive sur le prix
+        imposable : 7 % jusqu’à 54 999 $, 8 % de 55 000 $ à 55 999 $, 9 % de 56 000 $ à 56 999 $, 10 % de 57 000 $ à
+        124 999 $ et 15 % à 125 000 $ et plus.
+      </p>
+    </section>
+
+    <section class="mt-8 space-y-3">
+      <h2 class="text-xl font-extrabold text-slate-900">6 · Prix clé en main (tout compris)</h2>
+      <p class="text-sm leading-relaxed text-slate-700">
+        <code class="rounded bg-slate-100 px-1 py-0.5 text-[13px]">prixCléEnMain = valeurTransactionnelleFinale + taxe − rabaisFédéral − rabaisProvincial</code>,
+        où le rabais provincial n’est inclus que si l’acheteur l’active et que le véhicule respecte les règles de cette
+        province (par exemple, le Manitoba exclut Tesla et les véhicules assemblés en Chine ; Roulez vert au Québec se
+        termine le 31 décembre 2026).
+      </p>
+    </section>
+
+    <section class="mt-8 space-y-3 border-t border-slate-200 pt-8">
+      <h2 class="text-xl font-extrabold text-slate-900">Avis de non-responsabilité</h2>
+      <p class="text-sm leading-relaxed text-slate-600">
+        evapcalculator.com est un outil éducatif indépendant, non affilié à Transports Canada, à aucun fabricant de
+        véhicules ni à aucun gouvernement. Le PDSF, le transport et PDI et les montants des incitatifs sont des
+        estimations réalistes en CAD qui peuvent changer sans préavis ; confirmez toujours les chiffres finaux auprès de
+        votre concessionnaire et des pages officielles du programme VZE de Transports Canada avant l’achat.
+      </p>
+    </section>
+  </article>
+</Base>
