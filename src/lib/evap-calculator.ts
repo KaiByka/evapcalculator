@@ -10,15 +10,34 @@ export type Drivetrain = 'BEV' | 'PHEV';
 export type PurchaseType = 'cash' | 'lease';
 export type TaxType = 'flat' | 'bc_progressive';
 
+export interface BevTier {
+  /** MSRP strictly below this → amount (e.g. below 40000 → $3,000). */
+  below?: number;
+  /** MSRP up to and including this → amount (e.g. upto 50000 → $2,000). */
+  upto?: number;
+  amount: number;
+}
+
 export interface ProvinceRebate {
   amount_bev: number;
   amount_phev: number;
   status: 'none' | 'active' | 'conditional' | 'paused' | 'ended_2027';
   max_msrp: number | null;
+  /** Tiered BEV amounts from 2027 (Quebec Roulez vert 2027–2028). */
+  bev_tiers?: BevTier[];
+  /** Years up to and including this use the legacy flat rules (Quebec through 2026). */
+  legacy_until_year?: number | null;
+  legacy?: { max_msrp: number; amount_bev: number; amount_phev: number } | null;
   excluded_makes?: string[];
   excluded_countries?: string[];
   valid_until?: string | null;
   note: string;
+  note_fr?: string;
+}
+
+/** Highest provincial BEV amount (flat or best tier) — for display text. */
+export function maxProvBevRebate(r: ProvinceRebate): number {
+  return Math.max(r.amount_bev, ...(r.bev_tiers ?? []).map((t) => t.amount));
 }
 
 export interface Province {
@@ -128,9 +147,25 @@ export function provincialRebateFor(
   const r = province.provincial_rebate;
   if (!r || r.status === 'none' || r.status === 'paused') return 0;
   if (r.valid_until && input.year > Number(r.valid_until.slice(0, 4))) return 0;
+
+  // Legacy flat rules (Quebec Roulez vert through December 31, 2026)
+  if (r.legacy_until_year != null && input.year <= r.legacy_until_year && r.legacy) {
+    if (input.msrp > r.legacy.max_msrp) return 0;
+    return input.drivetrain === 'BEV' ? r.legacy.amount_bev : r.legacy.amount_phev;
+  }
+
   if (r.max_msrp != null && input.msrp > r.max_msrp) return 0;
   if (r.excluded_makes && input.make && r.excluded_makes.includes(input.make)) return 0;
   if (r.excluded_countries && input.assemblyCountry && r.excluded_countries.includes(input.assemblyCountry)) return 0;
+
+  // Tiered BEV amounts (Quebec Roulez vert 2027–2028, decision of December 10, 2026)
+  if (input.drivetrain === 'BEV' && r.bev_tiers && r.bev_tiers.length > 0) {
+    for (const t of r.bev_tiers) {
+      if (t.below != null && input.msrp < t.below) return t.amount;
+      if (t.upto != null && input.msrp <= t.upto) return t.amount;
+    }
+    return 0;
+  }
   return input.drivetrain === 'BEV' ? r.amount_bev : r.amount_phev;
 }
 

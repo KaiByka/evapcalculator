@@ -2,7 +2,8 @@
 import Base from '../../../layouts/Base.astro';
 import Calculator from '../../../components/Calculator.astro';
 import { SITE, fitDesc, fitTitle } from '../../../lib/site';
-import { geoForProvinceFr, PROVINCE_FAQ_FR } from '../../../i18n/fr';
+import { geoForProvinceFr, PROVINCE_FAQ_FR, QC_FAQ_FR } from '../../../i18n/fr';
+import { maxProvBevRebate } from '../../../lib/evap-calculator';
 import { cadLang, provName, provTaxLabel, provNote } from '../../../lib/i18n';
 import { compute, type Province } from '../../../lib/evap-calculator';
 import modelsData from '../../../data/evap-models.json';
@@ -22,7 +23,7 @@ const prov = provinces.find((p) => p.code.toLowerCase() === code)!;
 const title = fitTitle(`${provName(prov, lang)} — taxes et prix clé en main VZE 2026–2031`);
 const reb = prov.provincial_rebate;
 const rebateWord =
-  reb.status === 'none' ? 'aucun rabais provincial' : reb.status === 'paused' ? 'un rabais provincial suspendu' : reb.status === 'ended_2027' ? 'Roulez vert, qui prend fin le 31 décembre 2026' : `un rabais provincial allant jusqu’à ${cad(reb.amount_bev)}`;
+  reb.status === 'none' ? 'aucun rabais provincial' : reb.status === 'paused' ? 'un rabais provincial suspendu' : `un rabais provincial allant jusqu’à ${cad(maxProvBevRebate(reb))} pour les VZB`;
 const description = fitDesc(
   `${provName(prov, lang)} applique ${provTaxLabel(prov, lang)} sur les véhicules neufs, avec ${rebateWord}. Comparez la subvention fédérale VZE et les prix clé en main des meilleurs modèles en ${provName(prov, lang)}, 2026–2031.`,
 );
@@ -52,10 +53,11 @@ const breadcrumb = {
     { '@type': 'ListItem', position: 2, name: provName(prov, lang), item: `${SITE}/fr/province/${code}/` },
   ],
 };
+const faqItems = [...PROVINCE_FAQ_FR, ...(code === 'qc' ? QC_FAQ_FR : [])];
 const faqLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: PROVINCE_FAQ_FR.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  mainEntity: faqItems.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
 ---
 
@@ -162,7 +164,7 @@ const faqLd = {
     <h2 class="text-2xl font-extrabold tracking-tight text-slate-900">FAQ</h2>
     <div class="mt-6 space-y-4">
       {
-        PROVINCE_FAQ_FR.map((f) => (
+        faqItems.map((f) => (
           <details class="rounded-xl border border-slate-200 bg-white p-4 open:bg-slate-50">
             <summary class="min-h-[44px] cursor-pointer text-base font-bold text-slate-900">{f.q}</summary>
             <p class="mt-2 text-sm leading-relaxed text-slate-600">{f.a}</p>

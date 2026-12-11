@@ -73,7 +73,19 @@ export const PROVINCE_FAQ: FaqItem[] = [
     a: 'No — the provincial CleanBC rebate program is currently paused, so in BC only the federal EVAP incentive applies, and buyers pay the 5% GST plus the progressive luxury PST of 7% to 15% on vehicles above $55,000.',
   },
   {
-    q: 'When does the Quebec Roulez vert rebate end?',
-    a: 'The $2,000 Roulez vert rebate ends on December 31, 2026, so from January 1, 2027 Quebec buyers receive $0 provincially; Tesla also removes its $2,000 Quebec discount on the same date.',
+    q: 'Is the Quebec Roulez vert rebate still available in 2027?',
+    a: 'Yes. Under the Government of Quebec decision of December 10, 2026 (énoncé économique), Roulez vert is extended through 2027–2028 from January 1, 2027, with the MSRP cap lowered from $65,000 to $50,000 and no Canadian-built exemption: a BEV under $40,000 MSRP gets $3,000 (up to $8,000 combined with the federal EVAP), a BEV at $40,000–$50,000 gets $2,000 (up to $7,000 combined), a new PHEV or a used EV gets $1,000 (up to $3,500 for a new PHEV), and anything above $50,000 MSRP gets $0. The previous flat $2,000 applied through December 31, 2026. Tesla also drops its $2,000 Quebec discount on January 1, 2027.',
+  },
+];
+
+/** Quebec-specific FAQ shown only on /province/qc/ (1:1 with FAQPage JSON-LD there). */
+export const QC_FAQ: FaqItem[] = [
+  {
+    q: 'How much is the Roulez vert rebate in Quebec in 2027?',
+    a: 'From January 1, 2027 (decision of December 10, 2026): BEV with MSRP under $40,000 → $3,000 provincial (up to $8,000 with the $5,000 federal EVAP); BEV with MSRP $40,000–$50,000 → $2,000 (up to $7,000 combined); new PHEV or used EV → $1,000 (up to $3,500 for a new PHEV with the $2,500 federal rebate); MSRP above $50,000 → $0. The 2027–2028 rules run through 2028.',
+  },
+  {
+    q: 'Do Canadian-built vehicles get an exemption from the Quebec $50,000 cap?',
+    a: 'No. Unlike the federal EVAP cap, the 2027–2028 Roulez vert rules apply a strict $50,000 MSRP ceiling with no exemption for vehicles assembled in Canada — a Canadian-built EV above $50,000 MSRP receives $0 provincially.',
   },
 ];

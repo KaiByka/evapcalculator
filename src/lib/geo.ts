@@ -85,9 +85,7 @@ export function geoForProvince(province: Province, popular: ModelLike[]): string
       ? 'no provincial rebate'
       : rebate.status === 'paused'
         ? 'a currently paused provincial rebate'
-        : rebate.status === 'ended_2027'
-          ? 'the Roulez vert $2,000 rebate (ends December 31, 2026 — $0 from 2027)'
-          : `a provincial rebate of up to ${cad(rebate.amount_bev)} for BEVs`;
+        : `a provincial rebate of up to ${cad(Math.max(rebate.amount_bev, ...((rebate as { bev_tiers?: { amount: number }[] }).bev_tiers ?? []).map((t) => t.amount)))} for BEVs`;
   return (
     `In ${province.name} the sales tax is ${province.tax_label}, and there is ${rebateWord}. ` +
     `For example, a ${popular[0].title} at ${cad(trim.msrp_cad)} MSRP plus ${cad(trim.freight_pdi_cad)} Freight & PDI comes to about ` +

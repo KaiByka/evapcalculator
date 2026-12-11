@@ -76,8 +76,20 @@ export const PROVINCE_FAQ_FR: FaqItem[] = [
     a: "Non — le programme provincial de rabais CleanBC est présentement suspendu. En C.-B., seuls s'appliquent la subvention fédérale VZE, la TPS de 5 % et la TVP de luxe progressive de 7 % à 15 % sur les véhicules de plus de 55 000 $.",
   },
   {
-    q: 'Quand le rabais Roulez vert du Québec prend-il fin?',
-    a: "Le rabais de 2 000 $ du programme Roulez vert se termine le 31 décembre 2026 ; à compter du 1er janvier 2027, les acheteurs québécois reçoivent 0 $ au provincial. Tesla retire aussi son rabais québécois de 2 000 $ à la même date.",
+    q: 'Le rabais Roulez vert du Québec est-il encore disponible en 2027?',
+    a: "Oui. Selon la décision du gouvernement du Québec du 10 décembre 2026 (énoncé économique), Roulez vert est prolongé pour 2027–2028 à compter du 1er janvier 2027, avec le plafond du PDSF abaissé de 65 000 $ à 50 000 $ et sans exemption pour les véhicules assemblés au Canada : VZB sous 40 000 $ de PDSF → 3 000 $ (jusqu'à 8 000 $ avec la VZE fédérale), VZB de 40 000 $ à 50 000 $ → 2 000 $ (jusqu'à 7 000 $), VHR neuf ou VÉ d'occasion → 1 000 $ (jusqu'à 3 500 $ pour un VHR neuf), au-dessus de 50 000 $ → 0 $. L'ancien rabais forfaitaire de 2 000 $ s'appliquait jusqu'au 31 décembre 2026. Tesla retire aussi son rabais québécois de 2 000 $ le 1er janvier 2027.",
+  },
+];
+
+/** FAQ spécifique au Québec, affichée seulement sur /fr/province/qc/ (1:1 avec le JSON-LD FAQPage). */
+export const QC_FAQ_FR: FaqItem[] = [
+  {
+    q: 'Quel est le montant du rabais Roulez vert au Québec en 2027?',
+    a: "À compter du 1er janvier 2027 (décision du 10 décembre 2026) : VZB avec PDSF sous 40 000 $ → 3 000 $ au provincial (jusqu'à 8 000 $ avec la VZE fédérale de 5 000 $) ; VZB de 40 000 $ à 50 000 $ → 2 000 $ (jusqu'à 7 000 $ combinés) ; VHR neuf ou VÉ d'occasion → 1 000 $ (jusqu'à 3 500 $ pour un VHR neuf avec la VZE fédérale de 2 500 $) ; PDSF au-dessus de 50 000 $ → 0 $. Les règles 2027–2028 s'appliquent jusqu'en 2028.",
+  },
+  {
+    q: 'Les véhicules assemblés au Canada sont-ils exemptés du plafond québécois de 50 000 $?',
+    a: "Non. Contrairement au plafond fédéral VZE, les règles Roulez vert 2027–2028 appliquent un plafond strict de 50 000 $ au PDSF, sans exemption pour les véhicules assemblés au Canada — un VÉ assemblé au Canada au-dessus de 50 000 $ de PDSF reçoit 0 $ au provincial.",
   },
 ];
 
@@ -158,9 +170,7 @@ export function geoForProvinceFr(province: Province, popular: ModelLike[]): stri
       ? 'aucun rabais provincial'
       : rebate.status === 'paused'
         ? 'un rabais provincial présentement suspendu'
-        : rebate.status === 'ended_2027'
-          ? 'le rabais Roulez vert de 2 000 $ (fin le 31 décembre 2026 — 0 $ dès 2027)'
-          : `un rabais provincial allant jusqu'à ${f(rebate.amount_bev)} pour les VZB`;
+        : `un rabais provincial allant jusqu'à ${f(Math.max(rebate.amount_bev, ...(rebate.bev_tiers ?? []).map((t) => t.amount)))} pour les VZB`;
   const nameFr = province.name_fr ?? province.name;
   return (
     `Au ${nameFr === 'Québec' ? 'Québec' : 'en ' + nameFr}, la taxe de vente est : ${label}, et il y a ${rebateWord}. ` +

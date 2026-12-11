@@ -133,11 +133,15 @@ async function checkDataAndMath() {
   const rBc = compute(base({ msrp: 53905, freightPdi: 2095, drivetrain: 'BEV', isCanadianBuilt: false, ftaEligible: true }), P.BC);
   eq(rBc.salesTax, Math.round((56000 * 0.05 + 56000 * 0.09) * 100) / 100, 'BC tax at $56,000 = 5% GST + 9% PST = $7,840');
 
-  // Provincial rules: QC 2026 $2,000 / 2027 $0; MB excludes Tesla
-  const rQc26 = compute(base({ msrp: 40000, freightPdi: 2095, drivetrain: 'BEV', isCanadianBuilt: false, ftaEligible: true, provinceCode: 'QC', year: 2026, includeProvincial: true }), P.QC);
-  const rQc27 = compute(base({ msrp: 40000, freightPdi: 2095, drivetrain: 'BEV', isCanadianBuilt: false, ftaEligible: true, provinceCode: 'QC', year: 2027, includeProvincial: true }), P.QC);
-  eq(rQc26.provincialRebate, 2000, 'QC 2026 Roulez vert = $2,000');
-  eq(rQc27.provincialRebate, 0, 'QC 2027 Roulez vert = $0 (ended Dec 31, 2026)');
+  // Provincial rules — Quebec Roulez vert per the Dec 10, 2026 decision (extended 2027-2028, $50k cap, tiers)
+  const qc = (msrp, drivetrain, year) => compute(base({ msrp, freightPdi: 2095, drivetrain, isCanadianBuilt: false, ftaEligible: true, provinceCode: 'QC', year, includeProvincial: true }), P.QC);
+  eq(qc(40000, 'BEV', 2026).provincialRebate, 2000, 'QC 2026 legacy: flat $2,000 (through Dec 31, 2026)');
+  eq(qc(60000, 'BEV', 2026).provincialRebate, 2000, 'QC 2026 legacy cap was $65,000');
+  eq(qc(30000, 'BEV', 2027).provincialRebate, 3000, 'QC 2027 BEV < $40,000 MSRP → $3,000 (max $8,000 with federal)');
+  eq(qc(45000, 'BEV', 2027).provincialRebate, 2000, 'QC 2027 BEV $40,000-$50,000 → $2,000 (max $7,000 with federal)');
+  eq(qc(45000, 'PHEV', 2027).provincialRebate, 1000, 'QC 2027 new PHEV → $1,000 (max $3,500 with federal)');
+  eq(qc(55000, 'BEV', 2027).provincialRebate, 0, 'QC 2027 above $50,000 MSRP → $0 (no Canadian-built exemption)');
+  // MB excludes Tesla
   const rMbT = compute(base({ msrp: 40000, freightPdi: 2095, drivetrain: 'BEV', isCanadianBuilt: false, ftaEligible: true, make: 'Tesla', provinceCode: 'MB', includeProvincial: true }), P.MB);
   const rMbK = compute(base({ msrp: 40000, freightPdi: 2095, drivetrain: 'BEV', isCanadianBuilt: false, ftaEligible: true, make: 'Kia', provinceCode: 'MB', includeProvincial: true }), P.MB);
   eq(rMbT.provincialRebate, 0, 'MB rebate excludes Tesla');
