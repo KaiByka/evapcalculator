@@ -61,23 +61,33 @@ const ogLocale = lang === 'fr' ? 'fr_CA' : 'en_CA';
       rel="stylesheet"
     />
     <script is:inline>
-      // Consent Mode v2: svi signali default 'denied' prije bilo kojeg tag-a (GDPR)
+      // Consent Mode v2: analytics granted outside EU/EEA, all signals 'denied' in EU/EEA (GDPR)
       window.dataLayer = window.dataLayer || [];
       function gtag(){ dataLayer.push(arguments); }
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        analytics_storage: 'granted',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
       gtag('consent', 'default', {
         ad_storage: 'denied',
         analytics_storage: 'denied',
         ad_user_data: 'denied',
         ad_personalization: 'denied',
-        wait_for_update: 500
+        wait_for_update: 500,
+        region: ['AT','BE','BG','CH','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK']
       });
     </script>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NS4H4XMT"></script>
+    <!-- Google Tag Manager -->
     <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){ dataLayer.push(arguments); }
-      gtag('js', new Date());
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-NS4H4XMT');
     </script>
+    <!-- End Google Tag Manager -->
     {jsonLd.map((block) => <script type="application/ld+json" set:html={escapeJsonLd(block)} />)}
     <slot name="head" />
   </head>
